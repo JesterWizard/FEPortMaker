@@ -711,6 +711,16 @@ def tab_icon(kind: str, color: str):
     if kind == "play":
         d.rounded_rectangle([4 * ss, 4 * ss, 28 * ss - 1, 28 * ss - 1], radius=8 * ss, fill=col)
         d.polygon([P(13, 10), P(13, 22), P(23, 16)], fill=clear)
+    elif kind == "min":
+        d.line([P(7, 16), P(25, 16)], fill=col, width=4 * ss)
+    elif kind == "max":
+        d.rounded_rectangle([8 * ss, 8 * ss, 24 * ss, 24 * ss], radius=3 * ss, outline=col, width=3 * ss)
+    elif kind == "restore":
+        d.rounded_rectangle([6 * ss, 6 * ss, 19 * ss, 19 * ss], radius=3 * ss, outline=col, width=3 * ss)
+        d.rounded_rectangle([13 * ss, 13 * ss, 26 * ss, 26 * ss], radius=3 * ss, outline=col, width=3 * ss)
+    elif kind == "close":
+        d.line([P(9, 9), P(23, 23)], fill=col, width=4 * ss)
+        d.line([P(23, 9), P(9, 23)], fill=col, width=4 * ss)
     elif kind == "pause":
         d.rounded_rectangle([8 * ss, 7 * ss, 14 * ss, 25 * ss], radius=3 * ss, fill=col)
         d.rounded_rectangle([18 * ss, 7 * ss, 24 * ss, 25 * ss], radius=3 * ss, fill=col)
