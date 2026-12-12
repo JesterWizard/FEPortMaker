@@ -36,7 +36,7 @@ copy /y requirements.txt ".venv\deps_ok" >nul
 
 :launch
 if not exist "%VENV_PYW%" set "VENV_PYW=%VENV_PY%"
-start "" "%VENV_PYW%" "%~dp0fe_app.py" %*
+start "" "%VENV_PYW%" "%~dp0fe_app_qt.py" %*
 endlocal
 exit /b 0
 

@@ -35,8 +35,9 @@ try:
     from PIL import Image, ImageTk
 
     from fe_help import show_guide
-    from fe_ui import (ACCENT, BG, BORDER, CANVAS_BG, FG, FIELD, HOVER, MONO, MUTED, PANEL, Worker, ZoomView,
-                     apply_dark_theme, ensure_rgba, hex_of, log_error)
+    from fe_ui import (ACCENT, BG, BORDER, CANVAS_BG, FG, FIELD, HOVER, MONO, MUTED, PANEL, THEME, THEMES, WARN,
+                     Disclosure, IconTabBar, PillButton, SegmentedControl, Switch, Worker, ZoomView,
+                     apply_theme, ensure_rgba, hex_of, log_error, set_theme)
     import fe_image
     import fe_colours
     import fe_dnd
@@ -103,6 +104,7 @@ DEFAULT_SETTINGS = {
     "everywhere": True,
     "blade_refs": True,
     "tab": "",
+    "theme": "light",
     "stray_mode": "Reference",
     "stray_mark": False,
     "pixel_edit": False,
@@ -135,6 +137,8 @@ def load_fe_settings() -> dict:
         pass
     if s["set_key"] not in SET_LABEL:
         s["set_key"] = "elibe"
+    if s.get("theme") not in ("light", "dark"):
+        s["theme"] = "light"
     s["tolerance"] = min(0.4, max(0.01, s["tolerance"]))
     return s
 
@@ -221,8 +225,9 @@ class FEApp:
         root.report_callback_exception = self._report_exception
         root.title(APP_TITLE)
         root.geometry(self._fit_geometry(self.settings.get("geometry", "")))
+        root.resizable(True, True)              # freely draggable (title bar) and resizable
         sw, sh = root.winfo_screenwidth(), root.winfo_screenheight()
-        root.minsize(min(1100, max(640, sw - 40)), min(680, max(480, sh - 80)))
+        root.minsize(min(720, max(560, sw - 40)), min(500, max(420, sh - 80)))
         self.worker = Worker(root, self._task_error)
         self.worker.after_callback = self._busy_update
 
@@ -273,9 +278,9 @@ class FEApp:
         m = re.fullmatch(r"(\d{3,5})x(\d{3,5})(?:([+-]-?\d+)([+-]-?\d+))?", geo or "")
         w, h = (int(m.group(1)), int(m.group(2))) if m else (1440, 880)
         sw, sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
-        w, h = max(640, min(w, sw - 40)), max(480, min(h, sh - 80))
+        w, h = max(720, min(w, sw - 40)), max(500, min(h, sh - 80))
         if m and m.group(3):
-            x, y = int(m.group(3)), int(m.group(4))
+            x, y = int(m.group(3).lstrip("+")), int(m.group(4).lstrip("+"))
             x = min(max(x, 0), max(0, sw - w))
             y = min(max(y, 0), max(0, sh - h - 40))
             return f"{w}x{h}+{x}+{y}"
@@ -290,7 +295,7 @@ class FEApp:
 
     # ------------------------------------------------------------------ UI
     def _build_style(self) -> None:
-        apply_dark_theme(self.root)
+        apply_theme(self.root)
         s = ttk.Style(self.root)
         s.configure("TRadiobutton", background=PANEL, foreground=FG)
         s.map("TRadiobutton", background=[("active", PANEL)],
@@ -304,7 +309,7 @@ class FEApp:
         s.configure("RowMuted.TLabel", background=PANEL, foreground=MUTED)
         s.configure("ActiveRowMuted.TLabel", background=HOVER, foreground=MUTED)
         s.configure("Count.TLabel", background=PANEL, foreground=FG, font=("Segoe UI", 12, "bold"))
-        s.configure("Step.TLabel", background=PANEL, foreground="#ffd479", font=("Segoe UI", 10, "bold"))
+        s.configure("Step.TLabel", background=PANEL, foreground=WARN, font=("Segoe UI", 10, "bold"))
         s.configure("Small.TButton", padding=(2, 0), width=2)
         s.configure("Muted.TLabel", background=PANEL, foreground=MUTED)
 
@@ -313,14 +318,15 @@ class FEApp:
         # ---- toolbar ----
         tb = ttk.Frame(r, padding=(6, 5))
         tb.pack(side="top", fill="x")
-        ttk.Button(tb, text="Help", command=self.show_help).pack(side="right")
-        ttk.Button(tb, text="Fit (F)", command=self.fit_views, takefocus=False).pack(side="right", padx=4)
-        ttk.Button(tb, text="Open…", command=self.open_dialog, takefocus=False).pack(side="left")
-        ttk.Button(tb, text="Save PNG…", command=self.save_png_dialog, style="Accent.TButton",
+        PillButton(tb, text="Help", command=self.show_help).pack(side="right")
+        PillButton(tb, text="Fit (F)", command=self.fit_views, takefocus=False).pack(side="right", padx=4)
+        self.redo_btn = PillButton(tb, text="Redo", command=self.redo, takefocus=False)
+        self.redo_btn.pack(side="right", padx=4)
+        self.undo_btn = PillButton(tb, text="Undo", command=self.undo, takefocus=False)
+        self.undo_btn.pack(side="right")
+        PillButton(tb, text="Open…", command=self.open_dialog, takefocus=False).pack(side="left")
+        PillButton(tb, text="Save PNG…", command=self.save_png_dialog, style="Accent.TButton",
                    takefocus=False).pack(side="left", padx=(4, 0))
-        ttk.Button(tb, text="Save palette…", command=self.save_palette_dialog,
-                   takefocus=False).pack(side="left", padx=(4, 0))
-        ttk.Separator(tb, orient="vertical").pack(side="left", fill="y", padx=8)
         self.set_var = tk.StringVar(value=SET_LABEL[st["set_key"]])
         self.refs_var = tk.BooleanVar(value=bool(st.get("blade_refs", True)))
         self.colours_btn = ttk.Menubutton(tb, text="Colours", takefocus=False)
@@ -331,16 +337,12 @@ class FEApp:
         cm.add_command(label="Game ramps for every role", command=lambda: self.use_game_ramps(all_roles=True))
         cm.add_separator()
         cm.add_command(label="Pick colours for the active role…  (P)", command=self.open_picker)
+        cm.add_command(label="Save palette…  (.hex / .gpl)", command=self.save_palette_dialog)
         self.colours_btn["menu"] = cm
         self.colours_btn.pack(side="left", padx=(8, 0))
-        ttk.Separator(tb, orient="vertical").pack(side="left", fill="y", padx=8)
-        self.guess_btn = ttk.Button(tb, text="Auto-guess again", command=self.auto_guess_again,
+        self.guess_btn = PillButton(tb, text="Auto-guess again", command=self.auto_guess_again,
                                     takefocus=False)
-        self.guess_btn.pack(side="left")
-        self.undo_btn = ttk.Button(tb, text="Undo", command=self.undo, takefocus=False)
-        self.undo_btn.pack(side="left", padx=(8, 0))
-        self.redo_btn = ttk.Button(tb, text="Redo", command=self.redo, takefocus=False)
-        self.redo_btn.pack(side="left", padx=(4, 0))
+        self.guess_btn.pack(side="left", padx=(8, 0))
         # ---- status bar ----
         sb = ttk.Frame(r, style="Bar.TFrame", padding=(6, 3))
         sb.pack(side="bottom", fill="x")
@@ -368,22 +370,21 @@ class FEApp:
         vb.grid(row=0, column=0, columnspan=2, sticky="ew")
         self.orig_var = tk.BooleanVar(value=False)
         self.left_mode = tk.StringVar(value="Live face")
-        for mode in ("Live face", "Source", "Original"):
-            ttk.Radiobutton(vb, text=mode, value=mode, variable=self.left_mode, style="Toolbutton",
-                            command=self._switch_view, takefocus=False).pack(side="left", padx=1)
-        ttk.Separator(vb, orient="vertical").pack(side="left", fill="y", padx=8)
+        SegmentedControl(vb, ["Live face", "Source", "Original"], variable=self.left_mode,
+                         command=self._switch_view).pack(side="left")
         self.allmask_var = tk.BooleanVar(value=st["show_all_masks"])
-        ttk.Checkbutton(vb, text="All masks", variable=self.allmask_var, takefocus=False,
-                        command=self._show_masks).pack(side="left", padx=(8, 0))
         self.tint_var = tk.BooleanVar(value=st.get("tint", True))
-        ttk.Checkbutton(vb, text="Tint regions", variable=self.tint_var, takefocus=False,
-                        command=self._show_masks).pack(side="left", padx=(8, 0))
         self.grid_var = tk.BooleanVar(value=st["grid"])
-        ttk.Checkbutton(vb, text="Grid (G)", variable=self.grid_var, takefocus=False,
-                        command=self._on_grid).pack(side="left", padx=(8, 0))
         self.stray_mark_var = tk.BooleanVar(value=bool(st.get("stray_mark", False)))
-        ttk.Checkbutton(vb, text="Mark stray", variable=self.stray_mark_var, takefocus=False,
-                        command=self.refresh_views).pack(side="left", padx=(8, 0))
+        view_btn = ttk.Menubutton(vb, text="View", takefocus=False)
+        vm = tk.Menu(view_btn, tearoff=False, bg=FIELD, fg=FG, activebackground=ACCENT,
+                     activeforeground="#ffffff")
+        vm.add_checkbutton(label="All masks", variable=self.allmask_var, command=self._show_masks)
+        vm.add_checkbutton(label="Tint regions", variable=self.tint_var, command=self._show_masks)
+        vm.add_checkbutton(label="Grid (G)", variable=self.grid_var, command=self._on_grid)
+        vm.add_checkbutton(label="Mark stray", variable=self.stray_mark_var, command=self.refresh_views)
+        view_btn["menu"] = vm
+        view_btn.pack(side="left", padx=(8, 0))
         self.src_view = GridZoomView(views, self, "Downscaled 128×112")
         self.src_view.grid(row=1, column=0, sticky="nsew", padx=(6, 3), pady=(0, 4))
         self.src_view.grid_remove()
@@ -406,7 +407,7 @@ class FEApp:
         self.count_lbl = ttk.Label(top, textvariable=self.count_var, style="Count.TLabel")
         self.count_lbl.pack(side="left")
         self.custom_var = tk.BooleanVar(value=self.settings.get("custom_engine", False))
-        self.custom_cb = ttk.Checkbutton(top, text="Custom Engine", variable=self.custom_var,
+        self.custom_cb = Switch(top, text="Custom Engine", variable=self.custom_var,
                                          takefocus=False, command=self.on_engine_change)
         self.custom_cb.pack(side="right")
         self.dup_var = tk.StringVar()
@@ -434,72 +435,70 @@ class FEApp:
         self._edit_changed = False
         edit_row = self._pixel_edit_row = ttk.Frame(side)
         edit_row.pack(side="top", fill="x", pady=(0, 2))
-        ttk.Checkbutton(edit_row, text="Pixel edit", variable=self.pixel_edit_var, takefocus=False,
+        Switch(edit_row, text="Pixel edit", variable=self.pixel_edit_var, takefocus=False,
                         command=self._toggle_pixel_edit).pack(side="left")
-        self.hide_bg0_var = tk.BooleanVar(value=bool(self.settings.get("hide_bg0", False)))
-        ttk.Checkbutton(edit_row, text="Hide pal 0", variable=self.hide_bg0_var, takefocus=False,
-                        command=self.refresh_views).pack(side="left", padx=(6, 0))
         self.pixel_msg = tk.StringVar()
         ttk.Label(edit_row, textvariable=self.pixel_msg, style="Muted.TLabel").pack(side="left", padx=6)
         tools = self.pixel_tools = ttk.Frame(side)
         tools.pack(side="top", fill="x", pady=(0, 4))
-        for i, (t, label) in enumerate((("paint", "Paint"), ("erase", "Erase"),
-                                        ("pick", "Pick"), ("fill", "Fill"))):
-            ttk.Radiobutton(tools, text=label, variable=self.pixel_tool_var, value=t,
-                            takefocus=False).grid(row=i // 2, column=i % 2, sticky="w", padx=(0, 8))
+        SegmentedControl(tools, [("Paint", "paint"), ("Erase", "erase"), ("Pick", "pick"), ("Fill", "fill")],
+                         variable=self.pixel_tool_var).grid(row=0, column=0, columnspan=2, sticky="w")
         brow = ttk.Frame(tools)
-        brow.grid(row=2, column=0, columnspan=2, sticky="w", pady=(3, 0))
+        brow.grid(row=1, column=0, columnspan=2, sticky="w", pady=(3, 0))
         ttk.Label(brow, text="Brush").pack(side="left")
         ttk.Combobox(brow, textvariable=self.pixel_brush_var, values=("1", "2", "4"),
                      state="readonly", width=3, takefocus=False).pack(side="left", padx=(4, 8))
-        ttk.Checkbutton(brow, text="Fill erases", variable=self.pixel_fill_erase_var,
+        Switch(brow, text="Fill erases", variable=self.pixel_fill_erase_var,
                         takefocus=False).pack(side="left")
+        self.hide_bg0_var = tk.BooleanVar(value=bool(self.settings.get("hide_bg0", False)))
+        Switch(brow, text="Hide pal 0", variable=self.hide_bg0_var, takefocus=False,
+                        command=self.refresh_views).pack(side="left", padx=(6, 0))
         crow = ttk.Frame(tools)
-        crow.grid(row=3, column=0, columnspan=2, sticky="w", pady=(3, 0))
+        crow.grid(row=2, column=0, columnspan=2, sticky="w", pady=(3, 0))
         self.paint_swatch = tk.Canvas(crow, width=28, height=18, bg=PANEL, highlightthickness=1,
                                       highlightbackground=BORDER)
         self.paint_swatch.pack(side="left")
         self.paint_hex_var = tk.StringVar(value="no colour")
         ttk.Label(crow, textvariable=self.paint_hex_var).pack(side="left", padx=5)
-        ttk.Button(crow, text="Choose…", command=self._choose_paint_colour, takefocus=False).pack(side="left")
+        PillButton(crow, text="Choose…", command=self._choose_paint_colour, takefocus=False).pack(side="left")
         self.paint_canvas = tk.Canvas(tools, height=20, bg=PANEL, highlightthickness=0)
-        self.paint_canvas.grid(row=4, column=0, columnspan=2, sticky="ew", pady=(3, 0))
+        self.paint_canvas.grid(row=3, column=0, columnspan=2, sticky="ew", pady=(3, 0))
         self.paint_canvas.bind("<Button-1>", self._paint_sw_click)
         hint = ttk.Frame(tools)
-        hint.grid(row=5, column=0, columnspan=2, sticky="ew", pady=(2, 0))
+        hint.grid(row=4, column=0, columnspan=2, sticky="ew", pady=(2, 0))
         ttk.Label(hint, text="Paints Result cells directly (drag = stroke). "
                              "Colours snap to the nearest palette colour.",
                   wraplength=self.side_w - 24, justify="left", style="Muted.TLabel").pack(side="left")
-        ttk.Button(hint, text="Clear edits", command=self._clear_pixel_edits,
+        PillButton(hint, text="Clear edits", command=self._clear_pixel_edits,
                    takefocus=False).pack(side="right", padx=(6, 0))
         if not self.pixel_edit_var.get():
             tools.pack_forget()
         self.pal_canvas = tk.Canvas(side, height=22, bg=PANEL, highlightthickness=0)
         self.pal_canvas.pack(side="top", fill="x", pady=(4, 6))
-        self.source_warning = ttk.Label(side, foreground="#efb769", wraplength=self.side_w - 24)
+        self.source_warning = ttk.Label(side, foreground=WARN, wraplength=self.side_w - 24)
         actions = ttk.Frame(side)
         self.palette_actions = actions
         actions.pack(fill="x", pady=(0, 6))
-        self.original_btn = ttk.Button(actions, text="Use Original Palette", takefocus=False,
+        self.original_btn = PillButton(actions, text="Use Original Palette", takefocus=False,
                                        command=self.toggle_original_palette)
         self.original_btn.pack(side="left", fill="x", expand=True)
-        self.from_png_btn = ttk.Button(actions, text="From PNG…", takefocus=False,
+        self.from_png_btn = PillButton(actions, text="From PNG…", takefocus=False,
                                        command=self.choose_palette_png)
         self.from_png_btn.pack(side="right", padx=(5, 0))
         self.palette_panel = ttk.Frame(side)
         self.palette_source = ttk.Label(self.palette_panel, style="Step.TLabel", wraplength=self.side_w - 24)
         self.palette_source.pack(anchor="w", pady=(6, 4))
-        self.palette_note = ttk.Label(self.palette_panel, foreground="#efb769", wraplength=self.side_w - 24)
+        self.palette_note = ttk.Label(self.palette_panel, foreground=WARN, wraplength=self.side_w - 24)
         self.palette_note.pack(anchor="w")
         self.palette_list = tk.Canvas(self.palette_panel, bg=PANEL, highlightthickness=0, width=1)
         self.palette_list.pack(fill="x", pady=8)
         self.palette_nav = ttk.Frame(self.palette_panel)
-        self.palette_prev = ttk.Button(self.palette_nav, text="‹", width=3,
+        self.palette_prev = PillButton(self.palette_nav, text="‹", width=3,
                                        command=lambda: self._palette_page(-1))
         self.palette_prev.pack(side="left")
         self.palette_range = ttk.Label(self.palette_nav)
         self.palette_range.pack(side="left", padx=10)
-        self.palette_next = ttk.Button(self.palette_nav, text="›", width=3,
+        self.palette_next = PillButton(self.palette_nav, text="›", width=3,
                                        command=lambda: self._palette_page(1))
         self.palette_next.pack(side="left")
         self.palette_offset = 0
@@ -515,7 +514,7 @@ class FEApp:
                           state="readonly", width=15, takefocus=False)
         cb.pack(side="left")
         cb.bind("<<ComboboxSelected>>", lambda e: (self.on_set_change(), self._refocus()))
-        self.refs_cb = ttk.Checkbutton(options, text="Blade's ramps", variable=self.refs_var, takefocus=False,
+        self.refs_cb = Switch(options, text="Blade's ramps", variable=self.refs_var, takefocus=False,
                                        command=lambda: (self.on_refs_change(), self._refocus()))
         self.refs_cb.pack(side="right")
 
@@ -547,10 +546,10 @@ class FEApp:
                                 activeforeground="#ffffff")
         self.add_btn["menu"] = self.add_menu
         self.add_btn.pack(side="left")
-        self.rm_btn = ttk.Button(btns, text="Remove role", command=self.remove_active_role, takefocus=False)
+        self.rm_btn = PillButton(btns, text="Remove role", command=self.remove_active_role, takefocus=False)
         self.rm_btn.pack(side="left", padx=4)
         self.adv_var = tk.BooleanVar(value=self.settings["guided_role_selection"])
-        ttk.Checkbutton(btns, text="Auto-advance", variable=self.adv_var, takefocus=False,
+        Switch(btns, text="Auto-advance", variable=self.adv_var, takefocus=False,
                         command=self.refresh_step).pack(side="right")
 
         # guided step
@@ -559,6 +558,9 @@ class FEApp:
         self.step_var = tk.StringVar(value="")
         ttk.Label(stepf, textvariable=self.step_var, style="Step.TLabel", wraplength=self.side_w - 20,
                   justify="left").pack(side="top", anchor="w")
+        adv = Disclosure(side, "ADVANCED")
+        adv.pack(side="top", fill="x", pady=(8, 0))
+        role_side, side = side, adv.body   # secondary options below live in the disclosure
         tolf = ttk.Frame(side)
         tolf.pack(side="top", fill="x", pady=(4, 0))
         ttk.Label(tolf, text="Tolerance").pack(side="left")
@@ -570,28 +572,29 @@ class FEApp:
             side="left", fill="x", expand=True, padx=6)
         self.tol_lbl.configure(text=f"{self.tol_var.get():.2f}")
         self.every_var = tk.BooleanVar(value=self.settings["everywhere"])
-        ttk.Checkbutton(side, text="Same colour in every frame (mini portrait, blink, mouth)",
+        Switch(side, text="Same colour in every frame (mini portrait, blink, mouth)",
                         variable=self.every_var, takefocus=False).pack(side="top", anchor="w", pady=(2, 0))
         recf = ttk.Frame(side)
         recf.pack(side="top", fill="x", pady=(2, 0))
         self.recolor_var = tk.BooleanVar(value=False)
-        ttk.Checkbutton(recf, text="Recolour mode (or Alt+click)", variable=self.recolor_var,
+        Switch(recf, text="Recolour mode (or Alt+click)", variable=self.recolor_var,
                         takefocus=False, command=self.refresh_step).pack(side="left")
-        self.clear_rec_btn = ttk.Button(recf, text="Clear recolours", takefocus=False,
+        self.clear_rec_btn = PillButton(recf, text="Clear recolours", takefocus=False,
                                         command=self.clear_recolors)
         self.clear_rec_btn.pack(side="right")
 
+        side = role_side                   # matching-ramps section stays visible below
         ttk.Separator(side).pack(side="top", fill="x", pady=6)
         self.ramps_hdr = tk.StringVar(value="MATCHING RAMPS")
         ttk.Label(side, textvariable=self.ramps_hdr, style="Header.TLabel").pack(side="top", anchor="w")
         ownf = ttk.Frame(side)
         ownf.pack(side="top", fill="x", pady=(2, 0))
-        self.pick_btn = ttk.Button(ownf, text="Pick colours…", takefocus=False, command=self.open_picker)
+        self.pick_btn = PillButton(ownf, text="Pick colours…", takefocus=False, command=self.open_picker)
         self.pick_btn.pack(side="left")
-        self.img_btn = ttk.Button(ownf, text="Image Colors", takefocus=False,
+        self.img_btn = PillButton(ownf, text="Image Colors", takefocus=False,
                                   command=lambda: self.use_image_colours())
         self.img_btn.pack(side="left", padx=4)
-        self.gba_btn = ttk.Button(ownf, text="Game ramp", takefocus=False, command=lambda: self.use_game_ramps())
+        self.gba_btn = PillButton(ownf, text="Game ramp", takefocus=False, command=lambda: self.use_game_ramps())
         self.gba_btn.pack(side="left")
         rf = ttk.Frame(side)
         rf.pack(side="top", fill="both", expand=True, pady=(2, 0))
@@ -1901,7 +1904,7 @@ class FEApp:
         elif n:
             removed = hex_of(source.omitted[0]).upper() if n == 1 else f"{n} least-used colours"
             note = f"GBA omits {removed}. Select Custom engine to keep all {len(source.colors) + n} colours."
-        self.palette_note.configure(text=note, foreground=ACCENT if self.project.custom_engine else "#efb769")
+        self.palette_note.configure(text=note, foreground=ACCENT if self.project.custom_engine else WARN)
         self.palette_offset = 0
         self._palette_page(0)
 
@@ -1979,12 +1982,12 @@ class FEApp:
             rb = ttk.Radiobutton(row, text=f"{i + 1}. {r.label}", variable=self.active_var, value=r.name,
                                  width=15, takefocus=False, command=lambda n=r.name: self.select_role(n))
             rb.pack(side="left")
-            minus = ttk.Button(row, text="−", style="Small.TButton", width=2, takefocus=False,
+            minus = PillButton(row, text="−", style="Small.TButton", width=2, takefocus=False,
                                command=lambda n=r.name: self.change_count(n, -1))
             minus.pack(side="left")
             cnt = ttk.Label(row, text="0", width=2, anchor="center", style="Row.TLabel")
             cnt.pack(side="left")
-            plus = ttk.Button(row, text="+", style="Small.TButton", width=2, takefocus=False,
+            plus = PillButton(row, text="+", style="Small.TButton", width=2, takefocus=False,
                               command=lambda n=r.name: self.change_count(n, 1))
             plus.pack(side="left")
             sw = tk.Canvas(row, width=6 * 15 + 24, height=18, highlightthickness=0, bg=PANEL)
@@ -2096,7 +2099,7 @@ class FEApp:
             y0 = i * RAMP_ROW_H
             sel = cand.get("id") == r.ramp_id
             hov = i == self._ramp_hover
-            fill = "#26354a" if sel else (HOVER if hov else CANVAS_BG)
+            fill = ACCENT if sel else (HOVER if hov else CANVAS_BG)
             c.create_rectangle(1, y0 + 1, cw - 2, y0 + RAMP_ROW_H - 1, fill=fill,
                                outline=ACCENT if sel else BORDER)
             ph = None if cand.get("source") in ("image", "custom") else self._thumb(cand.get("portrait"))
@@ -2332,27 +2335,143 @@ def main() -> None:
     root.mainloop()
 
 
+def request_theme_switch(holder, mode: str, var=None) -> None:
+    """Switch the iOS theme live (no restart): restyle ttk, recolour plain Tk
+    widgets and redraw custom controls/canvases, then persist the choice."""
+    fe = holder.get("fe") if isinstance(holder, dict) else holder
+    if fe is None or mode == THEME or mode not in ("light", "dark"):
+        return
+    if not set_theme(fe.root, mode):
+        return
+    fe.settings["theme"] = mode
+    try:
+        fe._build_styles()
+    except Exception:
+        log_error("theme style refresh failed:\n" + traceback.format_exc())
+    pm = holder.get("pm") if isinstance(holder, dict) else None
+    if pm is not None:
+        try:
+            pm._build_styles()
+            pm.refresh_history()
+        except Exception:
+            log_error("theme refresh (Portrait Maker) failed:\n" + traceback.format_exc())
+    pv = holder.get("pv") if isinstance(holder, dict) else None
+    if pv is not None:
+        try:
+            pv.theme = {**pv.theme, **{k: THEMES[mode][k] for k in pv.theme if k in THEMES[mode]}}
+            pv.refresh_now()
+        except Exception:
+            log_error("theme refresh (Preview) failed:\n" + traceback.format_exc())
+    try:
+        fe.refresh_views()
+    except Exception:
+        pass
+    save_fe_settings(fe.collect_settings())
+
+
+class _TabHost:
+    """Minimal notebook stand-in: packs one registered frame at a time and
+    mirrors ttk.Notebook's add/select(int|frame)/tab('current','text') API,
+    firing <<NotebookTabChanged>> handlers on change. The visible switcher is
+    the header IconTabBar, synced from select()."""
+
+    def __init__(self, master):
+        self.host_frame = ttk.Frame(master, style="Bar.TFrame")
+        self.host_frame.pack(side="top", fill="both", expand=True)
+        self._frames: list = []
+        self._current = None
+        self._changed: list = []
+        self.tab_bar = None
+        self._key_by_frame: dict = {}
+
+    def add(self, frame, text: str = "") -> None:
+        self._frames.append((frame, text))
+
+    def _resolve(self, target):
+        if isinstance(target, int):
+            return self._frames[target][0]
+        if isinstance(target, str):
+            for f, t in self._frames:
+                if str(f) == target or t == target:
+                    return f
+        return target
+
+    def select(self, target=None):
+        if target is None:
+            return str(self._current) if self._current is not None else ""
+        frame = self._resolve(target)
+        if frame is self._current:
+            return str(frame)
+        if self._current is not None:
+            self._current.pack_forget()
+        frame.pack(side="top", fill="both", expand=True)
+        self._current = frame
+        if self.tab_bar is not None:
+            key = self._key_by_frame.get(str(frame))
+            if key:
+                self.tab_bar.variable.set(key)       # redraw only; no command loop
+        for cb in list(self._changed):
+            cb()
+        return str(frame)
+
+    def tab(self, tab_id="current", option="text"):
+        frame = self._current if tab_id == "current" else self._resolve(tab_id)
+        if option == "text":
+            return next((t for f, t in self._frames if f is frame), "")
+        return ""
+
+    def index(self, tab_id="current") -> int:
+        frame = self._current if tab_id == "current" else self._resolve(tab_id)
+        return next((i for i, (f, _t) in enumerate(self._frames) if f is frame), -1)
+
+    def bind(self, sequence, handler, _add=None):
+        if sequence == "<<NotebookTabChanged>>":
+            self._changed.append(handler)
+
+
 def build_main_window(root: tk.Tk, path: str | None = None):
     """Three tabs: Portrait Maker (Nano Banana 3, optional, needs a paid Gemini key) and the
     Sprite Cleaner, plus a Preview tab that animates the
     cleaned sheet (blinks, talking, smiles) at 1x / 3x / 8x.
     Returns (fe_app, portrait_maker, notebook); the preview tab is fe.preview_tab."""
-    apply_dark_theme(root)
-    s = ttk.Style(root)
-    s.configure("TNotebook", background=BG, borderwidth=0, tabmargins=(6, 4, 6, 0))
-    s.configure("TNotebook.Tab", background=FIELD, foreground=MUTED, padding=(16, 5), borderwidth=0,
-                font=("Segoe UI", 10, "bold"))
-    s.map("TNotebook.Tab", background=[("selected", PANEL), ("active", HOVER)],
-          foreground=[("selected", "#ffffff"), ("active", FG)])
-    nb = ttk.Notebook(root, takefocus=False)
-    nb.pack(side="top", fill="both", expand=True)
-    pv_frame = ttk.Frame(nb, style="Bar.TFrame")
-    pm_frame = ttk.Frame(nb, style="Bar.TFrame")
-    sc_frame = ttk.Frame(nb, style="Bar.TFrame")
+    apply_theme(root)
+    holder: dict = {}
+    header = ttk.Frame(root, style="Bar.TFrame", padding=(10, 6))
+    header.pack(side="top", fill="x")
+    title_lbl = ttk.Label(header, text=APP_TITLE.split(" v")[0], style="Bar.TLabel",
+                          font=("Segoe UI", 13, "bold"), cursor="fleur")
+    title_lbl.pack(side="left")
+    # drag the window by its header (in addition to the title bar)
+    def _drag_start(e):
+        root._drag_off = (e.x_root - root.winfo_rootx(), e.y_root - root.winfo_rooty())
+    def _drag_move(e):
+        off = getattr(root, "_drag_off", None)
+        if off:
+            root.geometry(f"+{max(0, e.x_root - off[0])}+{max(0, e.y_root - off[1])}")
+    for w in (header, title_lbl):
+        w.bind("<ButtonPress-1>", _drag_start)
+        w.bind("<B1-Motion>", _drag_move)
+    theme_var = tk.StringVar(value="Light" if THEME == "light" else "Dark")
+    SegmentedControl(header, ["Light", "Dark"], variable=theme_var,
+                     command=lambda: request_theme_switch(holder, theme_var.get().lower(), theme_var)
+                     ).pack(side="right")
+    nb = _TabHost(root)
+    pv_frame = ttk.Frame(nb.host_frame, style="Bar.TFrame")
+    pm_frame = ttk.Frame(nb.host_frame, style="Bar.TFrame")
+    sc_frame = ttk.Frame(nb.host_frame, style="Bar.TFrame")
     nb.add(pm_frame, text="Portrait Maker")      # 1. make the 1024x1024 sprite
     nb.add(sc_frame, text="Sprite Cleaner")      # 2. port it to 128x112
     nb.add(pv_frame, text="Preview")             # 3. test it animated
+    _tab_frames = {"portrait": pm_frame, "cleaner": sc_frame, "preview": pv_frame}
+    tab_bar = IconTabBar(header, [("portrait", "Portrait Maker", "wand"),
+                                  ("cleaner", "Sprite Cleaner", "eraser"),
+                                  ("preview", "Preview", "play")],
+                         command=lambda v: nb.select(_tab_frames[v]))
+    tab_bar.pack(side="right", padx=(0, 8))
+    nb.tab_bar = tab_bar
+    nb._key_by_frame = {str(f): k for k, f in _tab_frames.items()}
     fe = FEApp(root, None, parent=sc_frame)
+    holder["fe"] = fe
     fe.keys_active = lambda: nb.select() == str(sc_frame)
     pv = None
     try:
@@ -2379,6 +2498,7 @@ def build_main_window(root: tk.Tk, path: str | None = None):
                                    edit_frames=edit_frames, undo=fe.undo, redo=fe.redo,
                                    theme={"BG": BG, "PANEL": PANEL, "CANVAS_BG": CANVAS_BG, "MUTED": MUTED})
         pv.pack(fill="both", expand=True)
+        holder["pv"] = pv
         pv.is_visible = lambda: nb.select() == str(pv_frame)
     except Exception:
         log_error("Preview tab failed to load:\n" + traceback.format_exc())
@@ -2396,6 +2516,7 @@ def build_main_window(root: tk.Tk, path: str | None = None):
         pm = nb3_tab.PortraitMakerTab(pm_frame, root, send_to_cleaner=send_to_cleaner,
                                      custom_engine=fe.custom_var, on_engine_change=fe.on_engine_change)
         pm.pack(fill="both", expand=True)
+        holder["pm"] = pm
         pm.keys_active = lambda: nb.select() == str(pm_frame)
         fe.reference_path = lambda: pm.reference.path
         fe.close_hooks.append(pm.save_settings)
