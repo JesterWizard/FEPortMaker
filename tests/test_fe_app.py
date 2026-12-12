@@ -178,6 +178,70 @@ def test_cleaner_to_preview():
         temp.cleanup()
 
 
+def test_repeated_role_clicks():
+    root = tk.Tk()
+    root.attributes("-alpha", 0)
+    errors = []
+    try:
+        with tempfile.TemporaryDirectory() as tmp, \
+             patch.object(fe_app, "SETTINGS_PATH", str(Path(tmp) / "settings.json")):
+            # Earlier builds saved Auto-advance on by default.
+            fe_app.save_fe_settings({"auto_advance": True, "tolerance": 0.04})
+            app = fe_app.FEApp(root)
+            root.report_callback_exception = lambda _, err, tb: errors.append(err)
+            assert not app.adv_var.get() and app.tol_var.get() == 0.04
+            source, _ = make_inputs(tmp)
+            with Image.open(source) as image:
+                sheet = image.copy()
+            # Unrelated hues make accidental replacement easy to detect.
+            sheet.paste((220, 16, 16), (24, 10, 30, 16))
+            sheet.paste((16, 16, 220), (46, 10, 52, 16))
+            sheet.save(source)
+            app.open_path(str(source))
+            deadline = time.monotonic() + 15
+            while not app.is_ready():
+                root.update()
+                assert not errors and time.monotonic() < deadline, errors
+                time.sleep(0.01)
+            root.update()
+            view = app.res_view
+            view.fit()
+            root.update()
+
+            def click(x, y, state=0):
+                cx = int((x + 0.5 - view.ox) * view.zoom)
+                cy = int((y + 0.5 - view.oy) * view.zoom)
+                view.canvas.event_generate("<ButtonPress-1>", x=cx, y=cy, state=state)
+                view.canvas.event_generate("<ButtonRelease-1>", x=cx, y=cy, state=state)
+                root.update()
+                assert not errors, errors
+
+            app._role_rows["hair"]["rb"].invoke()
+            click(27, 13)
+            assert app.active == "hair" and app.role("hair").mask[13, 27]
+            click(49, 13)
+            hair = app.role("hair").mask.copy()
+            assert app.active == "hair" and hair[13, 27] and hair[13, 49]
+            click(27, 13, state=4)  # Ctrl removes just the red patch.
+            assert not app.role("hair").mask[13, 27] and app.role("hair").mask[13, 49]
+            app.undo()
+            assert app.active == "hair" and np.array_equal(app.role("hair").mask, hair)
+            app._role_rows["eyes"]["rb"].invoke()
+            click(32, 30)
+            click(48, 30)
+            assert app.active == "eyes" and app.role("eyes").mask[30, [32, 48]].all()
+            assert np.array_equal(app.role("hair").mask, hair)
+            app.adv_var.set(True)
+            click(32, 30, state=1)  # Shift still bypasses guided advance.
+            assert app.active == "eyes"
+            click(32, 30)
+            assert app.active == "cloth_a"
+            fe_app.save_fe_settings(app.collect_settings())
+            assert fe_app.load_fe_settings()["guided_role_selection"]
+    finally:
+        close_test_window(root)
+
+
 def test_prompt_modes_and_uploads():
     """Exercise the real request builder, with no network or user settings."""
     root = tk.Tk()
@@ -571,9 +635,10 @@ def test_help_window():
 
 if __name__ == "__main__":
     test_cleaner_to_preview()
+    test_repeated_role_clicks()
     test_prompt_modes_and_uploads()
     test_custom_engine_and_source_warnings()
     test_prompt_keyboard_and_tab_focus()
     test_history_save_and_alternates()
     test_help_window()
-    print("6/6 passed")
+    print("7/7 passed")

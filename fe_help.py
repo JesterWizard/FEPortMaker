@@ -33,9 +33,9 @@ TOPICS = {
          "Image Colors samples the portrait. Elibe (FE6/7) and Magvel (FE8) supply outlines and game palettes. "
          "For an AI edit, try Use Original Palette or choose the source sheet with From PNG."),
         ("Refine a region",
-         "Choose a role, then click its hair, skin, iris or clothing. Adjust Tolerance to control how far the "
-         "selection spreads. Shift+click adds pixels and Ctrl+click removes them. Same colour in every frame "
-         "includes matching pixels in the miniature, blinks and mouths."),
+         "Choose Hair and click each patch to add it. Ctrl+click removes a patch. Select Eyes when you’re ready "
+         "to switch. Adjust Tolerance to control how far each click spreads. Auto-advance is optional. "
+         "With it on, Shift+click adds a patch without switching roles."),
         ("Adjust shades",
          "Choose a suggested ramp, try Blade’s hair and skin ramps, or press P to sample colours from another "
          "image. Drag a box to pick several shades. Double-click a role swatch to edit a single colour. "
@@ -73,7 +73,7 @@ TOPICS = {
         ("Mouse controls",
          "Wheel\tZoom at the cursor\n"
          "Middle or right drag\tPan, or use Space + left drag\n"
-         "Shift / Ctrl + click\tAdd to / remove from a region\n"
+         "Click / Ctrl+click\tAdd to / remove from the active role\n"
          "Alt + click\tRecolour with the active role\n"
          "Ctrl + Alt + click\tRemove a recolour"),
         ("Portrait Maker",

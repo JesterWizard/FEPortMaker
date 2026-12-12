@@ -2,7 +2,7 @@
 
 Prepare **128 × 112 Fire Emblem portrait sheets**, adjust their palettes, and check blinks and speech before saving. Sprite Cleaner and Preview work offline. The optional Portrait Maker tab sends edits to Google's Nano Banana 3 using your own paid Gemini API key.
 
-**[Download v0.95.3](Builds/FEPortMaker%20v0.95.3.zip)** · [All builds](Builds/) · [User guide](docs/Guide.md)
+**[Download v0.95.4](Builds/FEPortMaker%20v0.95.4.zip)** · [All builds](Builds/) · [User guide](docs/Guide.md)
 
 ## Run on Windows
 
@@ -15,7 +15,7 @@ Press **F1** or click **Help** in any tab for instructions and keyboard shortcut
 ## Clean a portrait
 
 1. Open **Sprite Cleaner** and drop in a portrait sheet or a square render of the full GBA layout. A square render is sampled on a 128 × 128 grid. The bottom 16 rows are discarded.
-2. Start with **Image Colors** to sample shades from the portrait. Choose Elibe (FE6/7) or Magvel (FE8) for the outline and optional game palettes. Click a role and then its pixels to refine a region.
+2. Start with **Image Colors** to sample shades from the portrait. Choose Elibe (FE6/7) or Magvel (FE8) for the outline and optional game palettes. Select a role and click each region to add it. **Ctrl+click** removes a region. The role stays selected until you switch.
 3. Open **Preview** and enable **Compare before and after cleanup**. Pause and step through poses with the arrow keys. Use **Highlight changes** to spot flicker. If a drawn eyelid looks wrong, compare with **Repair weak blinks** switched off.
 4. Return to **Sprite Cleaner** and press **Ctrl+S**. **Save palette** also exports `.hex` or `.gpl`.
 

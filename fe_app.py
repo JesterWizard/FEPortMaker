@@ -60,7 +60,7 @@ except Exception:  # pragma: no cover - startup failure path (pythonw has no con
         pass
     raise
 
-APP_TITLE = "FE Portrait Maker v0.95.3"
+APP_TITLE = "FE Portrait Maker v0.95.4"
 SETTINGS_PATH = os.path.join(ROOT_DIR, "fe_settings.json")
 IMG_TYPES = [("Images", "*.png *.jpg *.jpeg *.webp"), ("PNG", "*.png"), ("JPEG", "*.jpg *.jpeg"),
              ("WebP", "*.webp"), ("All files", "*.*")]
@@ -94,7 +94,8 @@ DEFAULT_SETTINGS = {
     "geometry": "1440x880",
     "set_key": "elibe",
     "tolerance": 0.12,
-    "auto_advance": True,
+    # Older releases saved auto_advance=True even if the user never chose it.
+    "guided_role_selection": False,
     "show_all_masks": True,
     "tint": True,
     "show_original": False,
@@ -472,8 +473,9 @@ class FEApp:
         self.add_btn.pack(side="left")
         self.rm_btn = ttk.Button(btns, text="Remove role", command=self.remove_active_role, takefocus=False)
         self.rm_btn.pack(side="left", padx=4)
-        self.adv_var = tk.BooleanVar(value=self.settings["auto_advance"])
-        ttk.Checkbutton(btns, text="Auto-advance", variable=self.adv_var, takefocus=False).pack(side="right")
+        self.adv_var = tk.BooleanVar(value=self.settings["guided_role_selection"])
+        ttk.Checkbutton(btns, text="Auto-advance", variable=self.adv_var, takefocus=False,
+                        command=self.refresh_step).pack(side="right")
 
         # guided step
         stepf = ttk.Frame(side)
@@ -1267,13 +1269,15 @@ class FEApp:
         finally:
             m.grab_release()
 
-    def click_region(self, x: int, y: int, mode: str = "replace") -> None:
+    def click_region(self, x: int, y: int, mode: str | None = None) -> None:
         """Flood-select the region at small-image pixel (x, y) for the active role."""
         if not self._can_edit() or self.active is None:
             return
         r = self.role(self.active)
         if r is None:
             return
+        if mode is None:
+            mode = "replace" if self.adv_var.get() else "add"
         tol = float(self.tol_var.get())
         every = bool(self.every_var.get())
         # look first: a click on background selects nothing and must not touch the role
@@ -1431,7 +1435,7 @@ class FEApp:
         if alt or self.recolor_var.get():
             self.recolor_click(p[0], p[1], remove=bool(state & 0x0004))
             return
-        mode = "remove" if state & 0x0004 else ("add" if state & 0x0001 else "replace")
+        mode = "remove" if state & 0x0004 else ("add" if state & 0x0001 else None)
         self.click_region(p[0], p[1], mode)
 
     def on_hover(self, view, ix, iy) -> None:
@@ -1761,10 +1765,13 @@ class FEApp:
         names = self.role_names()
         k = names.index(r.name) + 1
         noun = ROLE_NOUN.get(r.name, r.label.lower())
-        text = f"{k}/{len(names)}  ·  Click the {noun} on the sheet"
         if getattr(self, "recolor_var", None) is not None and self.recolor_var.get():
             text = (f"RECOLOUR MODE: click a part (e.g. a hair-tie) to paint it with the {r.label} colours "
                     f"- no extra slots. Ctrl+click removes a recolour. Pick another role to use its colours.")
+        elif self.adv_var.get():
+            text = f"{k}/{len(names)}  ·  Click the {noun} to advance. Shift+click to add and stay."
+        else:
+            text = f"{r.label}  ·  Click to add regions. Ctrl+click to remove."
         if r.count == 0:
             text += f"\n{r.label} has 0 colours: its pixels use the closest palette colour."
         self.step_var.set(text)
@@ -1988,7 +1995,7 @@ class FEApp:
         s["custom_engine"] = self.custom_var.get()
         s["set_key"] = self.set_key()
         s["tolerance"] = round(float(self.tol_var.get()), 3)
-        s["auto_advance"] = bool(self.adv_var.get())
+        s["guided_role_selection"] = bool(self.adv_var.get())
         s["show_all_masks"] = bool(self.allmask_var.get())
         s["tint"] = bool(self.tint_var.get())
         s["show_original"] = bool(self.orig_var.get())
