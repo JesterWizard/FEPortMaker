@@ -31,7 +31,7 @@ from fe_ui import THEMES, tab_icon
 from nb3_expressions import (DEFAULT_EXPRESSION, EXPRESSION_NAMES, HEAD_PITCHES, HEAD_TILTS, HEAD_TURNS,
                              cues_text, head_text)
 
-from PySide6.QtCore import QObject, QRunnable, QRectF, QSize, QSettings, Qt, QThreadPool, Signal
+from PySide6.QtCore import QObject, QRunnable, QRect, QRectF, QSize, QSettings, Qt, QThreadPool, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QFontMetrics, QGuiApplication, QImage, QPainter, QPixmap
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox, QComboBox, QDialog, QFileDialog,
                                QFrame, QGraphicsDropShadowEffect, QGridLayout, QHBoxLayout, QInputDialog, QLabel,
@@ -100,6 +100,7 @@ def build_qss(pal: dict) -> str:
     return f"""
 * {{ font-family: "{FONT_FAMILY}"; font-size: 10pt; color: {pal['FG']}; }}
 QMainWindow, QWidget {{ background: {pal['BG']}; }}
+QWidget#CentralRoot {{ border: 2px solid #ffffff; }}
 QLabel {{ background: transparent; }}
 QLabel#Caption {{ color: {pal['MUTED']}; font-size: 8pt; font-weight: 700; }}
 QFrame#Card {{ background: {pal['PANEL']}; border: 1px solid {pal['BORDER']}; border-radius: 18px; }}
@@ -119,6 +120,10 @@ QToolButton#TabTile:checked {{ background: {pal['SEG_SEL']}; color: {pal['FG']};
 QToolButton#SegBtn {{ background: transparent; color: {pal['MUTED']}; border: none; border-radius: 12px;
   padding: 5px 12px; font-weight: 600; }}
 QToolButton#SegBtn:checked {{ background: {pal['SEG_SEL']}; color: {pal['FG']}; }}
+QPushButton#WinBtn {{ background: transparent; border: none; border-radius: 10px; padding: 0; }}
+QPushButton#WinBtn:hover {{ background: {pal['HOVER']}; }}
+QPushButton#WinClose {{ background: transparent; border: none; border-radius: 10px; padding: 0; }}
+QPushButton#WinClose:hover {{ background: #e81123; }}
 QComboBox, QLineEdit, QSpinBox, QPlainTextEdit {{ background: {pal['FIELD']}; color: {pal['FG']};
   border: 1px solid {pal['BORDER']}; border-radius: 10px; padding: 5px 8px; selection-background-color: {pal['ACCENT']}; }}
 QComboBox::drop-down {{ border: none; width: 20px; }}
@@ -217,6 +222,7 @@ class ImageCanvas(QWidget):
         self.zoom, self.ox, self.oy = 4.0, 8.0, 8.0
         self._fit_pending = True
         self.show_grid = True
+        self.display_mode = "center"        # center (whole image) | fill (crop to fill)
         self.backdrop = "checker-dark"      # checker-dark | checker-light | white | black
         self._overlay = None                # RGBA array same size, alpha-masked tints
         self._pan = None
@@ -242,7 +248,10 @@ class ImageCanvas(QWidget):
         if self._arr is None:
             return
         h, w = self._arr.shape[:2]
-        self.zoom = max(0.05, min((self.width() - 16) / w, (self.height() - 16) / h))
+        if self.display_mode == "fill":
+            self.zoom = max(0.05, max(self.width() / w, self.height() / h))
+        else:
+            self.zoom = max(0.05, min((self.width() - 16) / w, (self.height() - 16) / h))
         self.ox, self.oy = (self.width() - w * self.zoom) / 2, (self.height() - h * self.zoom) / 2
         self._fit_pending = False
         self.update()
@@ -486,11 +495,21 @@ class CleanerPage(QWidget):
             self.grid_group.addButton(w)
             w.toggled.connect(lambda on: on and self.refresh())
             view_row.addWidget(w)
+        view_row.addWidget(QLabel("View"))
+        self.view_group = QButtonGroup(self)
+        self.center_btn = QRadioButton("Center")
+        self.center_btn.setChecked(True)
+        self.fill_btn = QRadioButton("Fill")
+        for w in (self.center_btn, self.fill_btn):
+            self.view_group.addButton(w)
+            w.toggled.connect(lambda on: on and self._apply_view_mode())
+            view_row.addWidget(w)
         view_row.addStretch(1)
-        left_lay.addLayout(view_row)
         left_lay.addLayout(views, 1)
         self.status = QLabel("Open a square AI portrait render (Ctrl+O). Drop an image anywhere.")
         left_lay.addWidget(self.status)
+        self.time_lbl = QLabel("")
+        left_lay.addWidget(self.time_lbl)
         splitter.addWidget(left)
 
         side = QScrollArea()
@@ -544,6 +563,8 @@ class CleanerPage(QWidget):
         self.pal_grid.setVerticalSpacing(4)
         pl.addWidget(self.pal_widget)
         self.pal_widget.setVisible(False)
+        self.pal_widget.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
+        self.pal_empty.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
         self._refresh_palette_grid()
 
         # pixel editor (paint/erase/pick/fill directly on the Result view)
@@ -664,6 +685,7 @@ class CleanerPage(QWidget):
         urow.addWidget(fit_btn)
         pl.addLayout(urow)
 
+        pl.addStretch(1)
         side.setWidget(panel)
         side.setMinimumWidth(330)
         splitter.addWidget(side)
@@ -704,6 +726,7 @@ class CleanerPage(QWidget):
             return
         self._gen += 1
         gen, self.path = self._gen, path
+        self._load_t0 = time.perf_counter()
         set_key = self.set_combo.currentData() or "elibe"
         use_refs, custom = True, self.custom_cb.isChecked()
         stray = self.stray_cb.currentText()
@@ -743,10 +766,11 @@ class CleanerPage(QWidget):
             self.undo_stack.clear()
             self.redo_stack.clear()
             self.active = self.project.roles[0].name if self.project.roles else "hair"
+            _dt = time.perf_counter() - getattr(self, "_load_t0", time.perf_counter())
             if self.project.original_palette is not None:
-                self.status.setText(f"Loaded {os.path.basename(path)} — using colours from {self.project.original_palette.name}.")
+                self.status.setText(f"Loaded {os.path.basename(path)} in {_dt:.1f}s — using colours from {self.project.original_palette.name}.")
             else:
-                self.status.setText(f"Loaded {os.path.basename(path)} — no source palette detected; pick one with From PNG….")
+                self.status.setText(f"Loaded {os.path.basename(path)} in {_dt:.1f}s — no source palette detected; pick one with From PNG….")
             self.refresh(fit=True)
 
         def failed(tb):
@@ -985,21 +1009,42 @@ class CleanerPage(QWidget):
         m = re.match(r"([a-z]+)-r(\d+)-c(\d+)", pid)
         return f"{m.group(1).title()} r{int(m.group(2))} c{int(m.group(3))}" if m else (pid or "?")
 
+    def _deferred(self, label: str, work):
+        """Repaint with a busy cursor/status first, then run the (slow) work
+        on the next event-loop tick so dropdowns apply without a frozen UI."""
+        self.status.setText(label)
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        QTimer.singleShot(0, lambda: self._finish_deferred(work))
+
+    def _finish_deferred(self, work):
+        try:
+            work()
+        finally:
+            QApplication.restoreOverrideCursor()
+
     def _apply_set(self):
         if self.project is None:
             return
-        self._push_undo()
-        try:
-            self.project.set_game(self.set_combo.currentData())
-        except Exception as e:
-            self.status.setText(f"Could not switch palette set: {e}")
-            return
-        self.refresh()
+        key = self.set_combo.currentData()
+        def work():
+            self._push_undo()
+            try:
+                self.project.set_game(key)
+            except Exception as e:
+                self.status.setText(f"Could not switch palette set: {e}")
+                return
+            self.refresh()
+            self.status.setText(f"Palette set applied ({key}).")
+        self._deferred("Applying palette set…", work)
 
     def _stray_changed(self, text):
-        if self.project is not None:
+        if self.project is None:
+            return
+        def work():
             self.project.stray_mode = text
             self.refresh()
+            self.status.setText(f"Stray pixels: {text}.")
+        self._deferred(f"Applying stray pixels: {text}…", work)
 
     def _on_custom(self):
         if self.project is None:
@@ -1009,7 +1054,16 @@ class CleanerPage(QWidget):
             if self.source_palette is None and self.path:
                 self.source_palette = _automatic_palette(self.path, self.src)
             self.project.original_palette = self.source_palette
-        self.refresh()
+        def _done_custom():
+            self.refresh()
+            self.status.setText(f"Custom Engine {'on' if self.project.custom_engine else 'off'}.")
+        self._deferred("Applying Custom Engine…", _done_custom)
+
+    def _apply_view_mode(self):
+        mode = "fill" if self.fill_btn.isChecked() else "center"
+        for cv in (self.src_canvas, self.res_canvas):
+            cv.display_mode = mode
+            cv.fit()
 
     def fit_views(self):
         self.src_canvas.fit()
@@ -1019,6 +1073,7 @@ class CleanerPage(QWidget):
     def refresh(self, fit: bool = False):
         if self.project is None:
             return
+        _t0 = time.perf_counter()
         self.count_lbl.setText(f"Colours used: {self.project.used_slots()} / {self.project.role_limit}")
         self._refresh_palette_grid()
         self.src_canvas.set_array(self.project.small, fit=fit)
@@ -1039,6 +1094,7 @@ class CleanerPage(QWidget):
         self.undo_btn.setEnabled(bool(self.undo_stack))
         self.redo_btn.setEnabled(bool(self.redo_stack))
         self.content_changed.emit()
+        self.time_lbl.setText(f"Rendered in {(time.perf_counter() - _t0) * 1000:.0f} ms")
 
     def _edit_palette_color(self, i: int, old):
         """Click a palette swatch to replace that entry's colour."""
@@ -1411,6 +1467,8 @@ class MakerPage(QWidget):
         self.portrait_path = ""
         self.reference_path = ""
         self.result_path = ""
+        self._gen_sizes = None
+        self._gen_t0 = 0.0
         self._build()
         self.refresh_budget()
         self.refresh_history()
@@ -1463,6 +1521,10 @@ class MakerPage(QWidget):
         _gen_col.setSpacing(3)
         _gen_col.addWidget(QLabel(""))
         _gen_col.addWidget(self.gen_btn)
+        self.elapsed_lbl = QLabel("")
+        _gen_col.addWidget(self.elapsed_lbl)
+        self._gen_timer = QTimer(self)
+        self._gen_timer.timeout.connect(self._tick_elapsed)
         bar.addLayout(_gen_col)
         bar.addStretch(1)
         self.progress = QProgressBar()
@@ -1658,12 +1720,14 @@ class MakerPage(QWidget):
 
     # ---- budget -------------------------------------------------------
     def _sizes(self):
-        out = nb3_tab.OUT_DIR
-        try:
-            files = [f for f in os.listdir(out) if f.lower().endswith(".png") and not re.search(r"_alt\d+\.png$", f, re.I)]
-        except OSError:
-            return []
-        return [nb3_tab.read_meta(os.path.join(out, f)).get("size") for f in sorted(files)]
+        if self._gen_sizes is None:
+            out = nb3_tab.OUT_DIR
+            try:
+                files = [f for f in os.listdir(out) if f.lower().endswith(".png") and not re.search(r"_alt\d+\.png$", f, re.I)]
+            except OSError:
+                files = []
+            self._gen_sizes = [nb3_tab.read_meta(os.path.join(out, f)).get("size") for f in sorted(files)]
+        return self._gen_sizes
 
     def refresh_budget(self):
         try:
@@ -1771,10 +1835,15 @@ class MakerPage(QWidget):
 
         self.gen_btn.setEnabled(False)
         self.progress.setVisible(True)
+        self._gen_t0 = time.perf_counter()
+        self.elapsed_lbl.setText("0s")
+        self._gen_timer.start(200)
         self.status.setText(f"Generating {nb3_client.MODEL} ({size})… this usually takes 30–90 s.")
 
         def done(r):
             path, res = r
+            self._gen_timer.stop()
+            self.elapsed_lbl.setText(f"{time.perf_counter() - self._gen_t0:.0f}s")
             self.gen_btn.setEnabled(True)
             self.progress.setVisible(False)
             self.result_path = path
@@ -1787,6 +1856,8 @@ class MakerPage(QWidget):
             self.status.setText(f"Done in {res.elapsed:.0f} s — saved {os.path.basename(path)}")
 
         def failed(tb):
+            self._gen_timer.stop()
+            self.elapsed_lbl.setText(f"{time.perf_counter() - self._gen_t0:.0f}s")
             self.gen_btn.setEnabled(True)
             self.progress.setVisible(False)
             first = tb.strip().splitlines()[-1] if tb.strip() else "error"
@@ -1795,7 +1866,11 @@ class MakerPage(QWidget):
 
         run_async(job, done, failed)
 
+    def _tick_elapsed(self):
+        self.elapsed_lbl.setText(f"{time.perf_counter() - self._gen_t0:.0f}s")
+
     def refresh_history(self):
+        self._gen_sizes = None
         self.hist_list.clear()
         try:
             files = [os.path.join(nb3_tab.OUT_DIR, f) for f in os.listdir(nb3_tab.OUT_DIR) if f.lower().endswith(".png")]
@@ -1841,6 +1916,12 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle(APP_TITLE)
         self.setMinimumSize(760, 520)
+        self.setWindowFlags(Qt.WindowType.Window | Qt.WindowType.FramelessWindowHint)
+        self._hover_cursor = None
+        self._resize_edges = None
+        self._resize_start = None
+        self._resize_pos = None
+        self._move_offset = None
         geo = SETTINGS.value("geometry", None)
         if geo:
             self.restoreGeometry(geo)
@@ -1850,6 +1931,7 @@ class MainWindow(QMainWindow):
         _current_theme._mode = self._theme
         self._icon_buttons: list = []
         central = QWidget()
+        central.setObjectName("CentralRoot")
         self.setCentralWidget(central)
         root = QVBoxLayout(central)
         root.setContentsMargins(10, 8, 10, 6)
@@ -1886,6 +1968,7 @@ class MainWindow(QMainWindow):
             self.tab_group.addButton(b)
             self.tab_btns[key] = (b, icon)
             tl.addWidget(b)
+        self._tab_track = track
         header.addWidget(track)
         header.addStretch(1)
         # theme segmented
@@ -1908,7 +1991,32 @@ class MainWindow(QMainWindow):
             self.theme_group.addButton(b)
             self.theme_btns[mode] = b
             sl.addWidget(b)
+        self._seg_track = seg_track
         header.addWidget(seg_track)
+        win_box = QHBoxLayout()
+        win_box.setSpacing(4)
+        self._win_min_btn = QPushButton()
+        self._win_min_btn.setObjectName("WinBtn")
+        self._win_min_btn.setFixedSize(46, 36)
+        self._win_min_btn.setToolTip("Minimize")
+        self._win_min_btn.clicked.connect(self.showMinimized)
+        self._win_max_btn = QPushButton()
+        self._win_max_btn.setObjectName("WinBtn")
+        self._win_max_btn.setFixedSize(46, 36)
+        self._win_max_btn.setToolTip("Maximize / restore")
+        self._win_max_btn.clicked.connect(self._toggle_max)
+        self._win_close_btn = QPushButton()
+        self._win_close_btn.setObjectName("WinClose")
+        self._win_close_btn.setFixedSize(46, 36)
+        self._win_close_btn.setToolTip("Close")
+        self._win_close_btn.clicked.connect(self.close)
+        for _b in (self._win_min_btn, self._win_max_btn, self._win_close_btn):
+            _b.setIconSize(QSize(18, 18))
+            win_box.addWidget(_b)
+        _fg = THEMES[self._theme]["FG"]
+        self._win_min_btn.setIcon(_icon_pixmap("min", _fg))
+        self._win_close_btn.setIcon(_icon_pixmap("close", _fg))
+        header.addLayout(win_box)
         root.addLayout(header)
 
         self.stack = QStackedWidget()
@@ -1923,6 +2031,8 @@ class MainWindow(QMainWindow):
         saved_tab = SETTINGS.value("tab", "portrait" if nb3_client.load_api_key()[0] else "cleaner")
         self.show_page(saved_tab if saved_tab in self._pages else "cleaner")
         self.cleaner.content_changed.connect(self.preview.auto_update)
+        self._sync_max_icon()
+        QApplication.instance().installEventFilter(self)
         self.set_theme(self._theme, save=False)
 
     def register_icon(self, btn, kind: str, accent: bool = False):
@@ -1931,6 +2041,138 @@ class MainWindow(QMainWindow):
         pal = THEMES[self._theme]
         btn.setIcon(_icon_pixmap(kind, "#ffffff" if accent else pal["FG"]))
         btn.setIconSize(QSize(18, 18))
+
+    def _sync_max_icon(self):
+        kind = "restore" if self.isMaximized() else "max"
+        self._win_max_btn.setIcon(_icon_pixmap(kind, THEMES[_current_theme()]["FG"]))
+
+    def _toggle_max(self):
+        self.showNormal() if self.isMaximized() else self.showMaximized()
+
+    def _resize_edges_at(self, local):
+        w, h = self.frameGeometry().width(), self.frameGeometry().height()
+        edges = Qt.Edges(0)
+        if local.x() < 10:
+            edges |= Qt.Edge.LeftEdge
+        elif local.x() >= w - 10:
+            edges |= Qt.Edge.RightEdge
+        if local.y() < 10:
+            edges |= Qt.Edge.TopEdge
+        elif local.y() >= h - 10:
+            edges |= Qt.Edge.BottomEdge
+        return edges
+
+    def _set_hover_cursor(self, shape):
+        # App-level override cursor: guarantees the resize affordance shows
+        # even over child widgets that set their own cursors.
+        if shape == self._hover_cursor:
+            return
+        if self._hover_cursor is not None:
+            QApplication.restoreOverrideCursor()
+        self._hover_cursor = shape
+        if shape is not None:
+            QApplication.setOverrideCursor(shape)
+
+    def _is_drag_widget(self, watched):
+        return watched is self.title_lbl or watched is self._tab_track or watched is self._seg_track
+
+    _INTERACTIVE = {"QPushButton", "QToolButton", "QComboBox", "QSpinBox", "QDoubleSpinBox",
+                    "QListWidget", "QListView", "QPlainTextEdit", "QTextEdit", "QLineEdit",
+                    "QScrollBar", "QSlider", "QTabBar", "QCheckBox", "QRadioButton", "QSplitterHandle"}
+
+    def _header_bottom(self) -> int:
+        try:
+            return self._tab_track.mapTo(self, self._tab_track.rect().bottomLeft()).y()
+        except Exception:
+            return 76
+
+    def _in_header_drag_area(self, watched, local) -> bool:
+        if type(watched).__name__ in self._INTERACTIVE:
+            return False
+        return self._is_drag_widget(watched) or local.y() <= self._header_bottom()
+
+    def eventFilter(self, watched, event):
+        from PySide6.QtCore import QEvent, QPoint
+        if not isinstance(watched, QWidget) or watched.window() is not self:
+            return False
+        etype = event.type()
+        if etype == QEvent.Type.WindowStateChange:
+            self._sync_max_icon()
+            return False
+        if etype == QEvent.Type.Leave:
+            self._set_hover_cursor(None)
+            return False
+        if etype in (QEvent.Type.MouseButtonPress, QEvent.Type.MouseButtonRelease,
+                     QEvent.Type.MouseMove, QEvent.Type.MouseButtonDblClick):
+            gpos = event.globalPosition().toPoint()
+            local = gpos - self.frameGeometry().topLeft()
+            if etype == QEvent.Type.MouseButtonPress and event.button() == Qt.MouseButton.LeftButton:
+                if watched in (self._win_min_btn, self._win_max_btn, self._win_close_btn):
+                    return False
+                edges = self._resize_edges_at(local)
+                if edges and not self.isMaximized():
+                    self._set_hover_cursor(None)
+                    handle = self.windowHandle()
+                    if handle is not None and handle.startSystemResize(edges):
+                        return True
+                    self._resize_edges = edges
+                    self._resize_start = self.geometry()
+                    self._resize_pos = gpos
+                    return True
+                if self._in_header_drag_area(watched, local):
+                    handle = self.windowHandle()
+                    if handle is not None and handle.startSystemMove():
+                        return True
+                    self._move_offset = local
+                    return True
+            elif etype == QEvent.Type.MouseButtonDblClick:
+                if self._in_header_drag_area(watched, local):
+                    self._toggle_max()
+                    return True
+            elif etype == QEvent.Type.MouseMove:
+                if self._resize_edges is not None and self._resize_start is not None:
+                    g = QRect(self._resize_start)
+                    d = gpos - self._resize_pos
+                    min_w, min_h = self.minimumWidth(), self.minimumHeight()
+                    if self._resize_edges & Qt.Edge.LeftEdge:
+                        g.setLeft(max(g.right() - min_w + 1, min(g.left() + d.x(), g.right())))
+                    if self._resize_edges & Qt.Edge.RightEdge:
+                        g.setRight(max(g.left() + min_w - 1, g.right() + d.x()))
+                    if self._resize_edges & Qt.Edge.TopEdge:
+                        g.setTop(max(g.bottom() - min_h + 1, min(g.top() + d.y(), g.bottom())))
+                    if self._resize_edges & Qt.Edge.BottomEdge:
+                        g.setBottom(max(g.top() + min_h - 1, g.bottom() + d.y()))
+                    self.setGeometry(g)
+                    return True
+                if self._move_offset is not None:
+                    self.move(gpos - self._move_offset)
+                    return True
+                if event.buttons() == Qt.MouseButton.NoButton and not self.isMaximized():
+                    edges = self._resize_edges_at(local)
+                    shape = None
+                    if edges:
+                        horiz = (Qt.Edge.LeftEdge | Qt.Edge.RightEdge)
+                        vert = (Qt.Edge.TopEdge | Qt.Edge.BottomEdge)
+                        if edges & horiz and edges & vert:
+                            shape = (Qt.CursorShape.SizeFDiagCursor
+                                     if (edges & Qt.Edge.RightEdge and edges & Qt.Edge.TopEdge)
+                                     or (edges & Qt.Edge.LeftEdge and edges & Qt.Edge.BottomEdge)
+                                     else Qt.CursorShape.SizeBDiagCursor)
+                        elif edges & horiz:
+                            shape = Qt.CursorShape.SizeHorCursor
+                        else:
+                            shape = Qt.CursorShape.SizeVerCursor
+                    if shape is None and local.y() <= self._header_bottom() \
+                            and type(watched).__name__ not in self._INTERACTIVE:
+                        shape = Qt.CursorShape.SizeAllCursor
+                    self._set_hover_cursor(shape)
+                elif event.buttons() != Qt.MouseButton.NoButton:
+                    self._set_hover_cursor(None)
+            elif etype == QEvent.Type.MouseButtonRelease:
+                if self._resize_edges is not None or self._move_offset is not None:
+                    self._resize_edges = self._resize_start = self._resize_pos = self._move_offset = None
+                    return True
+        return False
 
     def _qtimer(self, fn):
         from PySide6.QtCore import QTimer
@@ -1965,6 +2207,9 @@ class MainWindow(QMainWindow):
             b.setChecked(m == mode)
         for btn, kind, accent in getattr(self, "_icon_buttons", []):
             btn.setIcon(_icon_pixmap(kind, "#ffffff" if accent else pal["FG"]))
+        self._win_min_btn.setIcon(_icon_pixmap("min", pal["FG"]))
+        self._win_close_btn.setIcon(_icon_pixmap("close", pal["FG"]))
+        self._sync_max_icon()
         for card in self.findChildren(Card):
             add_shadow(card, mode)
         self.maker.refresh_budget()
