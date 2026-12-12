@@ -18,6 +18,10 @@ TOPICS = {
         ("Describe the edit",
          "Choose Reference for a full-body image and template, or Description for written changes alone. "
          "Use Preview final to check the exact prompt. Enable Custom Engine to keep more than 16 colours."),
+        ("Change the expression and head",
+         "The Expression tab sends only the portrait. Pick one of 24 presets (or type your own) and set "
+         "Turn / Tilt / Chin to move the head; the vector preview shows the intended brow, lid, mouth and "
+         "head changes before you spend a generation. Preview… opens a larger schematic with the exact cues."),
         ("Generate and compare",
          "Each Generate request is a paid API call. Results are saved in History. Hold Compare to see the original, "
          "turn on Frame overlay to check alignment, or double-click an image to zoom."),
@@ -40,6 +44,15 @@ TOPICS = {
          "Choose a suggested ramp, try Blade’s hair and skin ramps, or press P to sample colours from another "
          "image. Drag a box to pick several shades. Double-click a role swatch to edit a single colour. "
          "Use − and + to adjust the number of shades."),
+        ("Clean stray pixels",
+         "The Stray pixels modes remove single-cell specks an AI render leaves behind. Reference (default) "
+         "compares against the original portrait the render was made from, so real one-pixel detail the "
+         "original had is kept while unsupported specks and small blobs are reverted. Mark stray paints "
+         "what is still suspect in magenta."),
+        ("Paint pixels directly",
+         "Tick Pixel edit and Result becomes the canvas: Paint, Erase, Pick and Fill edit cells directly "
+         "in palette colours (undoable, and included in the export). Hide pal 0 makes the background "
+         "transparent in the Result view so stray foreground pixels stand out while you clean them."),
         ("Check and export",
          "Review the animation in Preview, then press Ctrl+S in Sprite Cleaner. GBA uses 16 colours including "
          "the background at index 0. Custom Engine allows extra colours and saves RGB above 256. "

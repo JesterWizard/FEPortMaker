@@ -348,6 +348,213 @@ def downscale_portrait(rgba: np.ndarray, method: str = "vote", return_info: bool
 
 
 # --------------------------------------------------------------------------
+# stray pixels
+# --------------------------------------------------------------------------
+# An AI render is not a clean pixel grid, so single cells of a colour that matches nothing
+# around them survive the palette mapping (about 1 in 15 cells on a portrait). Most are
+# shade flicker: a cell one shade off its neighbours. Real single pixels, such as an eye
+# highlight or an iris dot, differ from their neighbours by a large step. The threshold
+# (OKLab-like distance from the neighbours' colour) separates the two.
+#
+# The local rule above has two blind spots: it happily deletes a real one-pixel detail the
+# original also had (a tooth glint, an earring, iris dots outside the protected eye zone),
+# and it misses deformities that span two or three cells, because those cells match *each
+# other*. The "Reference" mode fixes both by consulting the original portrait the generation
+# was made from: a cell the original also had (here or one cell away, allowing for a pixel
+# of generation drift) is supported and never touched, while a small group of cells that
+# disagree with the original inside otherwise-unchanged surroundings is reverted to the
+# original's colour. Large areas that differ are the intended edit and are left alone.
+STRAY_SHADE_MAX = 0.25        # "Shades only": remove isolated cells within this distance of their neighbours
+STRAY_ALL = float("inf")      # "All except eyes": remove every isolated cell outside the eyes
+
+# mode name -> (largest shade distance removed, use the reference portrait, also fix small blobs)
+STRAY_MODES: dict[str, tuple[float, bool, bool] | None] = {
+    "Reference": (STRAY_ALL, True, True),
+    "All except eyes": (STRAY_ALL, False, False),
+    "Shades only": (STRAY_SHADE_MAX, True, False),
+    "Off": None,
+}
+REF_SUPPORT_TOL = 0.10        # replacement backed by the new neighbourhood within this distance
+REF_CENTRE_TOL = 0.08         # new cell within this OKLab distance of the reference cell here = supported
+REF_NEAR_TOL = 0.045          # ...or this close to a neighbouring reference cell (drifted detail)
+REF_BLOB_MAX = 6              # largest disagreeing group the Reference mode reverts wholesale
+REF_BLOB_RING_AGREE = 0.65    # ...provided most of the ring around it still agrees with the reference
+
+_NEIGH8 = ((-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1))
+
+
+def _neighbour_stack(idx: np.ndarray) -> np.ndarray:
+    """(H, W, 8) palette indices of the eight neighbours, -1 outside the sheet."""
+    h, w = idx.shape
+    out = np.full((h, w, 8), -1, np.int32)
+    for k, (dy, dx) in enumerate(_NEIGH8):
+        ys = slice(max(0, -dy), h - max(0, dy))
+        yd = slice(max(0, dy), h - max(0, -dy))
+        xs = slice(max(0, -dx), w - max(0, dx))
+        xd = slice(max(0, dx), w - max(0, -dx))
+        out[ys, xs, k] = idx[yd, xd]
+    return out
+
+
+def stray_cells(idx: np.ndarray) -> np.ndarray:
+    """Bool mask of cells whose colour matches none of their eight neighbours."""
+    nb = _neighbour_stack(np.asarray(idx, np.int32))
+    return ~(nb == np.asarray(idx, np.int32)[..., None]).any(-1)
+
+
+def _majority_neighbour(idx: np.ndarray) -> np.ndarray:
+    """Palette index most of each cell's eight neighbours share (-1 outside / no valid neighbour)."""
+    nb = _neighbour_stack(idx)
+    weight = np.array([1, 2, 1, 2, 2, 1, 2, 1], np.int32)      # 4-neighbours are at 1, 3, 4, 6
+    # votes for each neighbour's value, summed over all eight neighbours (no palette-sized table)
+    votes = np.zeros(nb.shape, np.int32)
+    for k in range(8):
+        same = (nb == nb[..., k:k + 1]) & (nb >= 0)
+        votes[..., k] = np.where(nb[..., k] >= 0, (same * weight).sum(-1), -1)   # outside cells never win
+    best = np.argmax(votes, -1)
+    return np.take_along_axis(nb, best[..., None], -1)[..., 0]
+
+
+def _shifted_min_dist(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """Per cell, the smallest OKLab distance between a[y,x] and b over b's 3x3 neighbourhood."""
+    bp = np.pad(b, ((1, 1), (1, 1), (0, 0)), mode="edge")
+    h, w = a.shape[:2]
+    best = np.full((h, w), np.inf)
+    for dy in range(3):
+        for dx in range(3):
+            d = np.sqrt(((a - bp[dy:dy + h, dx:dx + w]) ** 2).sum(-1))
+            best = np.minimum(best, d)
+    return best
+
+
+def _reference_maps(idx: np.ndarray, pal, small_lab: np.ndarray, reference: np.ndarray):
+    """(reference palette indices, reference Lab, supported mask) for a downscaled reference.
+
+    A cell is *supported* when the reference had this cell's colour at the same place or one
+    cell away (generation drift), or when the reference maps to the same palette index here.
+    Supported cells are real detail carried over from the original, never deformities.
+    """
+    ref = E._as_rgba(reference)
+    ref_lab = E._to_lab(ref[..., :3].reshape(-1, 3)).reshape(ref.shape[:2] + (3,)).astype(np.float64)
+    pal_lab = _lab(list(pal))
+    ref_idx = np.zeros(ref_lab.shape[:2], np.int32)
+    opaque = ref[..., 3] >= E.ALPHA_CUTOFF
+    if opaque.any():
+        ref_idx[opaque] = E._sqdist(ref_lab[opaque], pal_lab).argmin(1)
+    supported = ref_idx == np.asarray(idx, np.int32)
+    if small_lab is not None and np.shape(small_lab) == ref_lab.shape:
+        small_lab = np.asarray(small_lab, np.float64)
+        centre = np.sqrt(((small_lab - ref_lab) ** 2).sum(-1))
+        supported |= centre <= REF_CENTRE_TOL
+        supported |= _shifted_min_dist(small_lab, ref_lab) <= REF_NEAR_TOL
+    return ref_idx, ref_lab, supported
+
+
+def _ref_blob_mask(idx: np.ndarray, ref_idx: np.ndarray, supported: np.ndarray, protect) -> np.ndarray:
+    """Small groups of cells that disagree with the reference inside unchanged surroundings.
+
+    These are the 2-6 cell deformities the isolated-cell rule cannot see. A group qualifies
+    when at most REF_BLOB_MAX of its cells differ from the reference and most of the ring
+    around it still agrees with the reference, i.e. it sits in a part of the portrait the
+    generation was not asked to change.
+    """
+    from scipy import ndimage
+    diff = (np.asarray(idx, np.int32) != ref_idx) & ~supported
+    if protect is not None:
+        diff &= ~np.asarray(protect, bool)
+    if not diff.any():
+        return diff
+    cross = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]])
+    lbl, n = ndimage.label(diff, structure=cross)
+    if n == 0:
+        return diff
+    sizes = np.bincount(lbl.ravel(), minlength=n + 1)
+    agree = np.asarray(idx, np.int32) == ref_idx
+    out = np.zeros(diff.shape, bool)
+    for cid in np.flatnonzero((sizes >= 1) & (sizes <= REF_BLOB_MAX)):
+        if cid == 0:
+            continue
+        comp = lbl == cid
+        ring = (_neighbour_stack(comp.astype(np.int32)) == 1).any(-1) & ~comp
+        if ring.sum() >= 3 and agree[ring].mean() >= REF_BLOB_RING_AGREE:
+            out |= comp
+    return out
+
+
+def suspect_cells(idx: np.ndarray, pal, small_lab=None, reference=None, protect=None) -> np.ndarray:
+    """Cells still suspect after a pass: isolated, and (with a reference) not supported by it.
+
+    With a reference, qualifying small disagreeing groups are included too, so *Mark stray*
+    shows exactly what the Reference mode would still revert.
+    """
+    idx = np.asarray(idx, np.int32)
+    iso = stray_cells(idx)
+    if reference is None or np.asarray(reference).shape[:2] != idx.shape:
+        return iso
+    if small_lab is None:
+        small_lab = _lab(list(pal))[idx]
+    ref_idx, _ref_lab, supported = _reference_maps(idx, pal, small_lab, reference)
+    out = iso & ~supported
+    if protect is not None:
+        out &= ~np.asarray(protect, bool)
+    return out | _ref_blob_mask(idx, ref_idx, supported, protect)
+
+
+def remove_stray(idx: np.ndarray, pal, max_shade: float = STRAY_SHADE_MAX, protect=None,
+                 reference=None, small_lab=None, blobs: bool = False):
+    """Replace stray cells, using the reference portrait when one is given.
+
+    Without a reference this is the local rule: an isolated cell takes the colour most of
+    its neighbours share, unless that colour is more than max_shade away (OKLab, in the
+    palette's space). With a reference (the downscaled original), cells the original also
+    had are protected, replacements prefer the original's colour at that cell when the
+    neighbourhood supports it, and with blobs=True small disagreeing groups in unchanged
+    surroundings are reverted to the original outright. Cells under the protect mask (the
+    eyes) are never changed. Returns (new indices, removed count, mask of cells still suspect).
+    """
+    idx = np.asarray(idx, np.int32)
+    pal_lab = _lab(list(pal))
+    use_ref = reference is not None and np.asarray(reference).shape[:2] == idx.shape
+    if use_ref and small_lab is None:
+        small_lab = pal_lab[idx]
+    ref_idx = ref_lab = supported = None
+    if use_ref:
+        ref_idx, ref_lab, supported = _reference_maps(idx, pal, small_lab, reference)
+    out = idx.copy()
+    removed = 0
+    if use_ref and blobs:
+        blob = _ref_blob_mask(out, ref_idx, supported, protect)
+        if blob.any():
+            out[blob] = ref_idx[blob]
+            removed += int(blob.sum())
+    iso = stray_cells(out)
+    if iso.any():
+        maj = _majority_neighbour(out)
+        pref = maj
+        if use_ref:
+            # Prefer the original's colour here, but only when the new neighbourhood backs
+            # it up (it is a neighbour's colour, or the reference colour is found nearby in
+            # the new render) - a generation that drifted a pixel must not resurrect a
+            # colour from the wrong side of an edge.
+            near_new = _shifted_min_dist(ref_lab, np.asarray(small_lab, np.float64)) <= REF_SUPPORT_TOL
+            backed = near_new | (ref_idx == maj) | (ref_idx[..., None] == _neighbour_stack(out)).any(-1)
+            pref = np.where(backed & (ref_idx != out), ref_idx, maj)
+        dist = np.linalg.norm(pal_lab[out] - pal_lab[np.clip(pref, 0, len(pal_lab) - 1)], axis=-1)
+        fix = iso & (pref >= 0) & (pref != out) & (dist <= max_shade)
+        if protect is not None:
+            fix &= ~np.asarray(protect, bool)
+        if use_ref:
+            fix &= ~supported
+        out[fix] = pref[fix]
+        removed += int(fix.sum())
+    if use_ref:
+        left = suspect_cells(out, pal, small_lab, reference, protect)
+    else:
+        left = stray_cells(out)
+    return out, removed, left
+
+
+# --------------------------------------------------------------------------
 # project state
 # --------------------------------------------------------------------------
 
@@ -371,7 +578,8 @@ class PortraitProject:
     """All state for one portrait: small image, roles, palette, mapping."""
 
     def __init__(self, src_rgba, set_key: str = "elibe", lib=None, method: str = "vote",
-                 auto: bool = False, use_refs: bool = True):
+                 auto: bool = False, use_refs: bool = True, reference_rgba=None,
+                 reference_name: str = ""):
         self.lib = _load_lib(lib)
         # also offer the reference ramps (fe_library lib["refs"], e.g. Blade's hair / skin sheets)
         self.use_refs = bool(use_refs)
@@ -389,10 +597,28 @@ class PortraitProject:
         # with that role's existing ramp (by relative lightness) and cost no
         # extra palette slots - e.g. black hair-ties painted with the eye red.
         self.recolor: dict[str, np.ndarray] = {}
+        # direct pixel edits on the result (Pixel edit mode in the Sprite Cleaner):
+        # (y, x) -> RGB colour to force there, or None to erase to the background.
+        # Stored by colour, not palette index, so edits follow the colour when the
+        # palette/roles change; applied at the end of render_indices.
+        self.pixel_edits: dict[tuple[int, int], tuple[int, int, int] | None] = {}
         # eye / mouth frame cleanup (fe_frames): only the eyes / mouth are copied from
         # the frames, everything else is the face, so nothing flickers when they play
         self.frame_fix: dict = fe_frames.default_settings()
         self.frame_info: dict = {}
+        # stray pixels (see remove_stray / STRAY_MODES). The reference is the original
+        # portrait this image was generated from, downscaled to the same grid; it is what
+        # lets the Reference mode tell carried-over detail from generation deformities.
+        # Off by default at engine level (exact-render callers see upstream behaviour);
+        # the app sets this from its Stray pixels setting (default Reference) on load.
+        self.stray_mode: str = "Off"
+        self.reference: np.ndarray | None = None        # (112,128,4) uint8, same grid as small
+        self.reference_name: str = ""
+        self._reference_distinct = False                # reference differs from this image itself
+        if reference_rgba is not None:
+            self.set_reference(reference_rgba, reference_name)
+        self.stray_info: dict = {"removed": 0, "left": 0}
+        self.stray_mask: np.ndarray | None = None
         self.before_cleanup = None
         self._analyse()
         for r in self.roles:            # something sane before any guess
@@ -401,6 +627,34 @@ class PortraitProject:
             self.auto_guess()
 
     # ---- basics ---------------------------------------------------------
+    @property
+    def stray_max_shade(self) -> float | None:
+        """Legacy view of stray_mode: the largest shade distance the mode removes (None = off)."""
+        params = STRAY_MODES.get(getattr(self, "stray_mode", "Reference"))
+        return None if params is None else params[0]
+
+    @stray_max_shade.setter
+    def stray_max_shade(self, value) -> None:
+        if value is None:
+            self.stray_mode = "Off"
+        elif value == STRAY_SHADE_MAX:
+            self.stray_mode = "Shades only"
+        else:
+            self.stray_mode = "All except eyes"
+
+    def set_reference(self, reference_rgba, name: str = "") -> None:
+        """Set the original portrait used to spot generation deformities (downscaled once)."""
+        arr = E._as_rgba(reference_rgba)
+        if arr.shape == (OUT_H, OUT_W, 4):
+            small = np.array(arr, np.uint8, copy=True)
+        else:
+            small = downscale_portrait(arr)
+        self.reference = small
+        self.reference_name = name or self.reference_name
+        # A sheet opened as its own reference supports every cell; treat it as no reference
+        # so the local rule still applies to it.
+        self._reference_distinct = not np.array_equal(small, self.small)
+
     def _canon_set(self, set_key: str) -> str:
         sets = self.lib["sets"]
         if set_key in sets:
@@ -1303,6 +1557,46 @@ class PortraitProject:
             out, skin_ids = self._role_indices(pal)
         self.before_cleanup = np.array(pal, np.uint8)[out]
         out, self.frame_info = fe_frames.clean_sheet(out, pal, self.frame_fix, skin_ids=skin_ids)
+        mode = self.stray_mode if self.stray_mode in STRAY_MODES else "Reference"
+        params = STRAY_MODES[mode]
+        reference = self.reference if (self._reference_distinct and params is not None and params[1]) else None
+        # The eyes stay untouched in every mode; with a reference the ring is wider (brows
+        # and lash flicker a generation was asked to change sit just outside it) and the
+        # mouth frames are protected too - clean_sheet already rebuilt those from the face,
+        # and an expression edit legitimately redraws a few lip pixels there.
+        protect = self._eye_zone(expand=2 if mode == "Reference" else 1)
+        if mode == "Reference" and self._reference_distinct:
+            if protect is None:
+                protect = _box_mask(MOUTH_BOX)
+            else:
+                protect = protect | _box_mask(MOUTH_BOX)
+        if params is None:
+            removed = 0
+            ref = self.reference if self._reference_distinct else None
+            self.stray_mask = suspect_cells(out, pal, self.lab, ref, protect)
+        else:
+            max_shade, _use_ref, blobs = params
+            out, removed, self.stray_mask = remove_stray(
+                out, pal, max_shade, protect=protect, reference=reference,
+                small_lab=self.lab, blobs=blobs)
+        self.stray_info = {"removed": removed, "left": int(self.stray_mask.sum())}
+        if self.pixel_edits:
+            pal_lab = _lab(pal)
+            nearest: dict[tuple[int, int, int], int] = {}
+            for (y, x), colour in self.pixel_edits.items():
+                if not (0 <= y < out.shape[0] and 0 <= x < out.shape[1]):
+                    continue
+                if colour is None:
+                    out[y, x] = 0
+                else:
+                    idx = nearest.get(colour)
+                    if idx is None:
+                        idx = int(np.argmin(((pal_lab - _lab([colour])[0]) ** 2).sum(1)))
+                        nearest[colour] = idx
+                    out[y, x] = idx
+                if self.stray_mask is not None:
+                    self.stray_mask[y, x] = False      # hand edits are intentional, never "stray"
+            self.stray_info["left"] = int(self.stray_mask.sum()) if self.stray_mask is not None else 0
         return out, pal
 
     def _role_indices(self, pal):
@@ -1376,6 +1670,19 @@ class PortraitProject:
         skin_ids = role_src["skin"][1] if "skin" in role_src else ()
         return out, skin_ids
 
+    def _eye_zone(self, expand: int = 1):
+        """The eyes role plus a ring of cells around it: highlights and iris dots stay untouched."""
+        try:
+            m = self.role("eyes").mask
+        except KeyError:
+            return None
+        if m is None or not m.any():
+            return None
+        m = np.asarray(m, bool)
+        for _ in range(max(0, int(expand))):
+            m = m | (_neighbour_stack(m.astype(np.int32)) == 1).any(-1)
+        return m
+
     def render(self) -> np.ndarray:
         idx, pal = self.render_indices()
         p = np.array(pal, np.uint8)
@@ -1429,11 +1736,17 @@ class PortraitProject:
         return {
             "version": 1, "set": self.set_key, "use_refs": self.use_refs,
             "custom_engine": self.custom_engine,
+            "stray_mode": self.stray_mode,
+            "reference": ({"name": self.reference_name,
+                           "small": base64.b64encode(self.reference.tobytes()).decode("ascii")}
+                          if self.reference is not None else None),
             "original_palette": ({"name": self.original_palette.name,
                                   "colors": [_hex(c) for c in self.original_palette.colors],
                                   "full_colors": [_hex(c) for c in self.original_palette.full_colors],
                                   "omitted": [_hex(c) for c in self.original_palette.omitted]}
                                  if self.original_palette else None),
+            "pixel_edits": [[y, x, _hex(c) if c is not None else None]
+                            for (y, x), c in sorted(self.pixel_edits.items())],
             "roles": [{"name": r.name, "label": r.label, "count": r.count,
                        "mask": pack(r.mask), "ramp": [_hex(c) for c in (r.ramp or [])],
                        "ramp_id": r.ramp_id, "lock": r.lock,
@@ -1449,6 +1762,19 @@ class PortraitProject:
     def from_dict(cls, d: dict, src_rgba, lib=None) -> "PortraitProject":
         p = cls(src_rgba, d.get("set", "elibe"), lib, use_refs=d.get("use_refs", True))
         p.custom_engine = bool(d.get("custom_engine", False))
+        if d.get("stray_mode") in STRAY_MODES:
+            p.stray_mode = d["stray_mode"]
+        for y, x, c in d.get("pixel_edits") or []:
+            p.pixel_edits[(int(y), int(x))] = _rgb(c) if c else None
+        if ref := d.get("reference"):
+            try:
+                raw = np.frombuffer(base64.b64decode(ref["small"]), np.uint8)
+                if raw.size == OUT_H * OUT_W * 4:
+                    p.reference = raw.reshape(OUT_H, OUT_W, 4).copy()
+                    p.reference_name = str(ref.get("name", "") or "")
+                    p._reference_distinct = not np.array_equal(p.reference, p.small)
+            except (ValueError, KeyError):
+                pass
         if source := d.get("original_palette"):
             p.original_palette = OriginalPalette(source["name"], tuple(map(_rgb, source["colors"])),
                                                  tuple(map(_rgb, source.get("omitted", []))),

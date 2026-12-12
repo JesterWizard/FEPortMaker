@@ -320,6 +320,32 @@ def test_upload_scale_preserves_exact_pixels():
     assert T.prepare_portrait(large, True, "Original size")[0] is large
 
 
+def test_expression_presets_head_and_vector_preview():
+    import nb3_tab as T
+    import nb3_expressions as X
+    import nb3_vector as V
+    import numpy as np
+
+    assert len(X.EXPRESSION_NAMES) >= 24
+    for name in X.EXPRESSION_NAMES:
+        assert X.mock_spec(name) is not None, name
+        assert "Brows" in X.cues_text(name) and "Mouth" in X.cues_text(name)
+    assert X.head_text() == X.HEAD_DEFAULT_TEXT
+    combo = X.head_text("Clearer turn to viewer's right", "Tilted, top toward viewer's left",
+                        "Chin slightly down")
+    assert "viewer's right" in combo and "Lower the chin" in combo
+    prompt = T.compose_prompt(T.VARIATION_TEMPLATE, "", "", "", False,
+                              expression="Wink", cues="CUES", head=combo)
+    assert "Wink" in prompt and "CUES" in prompt and "viewer's right" in prompt
+    assert "{head}" not in prompt and "{expression}" not in prompt
+    # vector preview needs no portrait and changes with the head options
+    base = V.render("Wink", size=120)
+    turned = V.render("Wink", "Clearer turn to viewer's left", size=120)
+    assert base.size == (120, 120)
+    assert not np.array_equal(np.asarray(base), np.asarray(turned))
+    assert V.render("NoSuchPreset").size == (510, 510)
+
+
 def main() -> int:
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
     failed = 0
