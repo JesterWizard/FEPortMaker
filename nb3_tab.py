@@ -304,7 +304,7 @@ class PortraitMakerTab(ttk.Frame):
         self.send_to_cleaner = send_to_cleaner
         self.custom_var = custom_engine if custom_engine is not None else tk.BooleanVar(value=False)
         self.on_engine_change = on_engine_change
-        self.input_counts = {}
+        self.portrait_color_count = 0
         self.keys_active = lambda: True
         self.s = load_settings()
         self.worker = Worker(root, self._task_error)
@@ -318,7 +318,7 @@ class PortraitMakerTab(ttk.Frame):
         self._meta: dict = {}
         self._build_styles()
         self._build()
-        self.custom_var.trace_add("write", lambda *_: self._palette_warnings())
+        self.custom_var.trace_add("write", lambda *_: self._update_portrait_warning())
         self._load_initial_images()
         self.refresh_key_status()
         self.refresh_history()
@@ -413,16 +413,16 @@ class PortraitMakerTab(ttk.Frame):
         controls.bind("<Configure>", fit_options)
         for var in (self.upload_var, self.pad_var):
             var.trace_add("write", lambda *_: self._show_portrait())
+        self.portrait.palette_warning = ttk.Label(self.portrait, wraplength=310)
+        self.portrait.bind("<Configure>", lambda e: self.portrait.palette_warning.configure(
+            wraplength=max(160, e.width - 12)), add="+")
+
         self.reference = ImagePanel(body, "FULL-BODY REFERENCE",
                                     "Drop the reference image here\n(or click to open)",
                                     on_open=lambda: self.open_dialog("reference"),
                                     on_drop=lambda ps: self.on_drop("reference", ps),
                                     on_clear=lambda: self.set_input("reference", ""))
         self.reference.grid(row=0, column=1, sticky="nsew", padx=4, pady=(0, 4))
-        for panel in (self.portrait, self.reference):
-            panel.palette_warning = ttk.Label(panel, foreground="#efb769", wraplength=310)
-            panel.bind("<Configure>", lambda e, p=panel: p.palette_warning.configure(
-                wraplength=max(160, e.width - 12)), add="+")
 
         # result panel (under the portrait, for easy comparison)
         self.result = ImagePanel(body, "RESULT", "The generated PNG appears here.")
@@ -616,19 +616,19 @@ class PortraitMakerTab(ttk.Frame):
         return compose_prompt(self.template(), self.pdesc_var.get(), self.rdesc_var.get(),
                               self.changes(), self.custom_var.get())
 
-    def _palette_warnings(self):
-        for which, panel in (("portrait", self.portrait), ("reference", self.reference)):
-            count = self.input_counts.get(which, 0)
-            label = panel.palette_warning
-            if count <= 16:
-                label.pack_forget()
-                continue
-            amount = f"{count:,}" if count <= 128 * 128 else "Over 16,384"
-            msg = f"{amount} colours exceed the GBA limit of 16."
-            if which == "portrait" and not self.custom_var.get():
-                msg += " Choose Custom Engine to keep the full palette."
-            label.configure(text=msg, foreground=MUTED if self.custom_var.get() else "#efb769")
-            label.pack(before=panel.canvas, fill="x", pady=(2, 0))
+    def _update_portrait_warning(self):
+        count = self.portrait_color_count
+        label = self.portrait.palette_warning
+        if count <= 16:
+            label.pack_forget()
+            return
+        amount = f"{count:,}" if count <= 128 * 128 else "Over 16,384"
+        msg = f"{amount} colours exceed the GBA limit of 16."
+        custom = self.custom_var.get()
+        if not custom:
+            msg += " Choose Custom Engine to keep the full palette."
+        label.configure(text=msg, foreground=MUTED if custom else "#efb769")
+        label.pack(before=self.portrait.canvas, fill="x", pady=(2, 0))
 
     def reset_template(self) -> None:
         default = DEFAULT_TEMPLATE
@@ -700,10 +700,10 @@ class PortraitMakerTab(ttk.Frame):
         panel = self.portrait if which == "portrait" else self.reference
         if not path:
             panel.set_image(None)
-            self.input_counts.pop(which, None)
-            self._palette_warnings()
             if which == "portrait":
                 self.portrait_src = None
+                self.portrait_color_count = 0
+                self._update_portrait_warning()
             self.s[f"{which}_path"] = ""
             return
         try:
@@ -712,15 +712,14 @@ class PortraitMakerTab(ttk.Frame):
             if not quiet:
                 messagebox.showerror(TITLE, f"Could not open image:\n{path}\n\n{e}", parent=self.root)
             return
-        # Count the unpadded input, ignoring unused indexed slots and hidden RGB.
-        entries = img.getcolors(maxcolors=128 * 128)
-        if entries is None:
-            count = 128 * 128 + 1
-        else:
-            count = len({c[:3] if c[3] >= 128 else None for _, c in entries})
-        self.input_counts[which] = count
-        self._palette_warnings()
         if which == "portrait":
+            # Only the unpadded GBA sheet has a palette budget.
+            entries = img.getcolors(maxcolors=128 * 128)
+            if entries is None:
+                self.portrait_color_count = 128 * 128 + 1
+            else:
+                self.portrait_color_count = len({c[:3] if c[3] >= 128 else None for _, c in entries})
+            self._update_portrait_warning()
             self.portrait_src = img
             self.portrait.path = path
             self._show_portrait()

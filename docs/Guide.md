@@ -12,7 +12,7 @@ Open **API key** and enter a key from a [Google AI Studio](https://aistudio.goog
 
 ### Choose an input size
 
-Open the base portrait or drop it on the GBA Portrait panel. The app warns when a portrait or reference contains more than 16 colours. For a custom game with a larger palette, enable **Custom Engine** beside **Pad to square**.
+Open the base portrait or drop it on the GBA Portrait panel. Only the GBA Portrait panel warns when the sheet exceeds 16 colours. Full-body reference art can use any number of colours. For a custom game with a larger palette, enable **Custom Engine** beside **Pad to square**.
 
 **Upload** controls the base portrait sent to the model. The dimensions below the portrait show the actual input size.
 

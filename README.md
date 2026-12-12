@@ -2,7 +2,7 @@
 
 Prepare **128 × 112 Fire Emblem portrait sheets**, adjust their palettes, and check blinks and speech before saving. Sprite Cleaner and Preview work offline. The optional Portrait Maker tab sends edits to Google's Nano Banana 3 using your own paid Gemini API key.
 
-**[Download v0.95.2](Builds/FEPortMaker%20v0.95.2.zip)** · [All builds](Builds/) · [User guide](docs/Guide.md)
+**[Download v0.95.3](Builds/FEPortMaker%20v0.95.3.zip)** · [All builds](Builds/) · [User guide](docs/Guide.md)
 
 ## Run on Windows
 

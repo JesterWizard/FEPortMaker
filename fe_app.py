@@ -60,7 +60,7 @@ except Exception:  # pragma: no cover - startup failure path (pythonw has no con
         pass
     raise
 
-APP_TITLE = "FE Portrait Maker v0.95.2"
+APP_TITLE = "FE Portrait Maker v0.95.3"
 SETTINGS_PATH = os.path.join(ROOT_DIR, "fe_settings.json")
 IMG_TYPES = [("Images", "*.png *.jpg *.jpeg *.webp"), ("PNG", "*.png"), ("JPEG", "*.jpg *.jpeg"),
              ("WebP", "*.webp"), ("All files", "*.*")]

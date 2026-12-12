@@ -277,12 +277,21 @@ def test_custom_engine_and_source_warnings():
                 src[10:50, 10+i:11+i] = (i*7, i*3, 128)
             path = str(Path(tmp) / "source.png")
             Image.fromarray(src).save(path)
-            pm.set_input("portrait", path)
-            pm.set_input("reference", path)
+            # Full-body art is unrestricted, even when it has more than 16,384 colours.
+            ref = Path(tmp) / "reference.png"
+            gradient = np.zeros((256, 256, 3), np.uint8)
+            gradient[:, :, 0], gradient[:, :, 1] = np.indices((256, 256))
+            Image.fromarray(gradient).save(ref)
+            with patch.object(Image.Image, "getcolors", side_effect=AssertionError("counted reference colours")):
+                pm.set_input("reference", str(ref))
             root.update()
-            for panel in (pm.portrait, pm.reference):
-                assert panel.palette_warning.winfo_ismapped()
-                assert "32 colours" in panel.palette_warning.cget("text")
+            assert pm.reference.image.size == (256, 256)
+            assert not hasattr(pm.reference, "palette_warning")
+            assert not pm.portrait.palette_warning.winfo_manager()
+            pm.set_input("portrait", path)
+            root.update()
+            assert pm.portrait.palette_warning.winfo_ismapped()
+            assert "32 colours" in pm.portrait.palette_warning.cget("text")
             # The toggle stays with the upload settings, above the warning,
             # even when the narrower reference layout needs a second row.
             toggle = pm.custom_cb
@@ -298,10 +307,13 @@ def test_custom_engine_and_source_warnings():
                 if mode == 1:
                     assert toggle.grid_info()["column"] == 1
             pm.set_input("reference", "")
-            assert not pm.reference.palette_warning.winfo_manager()
+            assert pm.portrait.palette_warning.winfo_ismapped()
             assert "16 colors" in pm.final_prompt()
             pm.custom_cb.invoke()
             assert app.custom_var.get() and "16 colors" not in pm.final_prompt()
+            assert "Choose Custom Engine" not in pm.portrait.palette_warning.cget("text")
+            pm.set_input("portrait", "")
+            assert not pm.portrait.palette_warning.winfo_manager()
             pm.prompt_tabs.select(1)
             pm.custom_txt.insert("1.0", "Change the expression.")
             assert "16 colors" not in pm.final_prompt()

@@ -4,6 +4,7 @@ Download the ZIP for the version you want, extract it, and run **Run FE Portrait
 
 | Version | Changes |
 | --- | --- |
+| [v0.95.3](FEPortMaker%20v0.95.3.zip) | Portrait Maker checks the 16-colour limit only on the GBA Portrait. Full-body references can use any palette. |
 | [v0.95.2](FEPortMaker%20v0.95.2.zip) | Resizable help for all three tabs, keyboard shortcuts and a smaller installation without OpenCV. Includes the v0.95.1 half-blink fixes. |
 
 ## Publish another build
