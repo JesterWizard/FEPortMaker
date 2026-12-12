@@ -1,0 +1,50 @@
+# Local editor state, drafts, API credentials and generation history
+*_settings.json
+settings.json
+nb3_outputs/
+.env
+.env.*
+*api_key*
+*apikey*
+credentials*.json
+secrets.*
+*.log
+
+# Preview images, exports, screenshots and experiments
+/previews/
+/preview/
+/samples/
+/_scratch/
+/screenshots/
+/exports/
+*.png
+*.gif
+*.webp
+*.bmp
+*.jpg
+*.jpeg
+*.apng
+*.mp4
+*.hex
+*.gpl
+!data/gbafe_sheet.png
+!data/refs/blade_hair.png
+!data/refs/blade_skin.png
+
+# Python and local tools
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.ruff_cache/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Only versioned release packages belong in Builds
+*.zip
+!/Builds/FEPortMaker v[0-9]*.zip

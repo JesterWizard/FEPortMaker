@@ -1,0 +1,8192 @@
+{
+ "version": 1,
+ "refs": {
+  "blade": {
+   "label": "Blade's references",
+   "credit": "Hair Color Reference and Dark & Tan Skin Tone Examples compiled by Blade (skin body by AK), shared 'For Spriters'",
+   "outline": "#382040",
+   "portraits": [
+    {
+     "id": "bladehair-r01-c01",
+     "row": 1,
+     "col": 1,
+     "x": 6,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#78394C",
+      "#B0606C",
+      "#E89088"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c02",
+     "row": 1,
+     "col": 2,
+     "x": 39,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#7C3444",
+      "#C8585C",
+      "#F08878"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c03",
+     "row": 1,
+     "col": 3,
+     "x": 72,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#5C283C",
+      "#9C2C44",
+      "#EC3848"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c04",
+     "row": 1,
+     "col": 4,
+     "x": 105,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#682C3C",
+      "#AC3444",
+      "#F8404C"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c05",
+     "row": 1,
+     "col": 5,
+     "x": 138,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#781C24",
+      "#C0241C",
+      "#F83830"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c06",
+     "row": 1,
+     "col": 6,
+     "x": 171,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C2034",
+      "#A03040",
+      "#D04C38"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c07",
+     "row": 1,
+     "col": 7,
+     "x": 204,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#7C342C",
+      "#C45840",
+      "#FC8864"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c08",
+     "row": 1,
+     "col": 8,
+     "x": 237,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#8C4C2C",
+      "#CC6030",
+      "#F88C38"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c09",
+     "row": 1,
+     "col": 9,
+     "x": 270,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#804028",
+      "#C86844",
+      "#FC9450"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c10",
+     "row": 1,
+     "col": 10,
+     "x": 303,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#68443C",
+      "#AC6C44",
+      "#D8A050"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c11",
+     "row": 1,
+     "col": 11,
+     "x": 336,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#805C44",
+      "#D4A058",
+      "#F4E498"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c12",
+     "row": 1,
+     "col": 12,
+     "x": 369,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#A47858",
+      "#E0C090",
+      "#F4F8D0"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c13",
+     "row": 1,
+     "col": 13,
+     "x": 402,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#8C5C30",
+      "#C89050",
+      "#ECD088"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c14",
+     "row": 1,
+     "col": 14,
+     "x": 435,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#597545",
+      "#91B55C",
+      "#E4F483"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c15",
+     "row": 1,
+     "col": 15,
+     "x": 468,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#557145",
+      "#91A548",
+      "#D0E46C"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c16",
+     "row": 1,
+     "col": 16,
+     "x": 501,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#495530",
+      "#6C8944",
+      "#98C45C"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c17",
+     "row": 1,
+     "col": 17,
+     "x": 534,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#496954",
+      "#8DAD65",
+      "#D0DC90"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c18",
+     "row": 1,
+     "col": 18,
+     "x": 567,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#426E35",
+      "#79A959",
+      "#C4F280"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c19",
+     "row": 1,
+     "col": 19,
+     "x": 600,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#3E7A59",
+      "#6DC184",
+      "#A8F894"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c20",
+     "row": 1,
+     "col": 20,
+     "x": 633,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#3A6752",
+      "#51A97D",
+      "#8CF4B4"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c21",
+     "row": 1,
+     "col": 21,
+     "x": 666,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#2D7260",
+      "#59C199",
+      "#90F4D4"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c22",
+     "row": 1,
+     "col": 22,
+     "x": 699,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#305275",
+      "#30A2A9",
+      "#40E8C8"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c23",
+     "row": 1,
+     "col": 23,
+     "x": 732,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#455483",
+      "#3D9ABD",
+      "#5CE8EC"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c24",
+     "row": 1,
+     "col": 24,
+     "x": 765,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#495E86",
+      "#759AC1",
+      "#9CE0EC"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c25",
+     "row": 1,
+     "col": 25,
+     "x": 798,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#484377",
+      "#406EA9",
+      "#4CA8D8"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c26",
+     "row": 1,
+     "col": 26,
+     "x": 831,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#343D7A",
+      "#3C61AE",
+      "#4490E0"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c27",
+     "row": 1,
+     "col": 27,
+     "x": 864,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#413E62",
+      "#495579",
+      "#6C7CA0"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c28",
+     "row": 1,
+     "col": 28,
+     "x": 897,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#32467C",
+      "#3D59AE",
+      "#6080F0"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c29",
+     "row": 1,
+     "col": 29,
+     "x": 930,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#51468E",
+      "#6D7AC9",
+      "#98B0EC"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c30",
+     "row": 1,
+     "col": 30,
+     "x": 963,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#675088",
+      "#917EBE",
+      "#ACB0E8"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c31",
+     "row": 1,
+     "col": 31,
+     "x": 996,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#684881",
+      "#966EC2",
+      "#BCA0F8"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c32",
+     "row": 1,
+     "col": 32,
+     "x": 1029,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C5C90",
+      "#9A82C9",
+      "#C8ACE4"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c33",
+     "row": 1,
+     "col": 33,
+     "x": 1062,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#734687",
+      "#AF6BBF",
+      "#ECA0F8"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c34",
+     "row": 1,
+     "col": 34,
+     "x": 1095,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#973352",
+      "#CD637A",
+      "#E894A0"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c35",
+     "row": 1,
+     "col": 35,
+     "x": 1128,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#90364A",
+      "#D25B6E",
+      "#F49498"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c36",
+     "row": 1,
+     "col": 36,
+     "x": 1161,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#AD3F6F",
+      "#F8709D",
+      "#FCA8B4"
+     ]
+    },
+    {
+     "id": "bladehair-r01-c37",
+     "row": 1,
+     "col": 37,
+     "x": 1194,
+     "y": 3,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#703359",
+      "#B03770",
+      "#E864A8"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c01",
+     "row": 2,
+     "col": 1,
+     "x": 6,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C3440",
+      "#A45058",
+      "#D8847C"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c02",
+     "row": 2,
+     "col": 2,
+     "x": 39,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C2C30",
+      "#AC404C",
+      "#F86860"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c03",
+     "row": 2,
+     "col": 3,
+     "x": 72,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#5C2434",
+      "#90283C",
+      "#E02C44"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c04",
+     "row": 2,
+     "col": 4,
+     "x": 105,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#642438",
+      "#9C3040",
+      "#F03848"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c05",
+     "row": 2,
+     "col": 5,
+     "x": 138,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#741820",
+      "#BC1C10",
+      "#F8302C"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c06",
+     "row": 2,
+     "col": 6,
+     "x": 171,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#5C2440",
+      "#943844",
+      "#DC3C34"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c07",
+     "row": 2,
+     "col": 7,
+     "x": 204,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#743420",
+      "#B44830",
+      "#F07048"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c08",
+     "row": 2,
+     "col": 8,
+     "x": 237,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#804428",
+      "#C4602C",
+      "#F48424"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c09",
+     "row": 2,
+     "col": 9,
+     "x": 270,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#8C4C2C",
+      "#C47440",
+      "#F8AC60"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c10",
+     "row": 2,
+     "col": 10,
+     "x": 303,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#603834",
+      "#9C603C",
+      "#CC9448"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c11",
+     "row": 2,
+     "col": 11,
+     "x": 336,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#785840",
+      "#C09050",
+      "#E8D888"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c12",
+     "row": 2,
+     "col": 12,
+     "x": 369,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#9C7450",
+      "#E0C088",
+      "#F4F8BC"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c13",
+     "row": 2,
+     "col": 13,
+     "x": 402,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#8C5C30",
+      "#C09844",
+      "#E4D86C"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c14",
+     "row": 2,
+     "col": 14,
+     "x": 435,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#3D6944",
+      "#5DAC64",
+      "#B4E46C"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c15",
+     "row": 2,
+     "col": 15,
+     "x": 468,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#505C44",
+      "#788C44",
+      "#B4CC54"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c16",
+     "row": 2,
+     "col": 16,
+     "x": 501,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#40482C",
+      "#5C7040",
+      "#8CA458"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c17",
+     "row": 2,
+     "col": 17,
+     "x": 534,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#3E6149",
+      "#819954",
+      "#C4CC78"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c18",
+     "row": 2,
+     "col": 18,
+     "x": 567,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#25513C",
+      "#498D50",
+      "#90C46C"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c19",
+     "row": 2,
+     "col": 19,
+     "x": 600,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#356659",
+      "#599D80",
+      "#80D88C"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c20",
+     "row": 2,
+     "col": 20,
+     "x": 633,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#2C6149",
+      "#3D956D",
+      "#70DC98"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c21",
+     "row": 2,
+     "col": 21,
+     "x": 666,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#1D635E",
+      "#359D7D",
+      "#60E0BC"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c22",
+     "row": 2,
+     "col": 22,
+     "x": 699,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#304265",
+      "#2C8A95",
+      "#34D8B8"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c23",
+     "row": 2,
+     "col": 23,
+     "x": 732,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#3C4C7B",
+      "#3496AE",
+      "#48E0EC"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c24",
+     "row": 2,
+     "col": 24,
+     "x": 765,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#465B83",
+      "#6586B5",
+      "#80C8E4"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c25",
+     "row": 2,
+     "col": 25,
+     "x": 798,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#403B6B",
+      "#386199",
+      "#3C94C8"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c26",
+     "row": 2,
+     "col": 26,
+     "x": 831,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#303561",
+      "#344992",
+      "#4070D0"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c27",
+     "row": 2,
+     "col": 27,
+     "x": 864,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#393652",
+      "#404971",
+      "#4C6894"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c28",
+     "row": 2,
+     "col": 28,
+     "x": 897,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#313A64",
+      "#314596",
+      "#4C64D4"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c29",
+     "row": 2,
+     "col": 29,
+     "x": 930,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#403482",
+      "#515EB6",
+      "#7494E0"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c30",
+     "row": 2,
+     "col": 30,
+     "x": 963,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#4F4374",
+      "#755E9E",
+      "#9490D8"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c31",
+     "row": 2,
+     "col": 31,
+     "x": 996,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#5B3771",
+      "#895ABE",
+      "#AC80EC"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c32",
+     "row": 2,
+     "col": 32,
+     "x": 1029,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#5C3F71",
+      "#7A62A6",
+      "#B088DC"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c33",
+     "row": 2,
+     "col": 33,
+     "x": 1062,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6A3E76",
+      "#985CA4",
+      "#CC84E0"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c34",
+     "row": 2,
+     "col": 34,
+     "x": 1095,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#883A4B",
+      "#CD5A72",
+      "#E87C94"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c35",
+     "row": 2,
+     "col": 35,
+     "x": 1128,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#803246",
+      "#C25766",
+      "#E4908C"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c36",
+     "row": 2,
+     "col": 36,
+     "x": 1161,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#A13A62",
+      "#ED608A",
+      "#F898A8"
+     ]
+    },
+    {
+     "id": "bladehair-r02-c37",
+     "row": 2,
+     "col": 37,
+     "x": 1194,
+     "y": 26,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#682F55",
+      "#A43668",
+      "#E0549C"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c01",
+     "row": 3,
+     "col": 1,
+     "x": 6,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#703038",
+      "#AC4450",
+      "#D8646C"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c02",
+     "row": 3,
+     "col": 2,
+     "x": 39,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C2834",
+      "#B43848",
+      "#F06060"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c03",
+     "row": 3,
+     "col": 3,
+     "x": 72,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#582030",
+      "#842034",
+      "#D02838"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c04",
+     "row": 3,
+     "col": 4,
+     "x": 105,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#582438",
+      "#882840",
+      "#DC2C3C"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c05",
+     "row": 3,
+     "col": 5,
+     "x": 138,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C141C",
+      "#B41810",
+      "#F42C24"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c06",
+     "row": 3,
+     "col": 6,
+     "x": 171,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#68201C",
+      "#9C3028",
+      "#E83C38"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c07",
+     "row": 3,
+     "col": 7,
+     "x": 204,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C3014",
+      "#9C4428",
+      "#EC6838"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c08",
+     "row": 3,
+     "col": 8,
+     "x": 237,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#883A2A",
+      "#C85624",
+      "#F88028"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c09",
+     "row": 3,
+     "col": 9,
+     "x": 270,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C4430",
+      "#B07838",
+      "#F0B058"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c10",
+     "row": 3,
+     "col": 10,
+     "x": 303,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#58302C",
+      "#905434",
+      "#C0803C"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c11",
+     "row": 3,
+     "col": 11,
+     "x": 336,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#74503C",
+      "#AC7C50",
+      "#DCC484"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c12",
+     "row": 3,
+     "col": 12,
+     "x": 369,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#996D49",
+      "#D8C078",
+      "#F0F8BC"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c13",
+     "row": 3,
+     "col": 13,
+     "x": 402,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#9C6830",
+      "#C8A048",
+      "#E8D854"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c14",
+     "row": 3,
+     "col": 14,
+     "x": 435,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#546430",
+      "#709840",
+      "#B0D858"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c15",
+     "row": 3,
+     "col": 15,
+     "x": 468,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#385034",
+      "#608048",
+      "#A4B448"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c16",
+     "row": 3,
+     "col": 16,
+     "x": 501,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#4C4430",
+      "#506C38",
+      "#7CA84C"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c17",
+     "row": 3,
+     "col": 17,
+     "x": 534,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#355144",
+      "#617D48",
+      "#A4B45C"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c18",
+     "row": 3,
+     "col": 18,
+     "x": 567,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#305034",
+      "#407048",
+      "#64A859"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c19",
+     "row": 3,
+     "col": 19,
+     "x": 600,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#2D4A51",
+      "#398165",
+      "#68BC90"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c20",
+     "row": 3,
+     "col": 20,
+     "x": 633,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#2D5A45",
+      "#358961",
+      "#50C884"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c21",
+     "row": 3,
+     "col": 21,
+     "x": 666,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#1D4F5A",
+      "#34907C",
+      "#50D8AC"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c22",
+     "row": 3,
+     "col": 22,
+     "x": 699,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#303B5A",
+      "#28727D",
+      "#30C0A4"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c23",
+     "row": 3,
+     "col": 23,
+     "x": 732,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#383E69",
+      "#307EA5",
+      "#34C4CC"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c24",
+     "row": 3,
+     "col": 24,
+     "x": 765,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#394971",
+      "#517AA5",
+      "#68BCD0"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c25",
+     "row": 3,
+     "col": 25,
+     "x": 798,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#403A62",
+      "#345991",
+      "#3482B0"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c26",
+     "row": 3,
+     "col": 26,
+     "x": 831,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#302955",
+      "#403D6A",
+      "#44589C"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c27",
+     "row": 3,
+     "col": 27,
+     "x": 864,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#312D46",
+      "#3D415D",
+      "#4C5878"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c28",
+     "row": 3,
+     "col": 28,
+     "x": 897,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#34324F",
+      "#303D6E",
+      "#385CA8"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c29",
+     "row": 3,
+     "col": 29,
+     "x": 930,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#37307A",
+      "#514EBA",
+      "#6880F0"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c30",
+     "row": 3,
+     "col": 30,
+     "x": 963,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#4A326B",
+      "#5D4191",
+      "#7464B0"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c31",
+     "row": 3,
+     "col": 31,
+     "x": 996,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#4F2E65",
+      "#7545A2",
+      "#8C64D8"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c32",
+     "row": 3,
+     "col": 32,
+     "x": 1029,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#493165",
+      "#6A467E",
+      "#9468AC"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c33",
+     "row": 3,
+     "col": 33,
+     "x": 1062,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#64336D",
+      "#8A4A97",
+      "#B86CD0"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c34",
+     "row": 3,
+     "col": 34,
+     "x": 1095,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#773561",
+      "#AB4A6E",
+      "#DC6C98"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c35",
+     "row": 3,
+     "col": 35,
+     "x": 1128,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#672D3E",
+      "#A3475E",
+      "#D8747C"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c36",
+     "row": 3,
+     "col": 36,
+     "x": 1161,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#8B3454",
+      "#D24772",
+      "#F47490"
+     ]
+    },
+    {
+     "id": "bladehair-r03-c37",
+     "row": 3,
+     "col": 37,
+     "x": 1194,
+     "y": 49,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#64264C",
+      "#982E5B",
+      "#D4488C"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c01",
+     "row": 4,
+     "col": 1,
+     "x": 6,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C2C44",
+      "#9C3C50",
+      "#D45870"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c02",
+     "row": 4,
+     "col": 2,
+     "x": 39,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#642830",
+      "#9C3040",
+      "#E84C54"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c03",
+     "row": 4,
+     "col": 3,
+     "x": 72,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#541C2C",
+      "#842034",
+      "#C02034"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c04",
+     "row": 4,
+     "col": 4,
+     "x": 105,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#582038",
+      "#90243C",
+      "#D42434"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c05",
+     "row": 4,
+     "col": 5,
+     "x": 138,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C1018",
+      "#AC140C",
+      "#F0241C"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c06",
+     "row": 4,
+     "col": 6,
+     "x": 171,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#581C2C",
+      "#842834",
+      "#DC3034"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c07",
+     "row": 4,
+     "col": 7,
+     "x": 204,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#80241C",
+      "#A8341C",
+      "#E84824"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c08",
+     "row": 4,
+     "col": 8,
+     "x": 237,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#703424",
+      "#A84828",
+      "#EC6424"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c09",
+     "row": 4,
+     "col": 9,
+     "x": 270,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#684028",
+      "#A46830",
+      "#E89C4C"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c10",
+     "row": 4,
+     "col": 10,
+     "x": 303,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#4C2824",
+      "#78442C",
+      "#A86834"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c11",
+     "row": 4,
+     "col": 11,
+     "x": 336,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C4C3C",
+      "#A07448",
+      "#D0B470"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c12",
+     "row": 4,
+     "col": 12,
+     "x": 369,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#846448",
+      "#C4A864",
+      "#E4DCA8"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c13",
+     "row": 4,
+     "col": 13,
+     "x": 402,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#805C24",
+      "#B4983C",
+      "#D8DC60"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c14",
+     "row": 4,
+     "col": 14,
+     "x": 435,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#386830",
+      "#5C9840",
+      "#A8D048"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c15",
+     "row": 4,
+     "col": 15,
+     "x": 468,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#304024",
+      "#50683C",
+      "#809434"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c16",
+     "row": 4,
+     "col": 16,
+     "x": 501,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#443C30",
+      "#486034",
+      "#749838"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c17",
+     "row": 4,
+     "col": 17,
+     "x": 534,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#284044",
+      "#405C38",
+      "#748440"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c18",
+     "row": 4,
+     "col": 18,
+     "x": 567,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#30482C",
+      "#346838",
+      "#589C48"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c19",
+     "row": 4,
+     "col": 19,
+     "x": 600,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#284534",
+      "#386D50",
+      "#449C64"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c20",
+     "row": 4,
+     "col": 20,
+     "x": 633,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#245641",
+      "#287D50",
+      "#34BC68"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c21",
+     "row": 4,
+     "col": 21,
+     "x": 666,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#304A5D",
+      "#347584",
+      "#40B094"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c22",
+     "row": 4,
+     "col": 22,
+     "x": 699,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#3C3355",
+      "#246571",
+      "#2CA488"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c23",
+     "row": 4,
+     "col": 23,
+     "x": 732,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#34335A",
+      "#24617D",
+      "#2C9CAC"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c24",
+     "row": 4,
+     "col": 24,
+     "x": 765,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#383D61",
+      "#346488",
+      "#489CB4"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c25",
+     "row": 4,
+     "col": 25,
+     "x": 798,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#3F3666",
+      "#3B4D89",
+      "#2878A8"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c26",
+     "row": 4,
+     "col": 26,
+     "x": 831,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#28255D",
+      "#343981",
+      "#3854AC"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c27",
+     "row": 4,
+     "col": 27,
+     "x": 864,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#312946",
+      "#343D5D",
+      "#405474"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c28",
+     "row": 4,
+     "col": 28,
+     "x": 897,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#342844",
+      "#2C3562",
+      "#34488C"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c29",
+     "row": 4,
+     "col": 29,
+     "x": 930,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#2D2964",
+      "#453C8F",
+      "#5C63D4"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c30",
+     "row": 4,
+     "col": 30,
+     "x": 963,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#352455",
+      "#4D3175",
+      "#644494"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c31",
+     "row": 4,
+     "col": 31,
+     "x": 996,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#462655",
+      "#613987",
+      "#7C50C8"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c32",
+     "row": 4,
+     "col": 32,
+     "x": 1029,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#4B2E63",
+      "#5E3D82",
+      "#8450A4"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c33",
+     "row": 4,
+     "col": 33,
+     "x": 1062,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#582E61",
+      "#7A3D87",
+      "#A850C0"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c34",
+     "row": 4,
+     "col": 34,
+     "x": 1095,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6E3153",
+      "#9A3E85",
+      "#C05C90"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c35",
+     "row": 4,
+     "col": 35,
+     "x": 1128,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6A3243",
+      "#903E5A",
+      "#D05874"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c36",
+     "row": 4,
+     "col": 36,
+     "x": 1161,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#742F4C",
+      "#C63A66",
+      "#F06084"
+     ]
+    },
+    {
+     "id": "bladehair-r04-c37",
+     "row": 4,
+     "col": 37,
+     "x": 1194,
+     "y": 72,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#5F224B",
+      "#8C2953",
+      "#C4387C"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c01",
+     "row": 5,
+     "col": 1,
+     "x": 6,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#582038",
+      "#84283C",
+      "#BC3C58"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c02",
+     "row": 5,
+     "col": 2,
+     "x": 39,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#5C2028",
+      "#982C38",
+      "#DC3848"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c03",
+     "row": 5,
+     "col": 3,
+     "x": 72,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#4C182C",
+      "#741C34",
+      "#B01830"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c04",
+     "row": 5,
+     "col": 4,
+     "x": 105,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#502038",
+      "#802434",
+      "#C42030"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c05",
+     "row": 5,
+     "col": 5,
+     "x": 138,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#601018",
+      "#A41008",
+      "#EC1C18"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c06",
+     "row": 5,
+     "col": 6,
+     "x": 171,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C2834",
+      "#AC2834",
+      "#E43C28"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c07",
+     "row": 5,
+     "col": 7,
+     "x": 204,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#801C20",
+      "#B42C20",
+      "#EC542C"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c08",
+     "row": 5,
+     "col": 8,
+     "x": 237,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#602C1C",
+      "#AC401C",
+      "#E85C1C"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c09",
+     "row": 5,
+     "col": 9,
+     "x": 270,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#684028",
+      "#986030",
+      "#D08838"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c10",
+     "row": 5,
+     "col": 10,
+     "x": 303,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#442424",
+      "#6C402C",
+      "#9C6030"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c11",
+     "row": 5,
+     "col": 11,
+     "x": 336,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#5C4030",
+      "#886440",
+      "#C09C50"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c12",
+     "row": 5,
+     "col": 12,
+     "x": 369,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#886040",
+      "#B49058",
+      "#E0C490"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c13",
+     "row": 5,
+     "col": 13,
+     "x": 402,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#846424",
+      "#B49C38",
+      "#E0E858"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c14",
+     "row": 5,
+     "col": 14,
+     "x": 435,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#404C20",
+      "#4E8524",
+      "#78C040"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c15",
+     "row": 5,
+     "col": 15,
+     "x": 468,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#383020",
+      "#445024",
+      "#647830"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c16",
+     "row": 5,
+     "col": 16,
+     "x": 501,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#383420",
+      "#385028",
+      "#607428"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c17",
+     "row": 5,
+     "col": 17,
+     "x": 534,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#283C40",
+      "#385830",
+      "#6C7834"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c18",
+     "row": 5,
+     "col": 18,
+     "x": 567,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#304434",
+      "#386440",
+      "#549040"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c19",
+     "row": 5,
+     "col": 19,
+     "x": 600,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#283940",
+      "#2C5D4C",
+      "#40804C"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c20",
+     "row": 5,
+     "col": 20,
+     "x": 633,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#1C4A3D",
+      "#287550",
+      "#30A460"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c21",
+     "row": 5,
+     "col": 21,
+     "x": 666,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#244960",
+      "#2E8170",
+      "#3CBC84"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c22",
+     "row": 5,
+     "col": 22,
+     "x": 699,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#342E49",
+      "#205565",
+      "#289080"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c23",
+     "row": 5,
+     "col": 23,
+     "x": 732,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#302E52",
+      "#24516D",
+      "#208898"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c24",
+     "row": 5,
+     "col": 24,
+     "x": 765,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#3C3A5A",
+      "#305979",
+      "#34889C"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c25",
+     "row": 5,
+     "col": 25,
+     "x": 798,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#402D52",
+      "#334581",
+      "#20709C"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c26",
+     "row": 5,
+     "col": 26,
+     "x": 831,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#302859",
+      "#303976",
+      "#344CA8"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c27",
+     "row": 5,
+     "col": 27,
+     "x": 864,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#302941",
+      "#303555",
+      "#344C6C"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c28",
+     "row": 5,
+     "col": 28,
+     "x": 897,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#302542",
+      "#342D59",
+      "#2C447C"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c29",
+     "row": 5,
+     "col": 29,
+     "x": 930,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#30245C",
+      "#3B3280",
+      "#5450C4"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c30",
+     "row": 5,
+     "col": 30,
+     "x": 963,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#3C2848",
+      "#453465",
+      "#644088"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c31",
+     "row": 5,
+     "col": 31,
+     "x": 996,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#3E294C",
+      "#4D3872",
+      "#6844AC"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c32",
+     "row": 5,
+     "col": 32,
+     "x": 1029,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#462964",
+      "#613986",
+      "#7448BC"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c33",
+     "row": 5,
+     "col": 33,
+     "x": 1062,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#54294D",
+      "#703878",
+      "#9C40AC"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c34",
+     "row": 5,
+     "col": 34,
+     "x": 1095,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#562D4E",
+      "#863975",
+      "#A84884"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c35",
+     "row": 5,
+     "col": 35,
+     "x": 1128,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#5B293D",
+      "#93354E",
+      "#C44868"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c36",
+     "row": 5,
+     "col": 36,
+     "x": 1161,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#682E47",
+      "#B02E5A",
+      "#E85078"
+     ]
+    },
+    {
+     "id": "bladehair-r05-c37",
+     "row": 5,
+     "col": 37,
+     "x": 1194,
+     "y": 95,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#4F1D44",
+      "#74294F",
+      "#B43078"
+     ]
+    },
+    {
+     "id": "bladehair-r06-c01",
+     "row": 6,
+     "col": 1,
+     "x": 11,
+     "y": 133,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#949494",
+      "#CCC4C0",
+      "#F6F8EE"
+     ]
+    },
+    {
+     "id": "bladehair-r06-c02",
+     "row": 6,
+     "col": 2,
+     "x": 44,
+     "y": 133,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#94888C",
+      "#C8B8BC",
+      "#F8ECEC"
+     ]
+    },
+    {
+     "id": "bladehair-r06-c03",
+     "row": 6,
+     "col": 3,
+     "x": 77,
+     "y": 133,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C5864",
+      "#A894A4",
+      "#D8D0D0"
+     ]
+    },
+    {
+     "id": "bladehair-r06-c04",
+     "row": 6,
+     "col": 4,
+     "x": 110,
+     "y": 133,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#443038",
+      "#5C4850",
+      "#846C70"
+     ]
+    },
+    {
+     "id": "bladehair-r06-c05",
+     "row": 6,
+     "col": 5,
+     "x": 143,
+     "y": 133,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#44384C",
+      "#544C64",
+      "#787084"
+     ]
+    },
+    {
+     "id": "bladehair-r06-c06",
+     "row": 6,
+     "col": 6,
+     "x": 176,
+     "y": 133,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#583438",
+      "#744844",
+      "#9C5C4C"
+     ]
+    },
+    {
+     "id": "bladehair-r06-c07",
+     "row": 6,
+     "col": 7,
+     "x": 209,
+     "y": 133,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#64443C",
+      "#885C3C",
+      "#B47C40"
+     ]
+    },
+    {
+     "id": "bladehair-r06-c08",
+     "row": 6,
+     "col": 8,
+     "x": 242,
+     "y": 133,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#643C4C",
+      "#A47C70",
+      "#D8B49C"
+     ]
+    },
+    {
+     "id": "bladehair-r07-c01",
+     "row": 7,
+     "col": 1,
+     "x": 11,
+     "y": 156,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#888084",
+      "#C0BCC4",
+      "#F4F4F8"
+     ]
+    },
+    {
+     "id": "bladehair-r07-c02",
+     "row": 7,
+     "col": 2,
+     "x": 44,
+     "y": 156,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#807474",
+      "#C4BCC0",
+      "#F0ECF0"
+     ]
+    },
+    {
+     "id": "bladehair-r07-c03",
+     "row": 7,
+     "col": 3,
+     "x": 77,
+     "y": 156,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#604C58",
+      "#988494",
+      "#D0C0C8"
+     ]
+    },
+    {
+     "id": "bladehair-r07-c04",
+     "row": 7,
+     "col": 4,
+     "x": 110,
+     "y": 156,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#402C38",
+      "#58404C",
+      "#745C64"
+     ]
+    },
+    {
+     "id": "bladehair-r07-c05",
+     "row": 7,
+     "col": 5,
+     "x": 143,
+     "y": 156,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#383044",
+      "#484458",
+      "#6B6474"
+     ]
+    },
+    {
+     "id": "bladehair-r07-c06",
+     "row": 7,
+     "col": 6,
+     "x": 176,
+     "y": 156,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#5E383C",
+      "#7C4C44",
+      "#AC6448"
+     ]
+    },
+    {
+     "id": "bladehair-r07-c07",
+     "row": 7,
+     "col": 7,
+     "x": 209,
+     "y": 156,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#603C40",
+      "#805448",
+      "#AC784C"
+     ]
+    },
+    {
+     "id": "bladehair-r07-c08",
+     "row": 7,
+     "col": 8,
+     "x": 242,
+     "y": 156,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#58384C",
+      "#84645C",
+      "#C49C80"
+     ]
+    },
+    {
+     "id": "bladehair-r08-c01",
+     "row": 8,
+     "col": 1,
+     "x": 11,
+     "y": 179,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#848088",
+      "#C4C0C0",
+      "#F0F0E8"
+     ]
+    },
+    {
+     "id": "bladehair-r08-c02",
+     "row": 8,
+     "col": 2,
+     "x": 44,
+     "y": 179,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#7C746C",
+      "#C4BCAC",
+      "#FCF4F0"
+     ]
+    },
+    {
+     "id": "bladehair-r08-c03",
+     "row": 8,
+     "col": 3,
+     "x": 77,
+     "y": 179,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#50404C",
+      "#847484",
+      "#C0B0B8"
+     ]
+    },
+    {
+     "id": "bladehair-r08-c04",
+     "row": 8,
+     "col": 4,
+     "x": 110,
+     "y": 179,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#402C38",
+      "#543C4C",
+      "#6C5864"
+     ]
+    },
+    {
+     "id": "bladehair-r08-c05",
+     "row": 8,
+     "col": 5,
+     "x": 143,
+     "y": 179,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#3C2C44",
+      "#4C4058",
+      "#645C6C"
+     ]
+    },
+    {
+     "id": "bladehair-r08-c06",
+     "row": 8,
+     "col": 6,
+     "x": 176,
+     "y": 179,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#583438",
+      "#744844",
+      "#9C5C4C"
+     ]
+    },
+    {
+     "id": "bladehair-r08-c07",
+     "row": 8,
+     "col": 7,
+     "x": 209,
+     "y": 179,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#58342C",
+      "#744C34",
+      "#986C44"
+     ]
+    },
+    {
+     "id": "bladehair-r08-c08",
+     "row": 8,
+     "col": 8,
+     "x": 242,
+     "y": 179,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#503444",
+      "#6C5048",
+      "#A07864"
+     ]
+    },
+    {
+     "id": "bladehair-r09-c01",
+     "row": 9,
+     "col": 1,
+     "x": 11,
+     "y": 202,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#6C6C70",
+      "#A0A8A4",
+      "#DCDCD4"
+     ]
+    },
+    {
+     "id": "bladehair-r09-c02",
+     "row": 9,
+     "col": 2,
+     "x": 44,
+     "y": 202,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#70686C",
+      "#A09CA4",
+      "#DCD4D8"
+     ]
+    },
+    {
+     "id": "bladehair-r09-c03",
+     "row": 9,
+     "col": 3,
+     "x": 77,
+     "y": 202,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#483444",
+      "#6C5C68",
+      "#A898A4"
+     ]
+    },
+    {
+     "id": "bladehair-r09-c04",
+     "row": 9,
+     "col": 4,
+     "x": 110,
+     "y": 202,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#342834",
+      "#403444",
+      "#5C4C5C"
+     ]
+    },
+    {
+     "id": "bladehair-r09-c05",
+     "row": 9,
+     "col": 5,
+     "x": 143,
+     "y": 202,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#38243C",
+      "#443450",
+      "#544C64"
+     ]
+    },
+    {
+     "id": "bladehair-r09-c06",
+     "row": 9,
+     "col": 6,
+     "x": 176,
+     "y": 202,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#4C2C30",
+      "#60383C",
+      "#884C3C"
+     ]
+    },
+    {
+     "id": "bladehair-r09-c07",
+     "row": 9,
+     "col": 7,
+     "x": 209,
+     "y": 202,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#4C3034",
+      "#604038",
+      "#885C44"
+     ]
+    },
+    {
+     "id": "bladehair-r09-c08",
+     "row": 9,
+     "col": 8,
+     "x": 242,
+     "y": 202,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#482838",
+      "#5C403C",
+      "#8C6854"
+     ]
+    },
+    {
+     "id": "bladehair-r10-c01",
+     "row": 10,
+     "col": 1,
+     "x": 11,
+     "y": 225,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#646060",
+      "#90948C",
+      "#D0CCC4"
+     ]
+    },
+    {
+     "id": "bladehair-r10-c02",
+     "row": 10,
+     "col": 2,
+     "x": 44,
+     "y": 225,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#64605C",
+      "#949088",
+      "#D8D0C8"
+     ]
+    },
+    {
+     "id": "bladehair-r10-c03",
+     "row": 10,
+     "col": 3,
+     "x": 77,
+     "y": 225,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#442C40",
+      "#645060",
+      "#A09098"
+     ]
+    },
+    {
+     "id": "bladehair-r10-c04",
+     "row": 10,
+     "col": 4,
+     "x": 110,
+     "y": 225,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#342434",
+      "#403440",
+      "#584858"
+     ]
+    },
+    {
+     "id": "bladehair-r10-c05",
+     "row": 10,
+     "col": 5,
+     "x": 143,
+     "y": 225,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#3C243C",
+      "#443048",
+      "#544460"
+     ]
+    },
+    {
+     "id": "bladehair-r10-c06",
+     "row": 10,
+     "col": 6,
+     "x": 176,
+     "y": 225,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#48282C",
+      "#5C3438",
+      "#784434"
+     ]
+    },
+    {
+     "id": "bladehair-r10-c07",
+     "row": 10,
+     "col": 7,
+     "x": 209,
+     "y": 225,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#482C28",
+      "#5C3C34",
+      "#785038"
+     ]
+    },
+    {
+     "id": "bladehair-r10-c08",
+     "row": 10,
+     "col": 8,
+     "x": 242,
+     "y": 225,
+     "w": 32,
+     "h": 22,
+     "sheet": "refs/blade_hair.png",
+     "source": "blade",
+     "kind": "hair",
+     "palette": [
+      "#382040",
+      "#402430",
+      "#583C38",
+      "#805C48"
+     ]
+    },
+    {
+     "id": "bladeskin-r01-c01",
+     "row": 1,
+     "col": 1,
+     "x": 20,
+     "y": 70,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604848",
+      "#886038",
+      "#B87848",
+      "#E89858",
+      "#F8D088"
+     ]
+    },
+    {
+     "id": "bladeskin-r01-c02",
+     "row": 1,
+     "col": 2,
+     "x": 118,
+     "y": 70,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604840",
+      "#805840",
+      "#A86840",
+      "#C08048",
+      "#E8B070"
+     ]
+    },
+    {
+     "id": "bladeskin-r01-c03",
+     "row": 1,
+     "col": 3,
+     "x": 216,
+     "y": 70,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#503020",
+      "#704028",
+      "#985828",
+      "#B87040",
+      "#D09058"
+     ]
+    },
+    {
+     "id": "bladeskin-r01-c04",
+     "row": 1,
+     "col": 4,
+     "x": 314,
+     "y": 70,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#603C48",
+      "#81535A",
+      "#A36B5B",
+      "#B88868",
+      "#E3A873"
+     ]
+    },
+    {
+     "id": "bladeskin-r01-c05",
+     "row": 1,
+     "col": 5,
+     "x": 412,
+     "y": 70,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604840",
+      "#805840",
+      "#A86840",
+      "#DE9C6A",
+      "#F8CD9C"
+     ]
+    },
+    {
+     "id": "bladeskin-r01-c06",
+     "row": 1,
+     "col": 6,
+     "x": 510,
+     "y": 70,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604848",
+      "#8F592A",
+      "#BF823D",
+      "#E8A656",
+      "#FAD085"
+     ]
+    },
+    {
+     "id": "bladeskin-r01-c07",
+     "row": 1,
+     "col": 7,
+     "x": 608,
+     "y": 70,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604848",
+      "#885A41",
+      "#CD7B4A",
+      "#EEAC5A",
+      "#F8DE8B"
+     ]
+    },
+    {
+     "id": "bladeskin-r01-c08",
+     "row": 1,
+     "col": 8,
+     "x": 706,
+     "y": 70,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#583828",
+      "#784830",
+      "#985838",
+      "#C07840",
+      "#D8A058"
+     ]
+    },
+    {
+     "id": "bladeskin-r01-c09",
+     "row": 1,
+     "col": 9,
+     "x": 804,
+     "y": 70,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#4D3738",
+      "#785033",
+      "#A55F3A",
+      "#E08547",
+      "#F5C776"
+     ]
+    },
+    {
+     "id": "bladeskin-r02-c01",
+     "row": 2,
+     "col": 1,
+     "x": 20,
+     "y": 178,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#403028",
+      "#583030",
+      "#784038",
+      "#986040",
+      "#A87858"
+     ]
+    },
+    {
+     "id": "bladeskin-r02-c02",
+     "row": 2,
+     "col": 2,
+     "x": 118,
+     "y": 178,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604848",
+      "#886038",
+      "#B87848",
+      "#E89850",
+      "#F8D088"
+     ]
+    },
+    {
+     "id": "bladeskin-r02-c03",
+     "row": 2,
+     "col": 3,
+     "x": 216,
+     "y": 178,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#513B3D",
+      "#754D3A",
+      "#9A6143",
+      "#BB7C53",
+      "#D5A56D"
+     ]
+    },
+    {
+     "id": "bladeskin-r02-c04",
+     "row": 2,
+     "col": 4,
+     "x": 314,
+     "y": 178,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#5C4444",
+      "#865C35",
+      "#B47446",
+      "#E59454",
+      "#F7CB82"
+     ]
+    },
+    {
+     "id": "bladeskin-r02-c05",
+     "row": 2,
+     "col": 5,
+     "x": 412,
+     "y": 178,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#493637",
+      "#633F46",
+      "#7D4F46",
+      "#906552",
+      "#B08157"
+     ]
+    },
+    {
+     "id": "bladeskin-r02-c06",
+     "row": 2,
+     "col": 6,
+     "x": 510,
+     "y": 178,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#5D4343",
+      "#8A6139",
+      "#C17D4A",
+      "#EBA464",
+      "#F7D79E"
+     ]
+    },
+    {
+     "id": "bladeskin-r02-c07",
+     "row": 2,
+     "col": 7,
+     "x": 608,
+     "y": 178,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604848",
+      "#885A41",
+      "#CD7B4A",
+      "#EEAC5A",
+      "#F8DE8B"
+     ]
+    },
+    {
+     "id": "bladeskin-r02-c08",
+     "row": 2,
+     "col": 8,
+     "x": 706,
+     "y": 178,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#603C48",
+      "#7C4C54",
+      "#9C6054",
+      "#BC8468",
+      "#E4A874"
+     ]
+    },
+    {
+     "id": "bladeskin-r02-c09",
+     "row": 2,
+     "col": 9,
+     "x": 804,
+     "y": 178,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#5F4747",
+      "#7F5359",
+      "#A16C5D",
+      "#B8886D",
+      "#E2AE75"
+     ]
+    },
+    {
+     "id": "bladeskin-r03-c01",
+     "row": 3,
+     "col": 1,
+     "x": 20,
+     "y": 286,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#4D3738",
+      "#835229",
+      "#A86A41",
+      "#E08B4A",
+      "#F5BD73"
+     ]
+    },
+    {
+     "id": "bladeskin-r03-c02",
+     "row": 3,
+     "col": 2,
+     "x": 118,
+     "y": 286,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#584040",
+      "#805840",
+      "#B07840",
+      "#E09860",
+      "#E8C088"
+     ]
+    },
+    {
+     "id": "bladeskin-r03-c03",
+     "row": 3,
+     "col": 3,
+     "x": 216,
+     "y": 286,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#56413F",
+      "#936142",
+      "#C08045",
+      "#ECA55E",
+      "#FAD385"
+     ]
+    },
+    {
+     "id": "bladeskin-r03-c04",
+     "row": 3,
+     "col": 4,
+     "x": 314,
+     "y": 286,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#533E3E",
+      "#8A5548",
+      "#C1774A",
+      "#DD9564",
+      "#F8C089"
+     ]
+    },
+    {
+     "id": "bladeskin-r03-c05",
+     "row": 3,
+     "col": 5,
+     "x": 412,
+     "y": 286,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604848",
+      "#987048",
+      "#E09058",
+      "#F8C870",
+      "#F8F8B0"
+     ]
+    },
+    {
+     "id": "bladeskin-r03-c06",
+     "row": 3,
+     "col": 6,
+     "x": 510,
+     "y": 286,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604848",
+      "#987048",
+      "#F0A850",
+      "#F8D868",
+      "#F8F8B8"
+     ]
+    },
+    {
+     "id": "bladeskin-r03-c07",
+     "row": 3,
+     "col": 7,
+     "x": 608,
+     "y": 286,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604038",
+      "#986038",
+      "#C07830",
+      "#E09838",
+      "#F8C060"
+     ]
+    },
+    {
+     "id": "bladeskin-r03-c08",
+     "row": 3,
+     "col": 8,
+     "x": 706,
+     "y": 286,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#715757",
+      "#9C7757",
+      "#D98857",
+      "#F4BA6B",
+      "#FFE19A"
+     ]
+    },
+    {
+     "id": "bladeskin-r03-c09",
+     "row": 3,
+     "col": 9,
+     "x": 804,
+     "y": 286,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604848",
+      "#987048",
+      "#E89850",
+      "#F8D870",
+      "#F8F8B8"
+     ]
+    },
+    {
+     "id": "bladeskin-r04-c01",
+     "row": 4,
+     "col": 1,
+     "x": 20,
+     "y": 394,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604848",
+      "#987048",
+      "#E89858",
+      "#F8C888",
+      "#F8F0D8"
+     ]
+    },
+    {
+     "id": "bladeskin-r04-c02",
+     "row": 4,
+     "col": 2,
+     "x": 118,
+     "y": 394,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604848",
+      "#987048",
+      "#E89860",
+      "#F8C880",
+      "#F8F8C8"
+     ]
+    },
+    {
+     "id": "bladeskin-r04-c03",
+     "row": 4,
+     "col": 3,
+     "x": 216,
+     "y": 394,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604848",
+      "#987058",
+      "#E8A078",
+      "#F0C898",
+      "#F8F0E8"
+     ]
+    },
+    {
+     "id": "bladeskin-r04-c04",
+     "row": 4,
+     "col": 4,
+     "x": 314,
+     "y": 394,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#705048",
+      "#B87050",
+      "#F8A878",
+      "#F0D0A8",
+      "#F8F0D0"
+     ]
+    },
+    {
+     "id": "bladeskin-r04-c05",
+     "row": 4,
+     "col": 5,
+     "x": 412,
+     "y": 394,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#604848",
+      "#986848",
+      "#E88C58",
+      "#F8C090",
+      "#F8E8C0"
+     ]
+    },
+    {
+     "id": "bladeskin-r04-c06",
+     "row": 4,
+     "col": 6,
+     "x": 510,
+     "y": 394,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#483432",
+      "#633F46",
+      "#7D4F46",
+      "#906552",
+      "#BC8658"
+     ]
+    },
+    {
+     "id": "bladeskin-r04-c07",
+     "row": 4,
+     "col": 7,
+     "x": 608,
+     "y": 394,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#4E363A",
+      "#664640",
+      "#885648",
+      "#9E7054",
+      "#C28A5A"
+     ]
+    },
+    {
+     "id": "bladeskin-r04-c08",
+     "row": 4,
+     "col": 8,
+     "x": 706,
+     "y": 394,
+     "w": 86,
+     "h": 90,
+     "sheet": "refs/blade_skin.png",
+     "source": "blade",
+     "kind": "skin",
+     "palette": [
+      "#382040",
+      "#563436",
+      "#704A3E",
+      "#8C5C4C",
+      "#AC7C64",
+      "#C8966C"
+     ]
+    }
+   ],
+   "ramps": [
+    {
+     "id": "bladehair-r01-c01-hair",
+     "portrait": "bladehair-r01-c01",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#78394C",
+      "#B0606C",
+      "#E89088"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c02-hair",
+     "portrait": "bladehair-r01-c02",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#7C3444",
+      "#C8585C",
+      "#F08878"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c03-hair",
+     "portrait": "bladehair-r01-c03",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#5C283C",
+      "#9C2C44",
+      "#EC3848"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c04-hair",
+     "portrait": "bladehair-r01-c04",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#682C3C",
+      "#AC3444",
+      "#F8404C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c05-hair",
+     "portrait": "bladehair-r01-c05",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#781C24",
+      "#C0241C",
+      "#F83830"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c06-hair",
+     "portrait": "bladehair-r01-c06",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C2034",
+      "#A03040",
+      "#D04C38"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c07-hair",
+     "portrait": "bladehair-r01-c07",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#7C342C",
+      "#C45840",
+      "#FC8864"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c08-hair",
+     "portrait": "bladehair-r01-c08",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#8C4C2C",
+      "#CC6030",
+      "#F88C38"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c09-hair",
+     "portrait": "bladehair-r01-c09",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#804028",
+      "#C86844",
+      "#FC9450"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c10-hair",
+     "portrait": "bladehair-r01-c10",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#68443C",
+      "#AC6C44",
+      "#D8A050"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c11-hair",
+     "portrait": "bladehair-r01-c11",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#805C44",
+      "#D4A058",
+      "#F4E498"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c12-hair",
+     "portrait": "bladehair-r01-c12",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#A47858",
+      "#E0C090",
+      "#F4F8D0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c13-hair",
+     "portrait": "bladehair-r01-c13",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#8C5C30",
+      "#C89050",
+      "#ECD088"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c14-hair",
+     "portrait": "bladehair-r01-c14",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#597545",
+      "#91B55C",
+      "#E4F483"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c15-hair",
+     "portrait": "bladehair-r01-c15",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#557145",
+      "#91A548",
+      "#D0E46C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c16-hair",
+     "portrait": "bladehair-r01-c16",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#495530",
+      "#6C8944",
+      "#98C45C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c17-hair",
+     "portrait": "bladehair-r01-c17",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#496954",
+      "#8DAD65",
+      "#D0DC90"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c18-hair",
+     "portrait": "bladehair-r01-c18",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#426E35",
+      "#79A959",
+      "#C4F280"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c19-hair",
+     "portrait": "bladehair-r01-c19",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#3E7A59",
+      "#6DC184",
+      "#A8F894"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c20-hair",
+     "portrait": "bladehair-r01-c20",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#3A6752",
+      "#51A97D",
+      "#8CF4B4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c21-hair",
+     "portrait": "bladehair-r01-c21",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#2D7260",
+      "#59C199",
+      "#90F4D4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c22-hair",
+     "portrait": "bladehair-r01-c22",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#305275",
+      "#30A2A9",
+      "#40E8C8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c23-hair",
+     "portrait": "bladehair-r01-c23",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#455483",
+      "#3D9ABD",
+      "#5CE8EC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c24-hair",
+     "portrait": "bladehair-r01-c24",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#495E86",
+      "#759AC1",
+      "#9CE0EC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c25-hair",
+     "portrait": "bladehair-r01-c25",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#484377",
+      "#406EA9",
+      "#4CA8D8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c26-hair",
+     "portrait": "bladehair-r01-c26",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#343D7A",
+      "#3C61AE",
+      "#4490E0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c27-hair",
+     "portrait": "bladehair-r01-c27",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#413E62",
+      "#495579",
+      "#6C7CA0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c28-hair",
+     "portrait": "bladehair-r01-c28",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#32467C",
+      "#3D59AE",
+      "#6080F0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c29-hair",
+     "portrait": "bladehair-r01-c29",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#51468E",
+      "#6D7AC9",
+      "#98B0EC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c30-hair",
+     "portrait": "bladehair-r01-c30",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#675088",
+      "#917EBE",
+      "#ACB0E8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c31-hair",
+     "portrait": "bladehair-r01-c31",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#684881",
+      "#966EC2",
+      "#BCA0F8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c32-hair",
+     "portrait": "bladehair-r01-c32",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C5C90",
+      "#9A82C9",
+      "#C8ACE4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c33-hair",
+     "portrait": "bladehair-r01-c33",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#734687",
+      "#AF6BBF",
+      "#ECA0F8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c34-hair",
+     "portrait": "bladehair-r01-c34",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#973352",
+      "#CD637A",
+      "#E894A0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c35-hair",
+     "portrait": "bladehair-r01-c35",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#90364A",
+      "#D25B6E",
+      "#F49498"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c36-hair",
+     "portrait": "bladehair-r01-c36",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#AD3F6F",
+      "#F8709D",
+      "#FCA8B4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r01-c37-hair",
+     "portrait": "bladehair-r01-c37",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#703359",
+      "#B03770",
+      "#E864A8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c01-hair",
+     "portrait": "bladehair-r02-c01",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C3440",
+      "#A45058",
+      "#D8847C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c02-hair",
+     "portrait": "bladehair-r02-c02",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C2C30",
+      "#AC404C",
+      "#F86860"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c03-hair",
+     "portrait": "bladehair-r02-c03",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#5C2434",
+      "#90283C",
+      "#E02C44"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c04-hair",
+     "portrait": "bladehair-r02-c04",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#642438",
+      "#9C3040",
+      "#F03848"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c05-hair",
+     "portrait": "bladehair-r02-c05",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#741820",
+      "#BC1C10",
+      "#F8302C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c06-hair",
+     "portrait": "bladehair-r02-c06",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#5C2440",
+      "#943844",
+      "#DC3C34"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c07-hair",
+     "portrait": "bladehair-r02-c07",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#743420",
+      "#B44830",
+      "#F07048"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c08-hair",
+     "portrait": "bladehair-r02-c08",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#804428",
+      "#C4602C",
+      "#F48424"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c09-hair",
+     "portrait": "bladehair-r02-c09",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#8C4C2C",
+      "#C47440",
+      "#F8AC60"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c10-hair",
+     "portrait": "bladehair-r02-c10",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#603834",
+      "#9C603C",
+      "#CC9448"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c11-hair",
+     "portrait": "bladehair-r02-c11",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#785840",
+      "#C09050",
+      "#E8D888"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c12-hair",
+     "portrait": "bladehair-r02-c12",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#9C7450",
+      "#E0C088",
+      "#F4F8BC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c13-hair",
+     "portrait": "bladehair-r02-c13",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#8C5C30",
+      "#C09844",
+      "#E4D86C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c14-hair",
+     "portrait": "bladehair-r02-c14",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#3D6944",
+      "#5DAC64",
+      "#B4E46C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c15-hair",
+     "portrait": "bladehair-r02-c15",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#505C44",
+      "#788C44",
+      "#B4CC54"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c16-hair",
+     "portrait": "bladehair-r02-c16",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#40482C",
+      "#5C7040",
+      "#8CA458"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c17-hair",
+     "portrait": "bladehair-r02-c17",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#3E6149",
+      "#819954",
+      "#C4CC78"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c18-hair",
+     "portrait": "bladehair-r02-c18",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#25513C",
+      "#498D50",
+      "#90C46C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c19-hair",
+     "portrait": "bladehair-r02-c19",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#356659",
+      "#599D80",
+      "#80D88C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c20-hair",
+     "portrait": "bladehair-r02-c20",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#2C6149",
+      "#3D956D",
+      "#70DC98"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c21-hair",
+     "portrait": "bladehair-r02-c21",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#1D635E",
+      "#359D7D",
+      "#60E0BC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c22-hair",
+     "portrait": "bladehair-r02-c22",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#304265",
+      "#2C8A95",
+      "#34D8B8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c23-hair",
+     "portrait": "bladehair-r02-c23",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#3C4C7B",
+      "#3496AE",
+      "#48E0EC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c24-hair",
+     "portrait": "bladehair-r02-c24",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#465B83",
+      "#6586B5",
+      "#80C8E4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c25-hair",
+     "portrait": "bladehair-r02-c25",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#403B6B",
+      "#386199",
+      "#3C94C8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c26-hair",
+     "portrait": "bladehair-r02-c26",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#303561",
+      "#344992",
+      "#4070D0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c27-hair",
+     "portrait": "bladehair-r02-c27",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#393652",
+      "#404971",
+      "#4C6894"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c28-hair",
+     "portrait": "bladehair-r02-c28",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#313A64",
+      "#314596",
+      "#4C64D4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c29-hair",
+     "portrait": "bladehair-r02-c29",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#403482",
+      "#515EB6",
+      "#7494E0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c30-hair",
+     "portrait": "bladehair-r02-c30",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#4F4374",
+      "#755E9E",
+      "#9490D8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c31-hair",
+     "portrait": "bladehair-r02-c31",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#5B3771",
+      "#895ABE",
+      "#AC80EC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c32-hair",
+     "portrait": "bladehair-r02-c32",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#5C3F71",
+      "#7A62A6",
+      "#B088DC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c33-hair",
+     "portrait": "bladehair-r02-c33",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6A3E76",
+      "#985CA4",
+      "#CC84E0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c34-hair",
+     "portrait": "bladehair-r02-c34",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#883A4B",
+      "#CD5A72",
+      "#E87C94"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c35-hair",
+     "portrait": "bladehair-r02-c35",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#803246",
+      "#C25766",
+      "#E4908C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c36-hair",
+     "portrait": "bladehair-r02-c36",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#A13A62",
+      "#ED608A",
+      "#F898A8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r02-c37-hair",
+     "portrait": "bladehair-r02-c37",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#682F55",
+      "#A43668",
+      "#E0549C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c01-hair",
+     "portrait": "bladehair-r03-c01",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#703038",
+      "#AC4450",
+      "#D8646C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c02-hair",
+     "portrait": "bladehair-r03-c02",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C2834",
+      "#B43848",
+      "#F06060"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c03-hair",
+     "portrait": "bladehair-r03-c03",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#582030",
+      "#842034",
+      "#D02838"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c04-hair",
+     "portrait": "bladehair-r03-c04",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#582438",
+      "#882840",
+      "#DC2C3C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c05-hair",
+     "portrait": "bladehair-r03-c05",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C141C",
+      "#B41810",
+      "#F42C24"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c06-hair",
+     "portrait": "bladehair-r03-c06",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#68201C",
+      "#9C3028",
+      "#E83C38"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c07-hair",
+     "portrait": "bladehair-r03-c07",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C3014",
+      "#9C4428",
+      "#EC6838"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c08-hair",
+     "portrait": "bladehair-r03-c08",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#883A2A",
+      "#C85624",
+      "#F88028"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c09-hair",
+     "portrait": "bladehair-r03-c09",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C4430",
+      "#B07838",
+      "#F0B058"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c10-hair",
+     "portrait": "bladehair-r03-c10",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#58302C",
+      "#905434",
+      "#C0803C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c11-hair",
+     "portrait": "bladehair-r03-c11",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#74503C",
+      "#AC7C50",
+      "#DCC484"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c12-hair",
+     "portrait": "bladehair-r03-c12",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#996D49",
+      "#D8C078",
+      "#F0F8BC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c13-hair",
+     "portrait": "bladehair-r03-c13",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#9C6830",
+      "#C8A048",
+      "#E8D854"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c14-hair",
+     "portrait": "bladehair-r03-c14",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#546430",
+      "#709840",
+      "#B0D858"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c15-hair",
+     "portrait": "bladehair-r03-c15",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#385034",
+      "#608048",
+      "#A4B448"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c16-hair",
+     "portrait": "bladehair-r03-c16",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#4C4430",
+      "#506C38",
+      "#7CA84C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c17-hair",
+     "portrait": "bladehair-r03-c17",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#355144",
+      "#617D48",
+      "#A4B45C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c18-hair",
+     "portrait": "bladehair-r03-c18",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#305034",
+      "#407048",
+      "#64A859"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c19-hair",
+     "portrait": "bladehair-r03-c19",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#2D4A51",
+      "#398165",
+      "#68BC90"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c20-hair",
+     "portrait": "bladehair-r03-c20",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#2D5A45",
+      "#358961",
+      "#50C884"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c21-hair",
+     "portrait": "bladehair-r03-c21",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#1D4F5A",
+      "#34907C",
+      "#50D8AC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c22-hair",
+     "portrait": "bladehair-r03-c22",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#303B5A",
+      "#28727D",
+      "#30C0A4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c23-hair",
+     "portrait": "bladehair-r03-c23",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#383E69",
+      "#307EA5",
+      "#34C4CC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c24-hair",
+     "portrait": "bladehair-r03-c24",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#394971",
+      "#517AA5",
+      "#68BCD0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c25-hair",
+     "portrait": "bladehair-r03-c25",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#403A62",
+      "#345991",
+      "#3482B0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c26-hair",
+     "portrait": "bladehair-r03-c26",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#302955",
+      "#403D6A",
+      "#44589C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c27-hair",
+     "portrait": "bladehair-r03-c27",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#312D46",
+      "#3D415D",
+      "#4C5878"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c28-hair",
+     "portrait": "bladehair-r03-c28",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#34324F",
+      "#303D6E",
+      "#385CA8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c29-hair",
+     "portrait": "bladehair-r03-c29",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#37307A",
+      "#514EBA",
+      "#6880F0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c30-hair",
+     "portrait": "bladehair-r03-c30",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#4A326B",
+      "#5D4191",
+      "#7464B0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c31-hair",
+     "portrait": "bladehair-r03-c31",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#4F2E65",
+      "#7545A2",
+      "#8C64D8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c32-hair",
+     "portrait": "bladehair-r03-c32",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#493165",
+      "#6A467E",
+      "#9468AC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c33-hair",
+     "portrait": "bladehair-r03-c33",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#64336D",
+      "#8A4A97",
+      "#B86CD0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c34-hair",
+     "portrait": "bladehair-r03-c34",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#773561",
+      "#AB4A6E",
+      "#DC6C98"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c35-hair",
+     "portrait": "bladehair-r03-c35",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#672D3E",
+      "#A3475E",
+      "#D8747C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c36-hair",
+     "portrait": "bladehair-r03-c36",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#8B3454",
+      "#D24772",
+      "#F47490"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r03-c37-hair",
+     "portrait": "bladehair-r03-c37",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#64264C",
+      "#982E5B",
+      "#D4488C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c01-hair",
+     "portrait": "bladehair-r04-c01",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C2C44",
+      "#9C3C50",
+      "#D45870"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c02-hair",
+     "portrait": "bladehair-r04-c02",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#642830",
+      "#9C3040",
+      "#E84C54"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c03-hair",
+     "portrait": "bladehair-r04-c03",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#541C2C",
+      "#842034",
+      "#C02034"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c04-hair",
+     "portrait": "bladehair-r04-c04",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#582038",
+      "#90243C",
+      "#D42434"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c05-hair",
+     "portrait": "bladehair-r04-c05",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C1018",
+      "#AC140C",
+      "#F0241C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c06-hair",
+     "portrait": "bladehair-r04-c06",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#581C2C",
+      "#842834",
+      "#DC3034"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c07-hair",
+     "portrait": "bladehair-r04-c07",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#80241C",
+      "#A8341C",
+      "#E84824"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c08-hair",
+     "portrait": "bladehair-r04-c08",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#703424",
+      "#A84828",
+      "#EC6424"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c09-hair",
+     "portrait": "bladehair-r04-c09",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#684028",
+      "#A46830",
+      "#E89C4C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c10-hair",
+     "portrait": "bladehair-r04-c10",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#4C2824",
+      "#78442C",
+      "#A86834"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c11-hair",
+     "portrait": "bladehair-r04-c11",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C4C3C",
+      "#A07448",
+      "#D0B470"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c12-hair",
+     "portrait": "bladehair-r04-c12",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#846448",
+      "#C4A864",
+      "#E4DCA8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c13-hair",
+     "portrait": "bladehair-r04-c13",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#805C24",
+      "#B4983C",
+      "#D8DC60"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c14-hair",
+     "portrait": "bladehair-r04-c14",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#386830",
+      "#5C9840",
+      "#A8D048"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c15-hair",
+     "portrait": "bladehair-r04-c15",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#304024",
+      "#50683C",
+      "#809434"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c16-hair",
+     "portrait": "bladehair-r04-c16",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#443C30",
+      "#486034",
+      "#749838"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c17-hair",
+     "portrait": "bladehair-r04-c17",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#284044",
+      "#405C38",
+      "#748440"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c18-hair",
+     "portrait": "bladehair-r04-c18",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#30482C",
+      "#346838",
+      "#589C48"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c19-hair",
+     "portrait": "bladehair-r04-c19",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#284534",
+      "#386D50",
+      "#449C64"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c20-hair",
+     "portrait": "bladehair-r04-c20",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#245641",
+      "#287D50",
+      "#34BC68"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c21-hair",
+     "portrait": "bladehair-r04-c21",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#304A5D",
+      "#347584",
+      "#40B094"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c22-hair",
+     "portrait": "bladehair-r04-c22",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#3C3355",
+      "#246571",
+      "#2CA488"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c23-hair",
+     "portrait": "bladehair-r04-c23",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#34335A",
+      "#24617D",
+      "#2C9CAC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c24-hair",
+     "portrait": "bladehair-r04-c24",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#383D61",
+      "#346488",
+      "#489CB4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c25-hair",
+     "portrait": "bladehair-r04-c25",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#3F3666",
+      "#3B4D89",
+      "#2878A8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c26-hair",
+     "portrait": "bladehair-r04-c26",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#28255D",
+      "#343981",
+      "#3854AC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c27-hair",
+     "portrait": "bladehair-r04-c27",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#312946",
+      "#343D5D",
+      "#405474"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c28-hair",
+     "portrait": "bladehair-r04-c28",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#342844",
+      "#2C3562",
+      "#34488C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c29-hair",
+     "portrait": "bladehair-r04-c29",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#2D2964",
+      "#453C8F",
+      "#5C63D4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c30-hair",
+     "portrait": "bladehair-r04-c30",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#352455",
+      "#4D3175",
+      "#644494"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c31-hair",
+     "portrait": "bladehair-r04-c31",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#462655",
+      "#613987",
+      "#7C50C8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c32-hair",
+     "portrait": "bladehair-r04-c32",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#4B2E63",
+      "#5E3D82",
+      "#8450A4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c33-hair",
+     "portrait": "bladehair-r04-c33",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#582E61",
+      "#7A3D87",
+      "#A850C0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c34-hair",
+     "portrait": "bladehair-r04-c34",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6E3153",
+      "#9A3E85",
+      "#C05C90"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c35-hair",
+     "portrait": "bladehair-r04-c35",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6A3243",
+      "#903E5A",
+      "#D05874"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c36-hair",
+     "portrait": "bladehair-r04-c36",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#742F4C",
+      "#C63A66",
+      "#F06084"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r04-c37-hair",
+     "portrait": "bladehair-r04-c37",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#5F224B",
+      "#8C2953",
+      "#C4387C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c01-hair",
+     "portrait": "bladehair-r05-c01",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#582038",
+      "#84283C",
+      "#BC3C58"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c02-hair",
+     "portrait": "bladehair-r05-c02",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#5C2028",
+      "#982C38",
+      "#DC3848"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c03-hair",
+     "portrait": "bladehair-r05-c03",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#4C182C",
+      "#741C34",
+      "#B01830"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c04-hair",
+     "portrait": "bladehair-r05-c04",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#502038",
+      "#802434",
+      "#C42030"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c05-hair",
+     "portrait": "bladehair-r05-c05",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#601018",
+      "#A41008",
+      "#EC1C18"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c06-hair",
+     "portrait": "bladehair-r05-c06",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C2834",
+      "#AC2834",
+      "#E43C28"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c07-hair",
+     "portrait": "bladehair-r05-c07",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#801C20",
+      "#B42C20",
+      "#EC542C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c08-hair",
+     "portrait": "bladehair-r05-c08",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#602C1C",
+      "#AC401C",
+      "#E85C1C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c09-hair",
+     "portrait": "bladehair-r05-c09",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#684028",
+      "#986030",
+      "#D08838"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c10-hair",
+     "portrait": "bladehair-r05-c10",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#442424",
+      "#6C402C",
+      "#9C6030"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c11-hair",
+     "portrait": "bladehair-r05-c11",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#5C4030",
+      "#886440",
+      "#C09C50"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c12-hair",
+     "portrait": "bladehair-r05-c12",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#886040",
+      "#B49058",
+      "#E0C490"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c13-hair",
+     "portrait": "bladehair-r05-c13",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#846424",
+      "#B49C38",
+      "#E0E858"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c14-hair",
+     "portrait": "bladehair-r05-c14",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#404C20",
+      "#4E8524",
+      "#78C040"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c15-hair",
+     "portrait": "bladehair-r05-c15",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#383020",
+      "#445024",
+      "#647830"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c16-hair",
+     "portrait": "bladehair-r05-c16",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#383420",
+      "#385028",
+      "#607428"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c17-hair",
+     "portrait": "bladehair-r05-c17",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#283C40",
+      "#385830",
+      "#6C7834"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c18-hair",
+     "portrait": "bladehair-r05-c18",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#304434",
+      "#386440",
+      "#549040"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c19-hair",
+     "portrait": "bladehair-r05-c19",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#283940",
+      "#2C5D4C",
+      "#40804C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c20-hair",
+     "portrait": "bladehair-r05-c20",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#1C4A3D",
+      "#287550",
+      "#30A460"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c21-hair",
+     "portrait": "bladehair-r05-c21",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#244960",
+      "#2E8170",
+      "#3CBC84"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c22-hair",
+     "portrait": "bladehair-r05-c22",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#342E49",
+      "#205565",
+      "#289080"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c23-hair",
+     "portrait": "bladehair-r05-c23",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#302E52",
+      "#24516D",
+      "#208898"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c24-hair",
+     "portrait": "bladehair-r05-c24",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#3C3A5A",
+      "#305979",
+      "#34889C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c25-hair",
+     "portrait": "bladehair-r05-c25",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#402D52",
+      "#334581",
+      "#20709C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c26-hair",
+     "portrait": "bladehair-r05-c26",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#302859",
+      "#303976",
+      "#344CA8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c27-hair",
+     "portrait": "bladehair-r05-c27",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#302941",
+      "#303555",
+      "#344C6C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c28-hair",
+     "portrait": "bladehair-r05-c28",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#302542",
+      "#342D59",
+      "#2C447C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c29-hair",
+     "portrait": "bladehair-r05-c29",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#30245C",
+      "#3B3280",
+      "#5450C4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c30-hair",
+     "portrait": "bladehair-r05-c30",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#3C2848",
+      "#453465",
+      "#644088"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c31-hair",
+     "portrait": "bladehair-r05-c31",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#3E294C",
+      "#4D3872",
+      "#6844AC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c32-hair",
+     "portrait": "bladehair-r05-c32",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#462964",
+      "#613986",
+      "#7448BC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c33-hair",
+     "portrait": "bladehair-r05-c33",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#54294D",
+      "#703878",
+      "#9C40AC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c34-hair",
+     "portrait": "bladehair-r05-c34",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#562D4E",
+      "#863975",
+      "#A84884"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c35-hair",
+     "portrait": "bladehair-r05-c35",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#5B293D",
+      "#93354E",
+      "#C44868"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c36-hair",
+     "portrait": "bladehair-r05-c36",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#682E47",
+      "#B02E5A",
+      "#E85078"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r05-c37-hair",
+     "portrait": "bladehair-r05-c37",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#4F1D44",
+      "#74294F",
+      "#B43078"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r06-c01-hair",
+     "portrait": "bladehair-r06-c01",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#949494",
+      "#CCC4C0",
+      "#F6F8EE"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r06-c02-hair",
+     "portrait": "bladehair-r06-c02",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#94888C",
+      "#C8B8BC",
+      "#F8ECEC"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r06-c03-hair",
+     "portrait": "bladehair-r06-c03",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C5864",
+      "#A894A4",
+      "#D8D0D0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r06-c04-hair",
+     "portrait": "bladehair-r06-c04",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#443038",
+      "#5C4850",
+      "#846C70"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r06-c05-hair",
+     "portrait": "bladehair-r06-c05",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#44384C",
+      "#544C64",
+      "#787084"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r06-c06-hair",
+     "portrait": "bladehair-r06-c06",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#583438",
+      "#744844",
+      "#9C5C4C"
+     ],
+     "pixels": 520,
+     "uses": 2,
+     "also": [
+      "bladehair-r08-c06"
+     ]
+    },
+    {
+     "id": "bladehair-r06-c07-hair",
+     "portrait": "bladehair-r06-c07",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#64443C",
+      "#885C3C",
+      "#B47C40"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r06-c08-hair",
+     "portrait": "bladehair-r06-c08",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#643C4C",
+      "#A47C70",
+      "#D8B49C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r07-c01-hair",
+     "portrait": "bladehair-r07-c01",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#888084",
+      "#C0BCC4",
+      "#F4F4F8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r07-c02-hair",
+     "portrait": "bladehair-r07-c02",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#807474",
+      "#C4BCC0",
+      "#F0ECF0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r07-c03-hair",
+     "portrait": "bladehair-r07-c03",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#604C58",
+      "#988494",
+      "#D0C0C8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r07-c04-hair",
+     "portrait": "bladehair-r07-c04",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#402C38",
+      "#58404C",
+      "#745C64"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r07-c05-hair",
+     "portrait": "bladehair-r07-c05",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#383044",
+      "#484458",
+      "#6B6474"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r07-c06-hair",
+     "portrait": "bladehair-r07-c06",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#5E383C",
+      "#7C4C44",
+      "#AC6448"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r07-c07-hair",
+     "portrait": "bladehair-r07-c07",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#603C40",
+      "#805448",
+      "#AC784C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r07-c08-hair",
+     "portrait": "bladehair-r07-c08",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#58384C",
+      "#84645C",
+      "#C49C80"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r08-c01-hair",
+     "portrait": "bladehair-r08-c01",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#848088",
+      "#C4C0C0",
+      "#F0F0E8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r08-c02-hair",
+     "portrait": "bladehair-r08-c02",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#7C746C",
+      "#C4BCAC",
+      "#FCF4F0"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r08-c03-hair",
+     "portrait": "bladehair-r08-c03",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#50404C",
+      "#847484",
+      "#C0B0B8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r08-c04-hair",
+     "portrait": "bladehair-r08-c04",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#402C38",
+      "#543C4C",
+      "#6C5864"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r08-c05-hair",
+     "portrait": "bladehair-r08-c05",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#3C2C44",
+      "#4C4058",
+      "#645C6C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r08-c07-hair",
+     "portrait": "bladehair-r08-c07",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#58342C",
+      "#744C34",
+      "#986C44"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r08-c08-hair",
+     "portrait": "bladehair-r08-c08",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#503444",
+      "#6C5048",
+      "#A07864"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r09-c01-hair",
+     "portrait": "bladehair-r09-c01",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#6C6C70",
+      "#A0A8A4",
+      "#DCDCD4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r09-c02-hair",
+     "portrait": "bladehair-r09-c02",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#70686C",
+      "#A09CA4",
+      "#DCD4D8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r09-c03-hair",
+     "portrait": "bladehair-r09-c03",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#483444",
+      "#6C5C68",
+      "#A898A4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r09-c04-hair",
+     "portrait": "bladehair-r09-c04",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#342834",
+      "#403444",
+      "#5C4C5C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r09-c05-hair",
+     "portrait": "bladehair-r09-c05",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#38243C",
+      "#443450",
+      "#544C64"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r09-c06-hair",
+     "portrait": "bladehair-r09-c06",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#4C2C30",
+      "#60383C",
+      "#884C3C"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r09-c07-hair",
+     "portrait": "bladehair-r09-c07",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#4C3034",
+      "#604038",
+      "#885C44"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r09-c08-hair",
+     "portrait": "bladehair-r09-c08",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#482838",
+      "#5C403C",
+      "#8C6854"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r10-c01-hair",
+     "portrait": "bladehair-r10-c01",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#646060",
+      "#90948C",
+      "#D0CCC4"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r10-c02-hair",
+     "portrait": "bladehair-r10-c02",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#64605C",
+      "#949088",
+      "#D8D0C8"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r10-c03-hair",
+     "portrait": "bladehair-r10-c03",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#442C40",
+      "#645060",
+      "#A09098"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r10-c04-hair",
+     "portrait": "bladehair-r10-c04",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#342434",
+      "#403440",
+      "#584858"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r10-c05-hair",
+     "portrait": "bladehair-r10-c05",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#3C243C",
+      "#443048",
+      "#544460"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r10-c06-hair",
+     "portrait": "bladehair-r10-c06",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#48282C",
+      "#5C3438",
+      "#784434"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r10-c07-hair",
+     "portrait": "bladehair-r10-c07",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#482C28",
+      "#5C3C34",
+      "#785038"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladehair-r10-c08-hair",
+     "portrait": "bladehair-r10-c08",
+     "role": "hair",
+     "source": "blade",
+     "colors": [
+      "#402430",
+      "#583C38",
+      "#805C48"
+     ],
+     "pixels": 520,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r01-c01-skin",
+     "portrait": "bladeskin-r01-c01",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604848",
+      "#886038",
+      "#B87848",
+      "#E89858",
+      "#F8D088"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r01-c02-skin",
+     "portrait": "bladeskin-r01-c02",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604840",
+      "#805840",
+      "#A86840",
+      "#C08048",
+      "#E8B070"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r01-c03-skin",
+     "portrait": "bladeskin-r01-c03",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#503020",
+      "#704028",
+      "#985828",
+      "#B87040",
+      "#D09058"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r01-c04-skin",
+     "portrait": "bladeskin-r01-c04",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#603C48",
+      "#81535A",
+      "#A36B5B",
+      "#B88868",
+      "#E3A873"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r01-c05-skin",
+     "portrait": "bladeskin-r01-c05",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604840",
+      "#805840",
+      "#A86840",
+      "#DE9C6A",
+      "#F8CD9C"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r01-c06-skin",
+     "portrait": "bladeskin-r01-c06",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604848",
+      "#8F592A",
+      "#BF823D",
+      "#E8A656",
+      "#FAD085"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r01-c07-skin",
+     "portrait": "bladeskin-r01-c07",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604848",
+      "#885A41",
+      "#CD7B4A",
+      "#EEAC5A",
+      "#F8DE8B"
+     ],
+     "pixels": 2891,
+     "uses": 2,
+     "also": [
+      "bladeskin-r02-c07"
+     ]
+    },
+    {
+     "id": "bladeskin-r01-c08-skin",
+     "portrait": "bladeskin-r01-c08",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#583828",
+      "#784830",
+      "#985838",
+      "#C07840",
+      "#D8A058"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r01-c09-skin",
+     "portrait": "bladeskin-r01-c09",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#4D3738",
+      "#785033",
+      "#A55F3A",
+      "#E08547",
+      "#F5C776"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r02-c01-skin",
+     "portrait": "bladeskin-r02-c01",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#403028",
+      "#583030",
+      "#784038",
+      "#986040",
+      "#A87858"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r02-c02-skin",
+     "portrait": "bladeskin-r02-c02",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604848",
+      "#886038",
+      "#B87848",
+      "#E89850",
+      "#F8D088"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r02-c03-skin",
+     "portrait": "bladeskin-r02-c03",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#513B3D",
+      "#754D3A",
+      "#9A6143",
+      "#BB7C53",
+      "#D5A56D"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r02-c04-skin",
+     "portrait": "bladeskin-r02-c04",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#5C4444",
+      "#865C35",
+      "#B47446",
+      "#E59454",
+      "#F7CB82"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r02-c05-skin",
+     "portrait": "bladeskin-r02-c05",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#493637",
+      "#633F46",
+      "#7D4F46",
+      "#906552",
+      "#B08157"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r02-c06-skin",
+     "portrait": "bladeskin-r02-c06",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#5D4343",
+      "#8A6139",
+      "#C17D4A",
+      "#EBA464",
+      "#F7D79E"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r02-c08-skin",
+     "portrait": "bladeskin-r02-c08",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#603C48",
+      "#7C4C54",
+      "#9C6054",
+      "#BC8468",
+      "#E4A874"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r02-c09-skin",
+     "portrait": "bladeskin-r02-c09",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#5F4747",
+      "#7F5359",
+      "#A16C5D",
+      "#B8886D",
+      "#E2AE75"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r03-c01-skin",
+     "portrait": "bladeskin-r03-c01",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#4D3738",
+      "#835229",
+      "#A86A41",
+      "#E08B4A",
+      "#F5BD73"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r03-c02-skin",
+     "portrait": "bladeskin-r03-c02",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#584040",
+      "#805840",
+      "#B07840",
+      "#E09860",
+      "#E8C088"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r03-c03-skin",
+     "portrait": "bladeskin-r03-c03",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#56413F",
+      "#936142",
+      "#C08045",
+      "#ECA55E",
+      "#FAD385"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r03-c04-skin",
+     "portrait": "bladeskin-r03-c04",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#533E3E",
+      "#8A5548",
+      "#C1774A",
+      "#DD9564",
+      "#F8C089"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r03-c05-skin",
+     "portrait": "bladeskin-r03-c05",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604848",
+      "#987048",
+      "#E09058",
+      "#F8C870",
+      "#F8F8B0"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r03-c06-skin",
+     "portrait": "bladeskin-r03-c06",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604848",
+      "#987048",
+      "#F0A850",
+      "#F8D868",
+      "#F8F8B8"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r03-c07-skin",
+     "portrait": "bladeskin-r03-c07",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604038",
+      "#986038",
+      "#C07830",
+      "#E09838",
+      "#F8C060"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r03-c08-skin",
+     "portrait": "bladeskin-r03-c08",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#715757",
+      "#9C7757",
+      "#D98857",
+      "#F4BA6B",
+      "#FFE19A"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r03-c09-skin",
+     "portrait": "bladeskin-r03-c09",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604848",
+      "#987048",
+      "#E89850",
+      "#F8D870",
+      "#F8F8B8"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r04-c01-skin",
+     "portrait": "bladeskin-r04-c01",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604848",
+      "#987048",
+      "#E89858",
+      "#F8C888",
+      "#F8F0D8"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r04-c02-skin",
+     "portrait": "bladeskin-r04-c02",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604848",
+      "#987048",
+      "#E89860",
+      "#F8C880",
+      "#F8F8C8"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r04-c03-skin",
+     "portrait": "bladeskin-r04-c03",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604848",
+      "#987058",
+      "#E8A078",
+      "#F0C898",
+      "#F8F0E8"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r04-c04-skin",
+     "portrait": "bladeskin-r04-c04",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#705048",
+      "#B87050",
+      "#F8A878",
+      "#F0D0A8",
+      "#F8F0D0"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r04-c05-skin",
+     "portrait": "bladeskin-r04-c05",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#604848",
+      "#986848",
+      "#E88C58",
+      "#F8C090",
+      "#F8E8C0"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r04-c06-skin",
+     "portrait": "bladeskin-r04-c06",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#483432",
+      "#633F46",
+      "#7D4F46",
+      "#906552",
+      "#BC8658"
+     ],
+     "pixels": 2496,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r04-c07-skin",
+     "portrait": "bladeskin-r04-c07",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#4E363A",
+      "#664640",
+      "#885648",
+      "#9E7054",
+      "#C28A5A"
+     ],
+     "pixels": 2876,
+     "uses": 1
+    },
+    {
+     "id": "bladeskin-r04-c08-skin",
+     "portrait": "bladeskin-r04-c08",
+     "role": "skin",
+     "source": "blade",
+     "colors": [
+      "#563436",
+      "#704A3E",
+      "#8C5C4C",
+      "#AC7C64",
+      "#C8966C"
+     ],
+     "pixels": 2891,
+     "uses": 1
+    }
+   ]
+  }
+ }
+}
