@@ -28,6 +28,7 @@ Padding adds background rows along the bottom. At 1024 px, each source pixel bec
 - **Description** sends your written instructions and the portrait. The full-body reference stays available in its own tab. Turn off **Include GBA layout and animation instructions** to use your exact wording.
 - **Reference** sends the portrait and full-body art. Drop two files on the portrait panel to fill both inputs. The template uses `{portrait}`, `{reference}`, `{changes}` and `{palette}`. The last token follows the Custom Engine setting. Check any hard-coded colour limits in your own template.
 - **Preview final** shows the assembled text before you send it. **Reset** restores the template. Switching tabs keeps each draft.
+- **Expression** sends only the portrait. Choose one of 24 expression presets (or type your own); their pixel-scale cues cover brows, eyelids and lips in every frame. **Turn**, **Tilt** and **Chin** additionally move the head, consistently in all frames. The minimal vector preview shows the intended changes before you spend a generation.
 
 For a costume change, describe which details must stay in place.
 
@@ -75,6 +76,8 @@ A role groups shades of one material. A ramp is its ordered set of shades. A typ
 6. Press **P** to pick colours from the sheet, original render, full-body reference or another image. Drag a box to collect several shades at once. Double-click or right-click a role swatch to edit just that colour. **Game ramp** returns to a suggested palette.
 
 **Alt+click** recolours a part with the active role's shades without allocating another slot. Try this on a hair tie or trim. Lower Tolerance if the colour spreads too far. Recolouring affects the clicked frame, so repeat the edit on the miniature if needed. **Ctrl+Alt+click** removes a recolour. **Clear recolours** removes all of them.
+
+**Stray pixels** removes single-cell specks an AI render leaves behind. *Reference* (the default) compares against the original portrait the generation was made from, so real one-pixel detail the original had is kept; *Mark stray* paints what is still suspect in magenta. **Pixel edit** paints, erases and fills cells directly on the Result view in palette colours, and **Hide pal 0** makes the background transparent there so stray pixels stand out while you clean them.
 
 ### Navigate and save
 

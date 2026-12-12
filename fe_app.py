@@ -103,7 +103,14 @@ DEFAULT_SETTINGS = {
     "everywhere": True,
     "blade_refs": True,
     "tab": "",
+    "stray_mode": "Reference",
+    "stray_mark": False,
+    "pixel_edit": False,
+    "hide_bg0": False,
 }
+# stray pixel modes (see fe_portrait.STRAY_MODES / remove_stray): "Reference" spots
+# deformities against the original portrait; the rest are the older local rules.
+STRAY_MODES = list(fe_portrait.STRAY_MODES)
 
 def load_fe_settings() -> dict:
     s = dict(DEFAULT_SETTINGS)
@@ -224,6 +231,7 @@ class FEApp:
         self.project = None
         self.image_path: str | None = None
         self.source_palette = None
+        self._load_reference = None       # (small reference array, name) detected at load
         self.original: np.ndarray | None = None
         self.result: np.ndarray | None = None
         self.load_gen = 0
@@ -373,6 +381,9 @@ class FEApp:
         self.grid_var = tk.BooleanVar(value=st["grid"])
         ttk.Checkbutton(vb, text="Grid (G)", variable=self.grid_var, takefocus=False,
                         command=self._on_grid).pack(side="left", padx=(8, 0))
+        self.stray_mark_var = tk.BooleanVar(value=bool(st.get("stray_mark", False)))
+        ttk.Checkbutton(vb, text="Mark stray", variable=self.stray_mark_var, takefocus=False,
+                        command=self.refresh_views).pack(side="left", padx=(8, 0))
         self.src_view = GridZoomView(views, self, "Downscaled 128×112")
         self.src_view.grid(row=1, column=0, sticky="nsew", padx=(6, 3), pady=(0, 4))
         self.src_view.grid_remove()
@@ -380,6 +391,8 @@ class FEApp:
         self.live.grid(row=1, column=0, sticky="nsew", padx=(6, 3), pady=(0, 4))
         self.res_view = GridZoomView(views, self, "Result")
         self.res_view.grid(row=1, column=1, sticky="nsew", padx=(3, 6), pady=(0, 4))
+        self.res_view.canvas.bind("<B1-Motion>", self._edit_drag, add="+")
+        self.res_view.canvas.bind("<ButtonRelease-1>", self._pixel_edit_release, add="+")
         for v in (self.src_view, self.res_view):
             v.show_grid = bool(self.grid_var.get())
 
@@ -398,6 +411,69 @@ class FEApp:
         self.custom_cb.pack(side="right")
         self.dup_var = tk.StringVar()
         ttk.Label(top, textvariable=self.dup_var, style="Muted.TLabel").pack(side="left", padx=6)
+        stray_row = ttk.Frame(side)
+        stray_row.pack(side="top", fill="x", pady=(0, 4))
+        ttk.Label(stray_row, text="Stray pixels").pack(side="left")
+        mode = self.settings.get("stray_mode", "Reference")
+        self.stray_var = tk.StringVar(value=mode if mode in STRAY_MODES else "Reference")
+        stray_cb = ttk.Combobox(stray_row, textvariable=self.stray_var, values=STRAY_MODES, width=15,
+                                state="readonly", takefocus=False)
+        stray_cb.pack(side="left", padx=(6, 0))
+        stray_cb.bind("<<ComboboxSelected>>", lambda e: self.on_stray_change())
+        self.stray_msg = tk.StringVar()
+        ttk.Label(stray_row, textvariable=self.stray_msg, style="Muted.TLabel").pack(side="left", padx=6)
+        # pixel edit: paint/erase/fill cells directly on the Result view. Edits are
+        # stored on the project by colour (see PortraitProject.pixel_edits).
+        self.pixel_edit_var = tk.BooleanVar(value=bool(self.settings.get("pixel_edit", False)))
+        self.pixel_tool_var = tk.StringVar(value="paint")
+        self.pixel_brush_var = tk.StringVar(value="1")
+        self.pixel_fill_erase_var = tk.BooleanVar(value=False)
+        self.paint_colour = None
+        self._paint_shown: list = []
+        self._edit_stroke = False
+        self._edit_changed = False
+        edit_row = self._pixel_edit_row = ttk.Frame(side)
+        edit_row.pack(side="top", fill="x", pady=(0, 2))
+        ttk.Checkbutton(edit_row, text="Pixel edit", variable=self.pixel_edit_var, takefocus=False,
+                        command=self._toggle_pixel_edit).pack(side="left")
+        self.hide_bg0_var = tk.BooleanVar(value=bool(self.settings.get("hide_bg0", False)))
+        ttk.Checkbutton(edit_row, text="Hide pal 0", variable=self.hide_bg0_var, takefocus=False,
+                        command=self.refresh_views).pack(side="left", padx=(6, 0))
+        self.pixel_msg = tk.StringVar()
+        ttk.Label(edit_row, textvariable=self.pixel_msg, style="Muted.TLabel").pack(side="left", padx=6)
+        tools = self.pixel_tools = ttk.Frame(side)
+        tools.pack(side="top", fill="x", pady=(0, 4))
+        for i, (t, label) in enumerate((("paint", "Paint"), ("erase", "Erase"),
+                                        ("pick", "Pick"), ("fill", "Fill"))):
+            ttk.Radiobutton(tools, text=label, variable=self.pixel_tool_var, value=t,
+                            takefocus=False).grid(row=i // 2, column=i % 2, sticky="w", padx=(0, 8))
+        brow = ttk.Frame(tools)
+        brow.grid(row=2, column=0, columnspan=2, sticky="w", pady=(3, 0))
+        ttk.Label(brow, text="Brush").pack(side="left")
+        ttk.Combobox(brow, textvariable=self.pixel_brush_var, values=("1", "2", "4"),
+                     state="readonly", width=3, takefocus=False).pack(side="left", padx=(4, 8))
+        ttk.Checkbutton(brow, text="Fill erases", variable=self.pixel_fill_erase_var,
+                        takefocus=False).pack(side="left")
+        crow = ttk.Frame(tools)
+        crow.grid(row=3, column=0, columnspan=2, sticky="w", pady=(3, 0))
+        self.paint_swatch = tk.Canvas(crow, width=28, height=18, bg=PANEL, highlightthickness=1,
+                                      highlightbackground=BORDER)
+        self.paint_swatch.pack(side="left")
+        self.paint_hex_var = tk.StringVar(value="no colour")
+        ttk.Label(crow, textvariable=self.paint_hex_var).pack(side="left", padx=5)
+        ttk.Button(crow, text="Choose…", command=self._choose_paint_colour, takefocus=False).pack(side="left")
+        self.paint_canvas = tk.Canvas(tools, height=20, bg=PANEL, highlightthickness=0)
+        self.paint_canvas.grid(row=4, column=0, columnspan=2, sticky="ew", pady=(3, 0))
+        self.paint_canvas.bind("<Button-1>", self._paint_sw_click)
+        hint = ttk.Frame(tools)
+        hint.grid(row=5, column=0, columnspan=2, sticky="ew", pady=(2, 0))
+        ttk.Label(hint, text="Paints Result cells directly (drag = stroke). "
+                             "Colours snap to the nearest palette colour.",
+                  wraplength=self.side_w - 24, justify="left", style="Muted.TLabel").pack(side="left")
+        ttk.Button(hint, text="Clear edits", command=self._clear_pixel_edits,
+                   takefocus=False).pack(side="right", padx=(6, 0))
+        if not self.pixel_edit_var.get():
+            tools.pack_forget()
         self.pal_canvas = tk.Canvas(side, height=22, bg=PANEL, highlightthickness=0)
         self.pal_canvas.pack(side="top", fill="x", pady=(4, 6))
         self.source_warning = ttk.Label(side, foreground="#efb769", wraplength=self.side_w - 24)
@@ -698,6 +774,7 @@ class FEApp:
         set_key = self.set_key()
         use_refs = bool(self.refs_var.get())
         custom = self.custom_var.get()
+        stray = self.stray_var.get()
         lib = self.lib
 
         def job():
@@ -709,7 +786,19 @@ class FEApp:
             lb = lib if lib is not None else fe_library.load_library()
             tm["library"] = time.perf_counter() - t
             t = time.perf_counter()
-            proj = fe_portrait.PortraitProject(src, set_key=set_key, lib=lb, use_refs=use_refs)
+            # The original this render was generated from (Portrait Maker history
+            # link, or the sheet itself): reference for spotting stray pixels.
+            ref_path = self._source_path(path, src.shape)
+            ref_rgba = None
+            if ref_path and os.path.abspath(ref_path) != path:
+                try:
+                    ref_rgba = ensure_rgba(fe_image.load_image(ref_path))
+                except Exception:
+                    ref_rgba = None
+            proj = fe_portrait.PortraitProject(
+                src, set_key=set_key, lib=lb, use_refs=use_refs,
+                reference_rgba=ref_rgba,
+                reference_name=os.path.basename(ref_path) if ref_rgba is not None else "")
             tm["downscale"] = time.perf_counter() - t
             t = time.perf_counter()
             # New cleaner projects start in Image Colors, including roles that
@@ -718,6 +807,7 @@ class FEApp:
                 role.lock = "image"
             proj.auto_guess()
             proj.custom_engine = custom
+            proj.stray_mode = stray if stray in fe_portrait.STRAY_MODES else "Reference"
             source_palette = self._automatic_palette(path, src)
             if custom:
                 proj.original_palette = source_palette
@@ -754,6 +844,8 @@ class FEApp:
         self.image_path = path
         self.original = src
         self.project = proj
+        self._load_reference = (proj.reference, proj.reference_name) \
+            if proj.reference is not None else None
         self.result = result
         self.timings = tm
         self.undo_stack.clear()
@@ -820,12 +912,17 @@ class FEApp:
         p = self.project
         return (p.set_key, copy.deepcopy(p.roles), set(self.confirmed), self.active,
                 {k: m.copy() for k, m in p.recolor.items()}, p.use_refs, copy.deepcopy(p.frame_fix),
-                p.original_palette, p.custom_engine)
+                p.original_palette, p.custom_engine, p.reference, p.reference_name,
+                dict(p.pixel_edits))
 
     def _restore(self, snap) -> None:
         p = self.project
         (set_key, roles, confirmed, active, recolor, use_refs, frame_fix,
-         p.original_palette, p.custom_engine) = snap
+         p.original_palette, p.custom_engine, reference, reference_name, pixel_edits) = snap
+        p.reference, p.reference_name = reference, reference_name
+        p.pixel_edits = dict(pixel_edits)
+        p._reference_distinct = (reference is not None
+                                 and not np.array_equal(reference, p.small))
         self.custom_var.set(p.custom_engine)
         if p.set_key != set_key:
             p.set_game(set_key)
@@ -990,6 +1087,14 @@ class FEApp:
         if self.project.original_palette:
             self.push_undo()
             self.project.original_palette = None
+            # a reference chosen with the palette goes with it; the load-time reference stays
+            p = self.project
+            if self._load_reference is not None:
+                p.reference, p.reference_name = self._load_reference
+            else:
+                p.reference, p.reference_name = None, ""
+            p._reference_distinct = (p.reference is not None
+                                     and not np.array_equal(p.reference, p.small))
             self._after_change("Restored your role colours and region edits.")
             return
         if self.source_palette:
@@ -1008,15 +1113,19 @@ class FEApp:
             return
         try:
             palette = fe_portrait.read_original_palette(path)
+            ref_rgba = ensure_rgba(fe_image.load_image(path))
         except (OSError, ValueError) as exc:
             messagebox.showerror("Original palette", f"{exc}\n\nUse From PNG… to choose another portrait.",
                                  parent=self.root)
             return
-        self._apply_palette(palette)
+        self._apply_palette(palette, ref_rgba)
 
-    def _apply_palette(self, palette):
+    def _apply_palette(self, palette, ref_rgba=None):
         self.push_undo()
         self.project.original_palette = palette
+        if ref_rgba is not None:
+            # The chosen PNG is also the reference layout for stray-pixel cleanup.
+            self.project.set_reference(ref_rgba, palette.name)
         self._after_change(f"Using colours from {palette.name}.")
 
     def auto_guess_again(self) -> None:
@@ -1422,7 +1531,156 @@ class FEApp:
             return ix, iy
         return None
 
+    # ------------------------------------------------------------ pixel edit
+    def _toggle_pixel_edit(self) -> None:
+        if self.pixel_edit_var.get():
+            self.pixel_tools.pack(side="top", fill="x", pady=(0, 4), after=self._pixel_edit_row)
+            self._draw_paint_swatches()
+            self.status_var.set("Pixel edit: paint/erase/fill on the Result view (right panel). "
+                                "Drag to paint a stroke.")
+        else:
+            self.pixel_tools.pack_forget()
+            self.status_var.set("Pixel edit off - clicks select role regions again.")
+
+    def _set_paint_colour(self, rgb) -> None:
+        self.paint_colour = tuple(int(v) for v in rgb[:3])
+        self.paint_swatch.configure(bg=hex_of(self.paint_colour))
+        self.paint_hex_var.set(hex_of(self.paint_colour).upper())
+        self._draw_paint_swatches()
+
+    def _choose_paint_colour(self) -> None:
+        rgb = colorchooser.askcolor(color=hex_of(self.paint_colour) if self.paint_colour else "#ff00ff",
+                                    parent=self.root, title="Paint colour")
+        if not rgb or rgb[0] is None:
+            return
+        chosen = tuple(int(v) for v in rgb[0])
+        if self.project is not None:      # snap to the nearest colour the palette can actually show
+            pal = self.project.palette()
+            labs = fe_portrait._lab(pal)
+            chosen = tuple(int(v) for v in pal[int(np.argmin(((labs - fe_portrait._lab([chosen])[0]) ** 2).sum(1)))])
+        self._set_paint_colour(chosen)
+
+    def _draw_paint_swatches(self, pal=None) -> None:
+        c = getattr(self, "paint_canvas", None)
+        if c is None:
+            return
+        if pal is None:
+            pal = self.project.palette() if self.project is not None else []
+        pal = [tuple(int(v) for v in col[:3]) for col in pal]
+        shown = pal if len(pal) <= 24 else [pal[i * len(pal) // 24] for i in range(24)]
+        self._paint_shown = shown
+        c.delete("all")
+        if not shown:
+            return
+        cw = max(60, c.winfo_width())
+        wcell = cw / len(shown)
+        for i, col in enumerate(shown):
+            sel = self.paint_colour is not None and col == self.paint_colour
+            c.create_rectangle(int(i * wcell) + 1, 1, int((i + 1) * wcell) - 1, 19,
+                               fill=hex_of(col), outline="#ffffff" if sel else BORDER,
+                               width=2 if sel else 1)
+
+    def _paint_sw_click(self, e) -> None:
+        if not self._paint_shown:
+            return
+        cw = max(1, self.paint_canvas.winfo_width())
+        i = min(len(self._paint_shown) - 1, max(0, int(e.x / cw * len(self._paint_shown))))
+        self._set_paint_colour(self._paint_shown[i])
+        self.pixel_tool_var.set("paint")
+
+    def _clear_pixel_edits(self) -> None:
+        if self.project is None or not self.project.pixel_edits:
+            return
+        self.push_undo()
+        self.project.pixel_edits.clear()
+        self._after_change("Cleared all pixel edits.")
+
+    def _pixel_edit_click(self, x: int, y: int) -> None:
+        p = self.project
+        if p is None or self.result is None:
+            return
+        tool = self.pixel_tool_var.get()
+        if tool == "pick":
+            self._set_paint_colour(tuple(int(v) for v in self.result[y, x, :3]))
+            self.pixel_tool_var.set("paint")
+            self.status_var.set("Picked colour - now paint with it.")
+            return
+        erasing = tool == "erase" or (tool == "fill" and self.pixel_fill_erase_var.get())
+        if not erasing and self.paint_colour is None:
+            return
+        if not self._edit_stroke:
+            self.push_undo()
+            self._edit_stroke = True
+            self._edit_changed = False
+        value = None if erasing else self.paint_colour
+        h, w = self.result.shape[:2]
+        if tool == "fill":
+            from scipy import ndimage
+            rgb = self.result[..., :3]
+            same = np.all(rgb == rgb[y, x], -1)
+            lbl, _n = ndimage.label(same)
+            cells = np.argwhere(lbl == lbl[y, x])
+        else:
+            size = int(self.pixel_brush_var.get())
+            cells = [(yy, xx) for yy in range(max(0, y - size // 2), min(h, y - size // 2 + size))
+                     for xx in range(max(0, x - size // 2), min(w, x - size // 2 + size))]
+        shown = p.background if value is None else value
+        for yy, xx in cells:
+            key = (int(yy), int(xx))
+            if p.pixel_edits.get(key, False) != value:
+                p.pixel_edits[key] = value
+                self._edit_changed = True
+            self.result[yy, xx, :3] = shown
+        if self._edit_changed:
+            self.pixel_msg.set(f"{len(p.pixel_edits)} edited")
+        self.res_view.request_render()
+
+    def _edit_drag(self, e) -> None:
+        if getattr(self, "pixel_edit_var", None) is None:
+            return
+        if not self.pixel_edit_var.get() or not self._edit_stroke:
+            return
+        if self.pixel_tool_var.get() in ("pick", "fill"):
+            return
+        ix, iy = self.res_view.canvas_to_image(e.x, e.y)
+        p = self._view_to_small(self.res_view, ix, iy)
+        if p is not None:
+            self._pixel_edit_click(p[0], p[1])
+
+    def _pixel_edit_release(self, _e=None) -> None:
+        if getattr(self, "_edit_stroke", False):
+            self._edit_stroke = False
+            if self._edit_changed and self.project is not None:
+                self._after_change(f"Pixel edits: {len(self.project.pixel_edits)} cells.")
+
+    def on_stray_change(self) -> None:
+        if self.loading or self.project is None:
+            return
+        self.project.stray_mode = self.stray_var.get()
+        self._after_change(self._stray_status(f"Stray pixels: {self.stray_var.get()}."))
+
+    def _stray_status(self, msg: str) -> str:
+        p = self.project
+        if p is not None and self.stray_var.get() == "Reference":
+            if getattr(p, "_reference_distinct", False):
+                return f"{msg} Comparing against {p.reference_name or 'the original portrait'}."
+            return f"{msg} No original portrait found - using the local rule. " \
+                   "Open a Portrait Maker result or pick one with From PNG\u2026 to compare against it."
+        return msg
+
     def on_pick(self, view, ix: int, iy: int, state: int) -> None:
+        if getattr(self, "pixel_edit_var", None) is not None and self.pixel_edit_var.get():
+            if view is not self.res_view:
+                self.status_var.set("Pixel edit applies to the Result view (right).")
+                return
+            if self.project is None:
+                return
+            p = self._view_to_small(view, ix, iy)
+            if p is None:
+                self.status_var.set("That point is outside the 128×112 portrait area.")
+                return
+            self._pixel_edit_click(p[0], p[1])
+            return
         if self.project and self.project.original_palette:
             self.status_var.set("Switch back to role colours to edit regions.")
             return
@@ -1580,9 +1838,39 @@ class FEApp:
         if self.project.original_palette:
             label = "Original palette"
         self.res_view.title_var.set(f"Result  ·  {label}  ·  {len(self.project.palette())} colours")
-        self.res_view.set_image(self.result, fit=fit)
+        self.res_view.set_image(self.result_for_view(), fit=fit)
+        info = self.project.stray_info
+        if getattr(self, "stray_msg", None) is not None:
+            msg = f"removed {info['removed']}, {info['left']} left" \
+                if info["removed"] or info["left"] else "none found"
+            if self.stray_var.get() == "Reference" and getattr(self.project, "_reference_distinct", False):
+                stem = os.path.splitext(self.project.reference_name or "original")[0]
+                msg += f" · ref {stem[:16]}"
+            self.stray_msg.set(msg)
+        if getattr(self, "pixel_msg", None) is not None:
+            n = len(self.project.pixel_edits)
+            self.pixel_msg.set(f"{n} edited" if n else "")
         if fit:
             self.root.after_idle(self.fit_views)
+
+    def result_for_view(self):
+        """The result for display: palette-0 (background) cells hidden when 'Hide pal 0' is
+        on (transparent, so stray foreground pixels stand out and erased cells visibly
+        vanish), and stray cells marked magenta when 'Mark stray' is on. Display only."""
+        p = self.project
+        if self.result is None or p is None:
+            return self.result
+        hide_bg = bool(getattr(self, "hide_bg0_var", None) is not None and self.hide_bg0_var.get())
+        mark = p.stray_mask is not None and self.stray_mark_var.get()
+        if not hide_bg and not mark:
+            return self.result
+        out = self.result.copy()
+        if hide_bg:
+            bg = np.array(p.background[:3], np.uint8)
+            out[np.all(out[..., :3] == bg, -1)] = (0, 0, 0, 0)
+        if mark:
+            out[p.stray_mask] = (255, 0, 255, 255)
+        return out
 
     def _show_palette_source(self, source) -> None:
         if not source and self.source_palette and self.source_palette.omitted and not self.custom_var.get():
@@ -1673,6 +1961,9 @@ class FEApp:
                                    outline=BORDER if sz >= 8 else "")
             else:
                 c.create_rectangle(x, 1, x + sz - 2, 21, fill=PANEL, outline=BORDER, dash=(2, 2))
+        if getattr(self, "paint_colour", None) is None and len(pal) > 1:
+            self._set_paint_colour(pal[1])
+        self._draw_paint_swatches(pal)
 
     def _build_role_rows(self) -> None:
         for w in self.roles_frame.winfo_children():
@@ -2002,6 +2293,10 @@ class FEApp:
         s["grid"] = bool(self.grid_var.get())
         s["everywhere"] = bool(self.every_var.get())
         s["blade_refs"] = bool(self.refs_var.get())
+        s["stray_mode"] = self.stray_var.get()
+        s["stray_mark"] = bool(self.stray_mark_var.get())
+        s["pixel_edit"] = bool(self.pixel_edit_var.get()) if getattr(self, "pixel_edit_var", None) else False
+        s["hide_bg0"] = bool(self.hide_bg0_var.get()) if getattr(self, "hide_bg0_var", None) else False
         if self.root.state() == "normal":
             s["geometry"] = self.root.geometry()
         return s

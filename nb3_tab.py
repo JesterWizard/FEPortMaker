@@ -30,6 +30,9 @@ import fe_dnd
 from fe_help import show_guide
 from fe_editing import bind_editor
 import nb3_client
+from nb3_expressions import (DEFAULT_EXPRESSION, EXPRESSION_NAMES, EXPRESSIONS, cues_text,
+                             HEAD_TURNS, HEAD_TILTS, HEAD_PITCHES, HEAD_DEFAULT_TEXT, head_text)
+import nb3_vector
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 SETTINGS_PATH = os.path.join(ROOT_DIR, "nb3_settings.json")
@@ -41,7 +44,7 @@ REFERENCE_LABEL = "Fullbody Reference"
 AI_STUDIO_KEYS = "https://aistudio.google.com/apikey"
 HISTORY_MAX = 60
 HIST_ROW = 76
-TOKEN_RE = re.compile(r"\{(portrait|reference|changes|palette)\}")
+TOKEN_RE = re.compile(r"\{(portrait|reference|changes|palette|expression|cues|head)\}")
 UPLOAD_SIZES = {"Original size": None, "128 px wide": 128, "1024 px wide": 1024}
 SHEET_GUIDANCE = (
     "Edit the supplied Fire Emblem GBA portrait sheet. Preserve the pixel art style, sheet "
@@ -65,6 +68,61 @@ DEFAULT_TEMPLATE = (
     "\n"
     "{palette}")
 
+OLD_VARIATION_TEMPLATE = (
+    "Edit the image of the {portrait} (GBA Portrait) so the same character shows the \"{expression}\" "
+    "expression. It is a Game Boy Advance Fire Emblem portrait insert, so the result must still look "
+    "like a real GBA sprite.\n"
+    "\n"
+    "Expression changes:\n"
+    "{cues}\n"
+    "\n"
+    "{changes}\n"
+    "\n"
+    "Keep everything else exactly as in the GBA Portrait: the character's identity, hair, outline, "
+    "accessories, background, pose, head angle, facing direction and gaze. Keep every frame's position "
+    "and size fixed.\n"
+    "\n"
+    "Pixel rules: use only colours already in the GBA Portrait; do not add new colours, gradients, "
+    "anti-aliasing, blur or dithering. Edges are hard, one pixel is one pixel, and the dark outline stays "
+    "continuous. Change only the brows, eyelids and lips, a few pixels at a time, so the expression still "
+    "reads at actual size.\n"
+    "\n"
+    "Show the same expression in every frame: the main face, the mini-portrait at the top right, the "
+    "half-closed and closed eye frames under it (an eye that is closed stays closed), and all six mouth "
+    "frames along the bottom.\n"
+    "\n"
+    "{palette}")
+
+VARIATION_TEMPLATE = (
+    "Edit the image of the {portrait} (GBA Portrait) so the same character shows the \"{expression}\" "
+    "expression. It is a Game Boy Advance Fire Emblem portrait insert, so the result must still look "
+    "like a real GBA sprite.\n"
+    "\n"
+    "Expression changes:\n"
+    "{cues}\n"
+    "\n"
+    "Head position:\n"
+    "{head}\n"
+    "\n"
+    "{changes}\n"
+    "\n"
+    "Keep everything else exactly as in the GBA Portrait: the character's identity, accessories, "
+    "background, pose and clothing, and the gaze unless the Head position above says otherwise. Keep "
+    "every frame's position and size fixed on the sheet.\n"
+    "\n"
+    "Pixel rules: use only colours already in the GBA Portrait; do not add new colours, gradients, "
+    "anti-aliasing, blur or dithering. Edges are hard, one pixel is one pixel, and the dark outline stays "
+    "continuous. Change only the brows, eyelids and lips - plus the head, hair, neck and outline where "
+    "the Head position above asks for it - a few pixels at a time, so the expression still reads at "
+    "actual size.\n"
+    "\n"
+    "Show the same expression and head position in every frame: the main face, the mini-portrait at the "
+    "top right, the half-closed and closed eye frames under it (an eye that is closed stays closed), and "
+    "all six mouth frames along the bottom. The frame contents move with the head; the frame boxes on "
+    "the sheet do not move.\n"
+    "\n"
+    "{palette}")
+
 GBA_PALETTE_LINE = "Keep the color count for the final image at 16 colors."
 CUSTOM_PALETTE_LINE = ("Preserve the portrait's original palette, including subtle highlights and shadows. "
                        "Do not reduce the number of colors.")
@@ -78,6 +136,13 @@ DEFAULTS = {
     "reference_desc": "",
     "changes": "",
     "template": DEFAULT_TEMPLATE,
+    "expression": DEFAULT_EXPRESSION,
+    "expression_cues": cues_text(DEFAULT_EXPRESSION),
+    "expression_changes": "",
+    "expression_template": VARIATION_TEMPLATE,
+    "head_turn": "As original",
+    "head_tilt": "As original",
+    "head_pitch": "As original",
     "aspect": "1:1",
     "size": "1K",
     "thinking": "default",
@@ -88,6 +153,7 @@ DEFAULTS = {
     "portrait_path": "",
     "reference_path": "",
 }
+PROMPT_KINDS = ("reference", "description", "expression")
 ASPECT_MATCH = "Match portrait"
 THINKING_CHOICES = ["default", "minimal", "medium", "high"]
 
@@ -95,10 +161,13 @@ THINKING_CHOICES = ["default", "minimal", "medium", "high"]
 _FRAME_BOXES = ([(0, 0, 96, 80), (96, 16, 128, 48), (96, 48, 128, 64), (96, 64, 128, 80)]
                 + [(32 * c, 80 + 16 * r, 32 * c + 32, 96 + 16 * r) for r in range(2) for c in range(3)])
 
-def compose_prompt(template: str, portrait: str, reference: str, changes: str, custom_engine=False) -> str:
+def compose_prompt(template: str, portrait: str, reference: str, changes: str, custom_engine=False,
+                   expression: str = "", cues: str = "", head: str = "") -> str:
     """Expand template tokens once, leaving braces in user-provided text alone."""
     fields = {"portrait": portrait.strip() or "character", "reference": reference.strip() or "character",
-              "changes": changes.strip(), "palette": CUSTOM_PALETTE_LINE if custom_engine else GBA_PALETTE_LINE}
+              "changes": changes.strip(), "palette": CUSTOM_PALETTE_LINE if custom_engine else GBA_PALETTE_LINE,
+              "expression": expression.strip() or "expression", "cues": cues.strip(),
+              "head": head.strip() or HEAD_DEFAULT_TEXT}
     out = TOKEN_RE.sub(lambda match: fields[match[1]], template)
     out = re.sub(r"[ \t]+\n", "\n", out)
     out = re.sub(r"\n{3,}", "\n\n", out)
@@ -123,8 +192,14 @@ def load_settings() -> dict:
         s["size"] = "1K"
     if s["thinking"] not in THINKING_CHOICES:
         s["thinking"] = "default"
-    if s["prompt_mode"] not in ("reference", "description"):
+    if s["prompt_mode"] not in PROMPT_KINDS:
         s["prompt_mode"] = "reference"
+    if s["head_turn"] not in HEAD_TURNS:
+        s["head_turn"] = "As original"
+    if s["head_tilt"] not in HEAD_TILTS:
+        s["head_tilt"] = "As original"
+    if s["head_pitch"] not in HEAD_PITCHES:
+        s["head_pitch"] = "As original"
     if s["upload_size"] not in UPLOAD_SIZES:
         s["upload_size"] = "Original size"
     return s
@@ -500,6 +575,7 @@ class PortraitMakerTab(ttk.Frame):
         ttk.Checkbutton(custom, text="Include GBA layout and animation instructions",
                         variable=self.guidance_var).pack(anchor="w", pady=(8, 4))
         ttk.Button(custom, text="Preview final…", command=self.preview_prompt).pack(anchor="e", pady=4)
+        self._build_expression_tab(tabs)
         ttk.Label(pf, text="Portrait description  →  {portrait}").pack(side="top", anchor="w", pady=(6, 0))
         self.pdesc_var = tk.StringVar(value=self.s["portrait_desc"])
         self.pdesc_entry = ttk.Entry(pf, textvariable=self.pdesc_var)
@@ -547,18 +623,103 @@ class PortraitMakerTab(ttk.Frame):
         pf.bind("<Configure>", lambda e: [w.configure(wraplength=max(120, e.width - 16))
                                           for w in pf.pack_slaves() if isinstance(w, ttk.Label)
                                           and str(w.cget("wraplength")) not in ("", "0")])
-        tabs.select(1 if self.s["prompt_mode"] == "description" else 0)
+        tabs.select(PROMPT_KINDS.index(self.s["prompt_mode"]))
         tabs.bind("<<NotebookTabChanged>>", self._prompt_changed)
         self._prompt_changed()
 
+    def _build_expression_tab(self, tabs) -> None:
+        ex = ttk.Frame(tabs, padding=(6, 4))
+        tabs.add(ex, text="Expression")
+        ttk.Label(ex, text="Expression variation", style="Header.TLabel").pack(anchor="w", pady=(6, 4))
+        hint = ttk.Label(ex, text="Only the portrait is sent. The same character shows another expression, "
+                         "drawn with GBA pixel rules. Pick a preset or type one.", style="Muted.TLabel",
+                         wraplength=300, justify="left")
+        hint.pack(anchor="w", pady=(0, 6))
+        ex.bind("<Configure>", lambda e: hint.configure(wraplength=max(120, e.width - 16)))
+        ttk.Label(ex, text="Expression  →  {expression}").pack(anchor="w")
+        self.expr_var = tk.StringVar(value=self.s["expression"])
+        self.expr_cb = ttk.Combobox(ex, textvariable=self.expr_var, values=EXPRESSION_NAMES)
+        self.expr_cb.pack(fill="x")
+        self.expr_cb.bind("<<ComboboxSelected>>", lambda e: self._on_expression_picked())
+        self.expr_cb.bind("<Return>", lambda e: self._on_expression_picked())
+        ttk.Label(ex, text="Head position  →  {head}").pack(anchor="w", pady=(8, 0))
+        self.head_turn_var = tk.StringVar(value=self.s["head_turn"])
+        self.head_tilt_var = tk.StringVar(value=self.s["head_tilt"])
+        self.head_pitch_var = tk.StringVar(value=self.s["head_pitch"])
+        head_grid = ttk.Frame(ex)
+        head_grid.pack(fill="x")
+        for row, (label, var, options) in enumerate((
+                ("Turn", self.head_turn_var, HEAD_TURNS),
+                ("Tilt", self.head_tilt_var, HEAD_TILTS),
+                ("Chin", self.head_pitch_var, HEAD_PITCHES))):
+            ttk.Label(head_grid, text=label, width=5).grid(row=row, column=0, sticky="w", pady=1)
+            cb = ttk.Combobox(head_grid, textvariable=var, values=list(options),
+                              state="readonly", width=30)
+            cb.grid(row=row, column=1, sticky="ew", pady=1)
+            cb.bind("<<ComboboxSelected>>", lambda e: self._refresh_expr_preview())
+        head_grid.columnconfigure(1, weight=1)
+        # minimal vector preview, updated live as the expression/head choices change
+        pv_row = ttk.Frame(ex)
+        pv_row.pack(fill="x", pady=(6, 0))
+        ttk.Label(pv_row, text="Vector preview").pack(side="left")
+        ttk.Button(pv_row, text="Preview…", command=self._expression_preview_window,
+                   takefocus=False).pack(side="right")
+        self.expr_preview = tk.Canvas(ex, height=150, bg=CANVAS_BG, highlightthickness=1,
+                                      highlightbackground=BORDER)
+        self.expr_preview.pack(fill="x", pady=(2, 0))
+        self._preview_photo = None
+        self._mock_after = None
+        self._expr_preview_top = None
+        self._pv_widgets = None
+        for var in (self.expr_var, self.head_turn_var, self.head_tilt_var, self.head_pitch_var):
+            var.trace_add("write", lambda *_: self._refresh_expr_preview())
+        ttk.Label(ex, text="Expression cues, pixel scale (editable)  →  {cues}").pack(anchor="w", pady=(6, 0))
+        self.cues_txt = self._text(ex, height=5)
+        self.cues_txt.insert("1.0", self.s["expression_cues"])
+        self.cues_txt.master.pack(fill="x")
+        ttk.Label(ex, text="Extra changes (optional)  →  {changes}").pack(anchor="w", pady=(6, 0))
+        self.expr_changes_txt = self._text(ex, height=2)
+        self.expr_changes_txt.insert("1.0", self.s["expression_changes"])
+        self.expr_changes_txt.master.pack(fill="x")
+        th = ttk.Frame(ex)
+        th.pack(side="top", fill="x", pady=(8, 0))
+        ttk.Label(th, text="Expression template (editable)").pack(side="left")
+        ttk.Button(th, text="Reset", command=self.reset_expression_template, takefocus=False).pack(side="right")
+        ttk.Button(th, text="Preview final…", command=self.preview_prompt,
+                   takefocus=False).pack(side="right", padx=(0, 3))
+        self.expr_tmpl_txt = self._text(ex, height=8)
+        # migrate the previous default template (no {head} token) to the new default
+        tmpl = self.s["expression_template"]
+        if tmpl == OLD_VARIATION_TEMPLATE:
+            tmpl = VARIATION_TEMPLATE
+        self.expr_tmpl_txt.insert("1.0", tmpl)
+        self.expr_tmpl_txt.master.pack(fill="both", expand=True, pady=(2, 0))
+        self.expr_tmpl_txt.tag_configure("token", foreground="#ffd479", font=("Segoe UI", 10, "bold"))
+        self.expr_tmpl_txt.bind("<<Modified>>", self._on_expr_tmpl_modified)
+        self.expr_tmpl_txt.edit_modified(False)
+        self.cues_txt.edit_reset()
+        self.expr_changes_txt.edit_reset()
+        self.expr_tmpl_txt.edit_reset()
+        for editor in (self.cues_txt, self.expr_changes_txt, self.expr_tmpl_txt):
+            editor.bind("<FocusIn>", self._remember_editor, add="+")
+        self._highlight_tokens(self.expr_tmpl_txt)
+
+    def prompt_kind(self) -> str:
+        """'reference', 'description' or 'expression': the prompt tab that is showing."""
+        return PROMPT_KINDS[self.prompt_tabs.index("current")]
+
     def description_mode(self) -> bool:
-        return self.prompt_tabs.index("current") == 1
+        """True for the portrait-only tabs (Description and Expression)."""
+        return self.prompt_kind() != "reference"
 
     def _prompt_changed(self, _event=None) -> None:
         if self.description_mode():
             self.reference.grid_remove()
             self.portrait.grid_configure(columnspan=2)
-            self.status_var.set("Description mode sends only the starting portrait and your prompt.")
+            if self.prompt_kind() == "expression":
+                self.status_var.set("Expression mode sends only the starting portrait. Pick an expression, then Generate.")
+            else:
+                self.status_var.set("Description mode sends only the starting portrait and your prompt.")
         else:
             self.portrait.grid_configure(columnspan=1)
             self.reference.grid()
@@ -570,7 +731,9 @@ class PortraitMakerTab(ttk.Frame):
         self._reference_focus = event.widget
 
     def focus_prompt(self):
-        target = self.custom_txt if self.description_mode() else self._reference_focus
+        kind = self.prompt_kind()
+        target = {"reference": self._reference_focus, "description": self.custom_txt,
+                  "expression": self.expr_cb}[kind]
         target.focus_set()
 
     def _text(self, parent, height: int, gen_key: bool = True) -> tk.Text:
@@ -592,8 +755,13 @@ class PortraitMakerTab(ttk.Frame):
             self._highlight_tokens()
             self.tmpl_txt.edit_modified(False)
 
-    def _highlight_tokens(self) -> None:
-        t = self.tmpl_txt
+    def _on_expr_tmpl_modified(self, _e=None) -> None:
+        if self.expr_tmpl_txt.edit_modified():
+            self._highlight_tokens(self.expr_tmpl_txt)
+            self.expr_tmpl_txt.edit_modified(False)
+
+    def _highlight_tokens(self, t=None) -> None:
+        t = t if t is not None else self.tmpl_txt
         t.tag_remove("token", "1.0", "end")
         text = t.get("1.0", "end-1c")
         for m in TOKEN_RE.finditer(text):
@@ -606,7 +774,21 @@ class PortraitMakerTab(ttk.Frame):
     def changes(self) -> str:
         return self.changes_txt.get("1.0", "end-1c")
 
+    def expr_template(self) -> str:
+        return self.expr_tmpl_txt.get("1.0", "end-1c")
+
+    def cues(self) -> str:
+        return self.cues_txt.get("1.0", "end-1c")
+
     def final_prompt(self) -> str:
+        if self.prompt_kind() == "expression":
+            head = head_text(*self._head_values())
+            prompt = compose_prompt(self.expr_template(), self.pdesc_var.get(), "",
+                                    self.expr_changes_txt.get("1.0", "end-1c"), self.custom_var.get(),
+                                    expression=self.expr_var.get(), cues=self.cues(), head=head)
+            if "{head}" not in self.expr_template() and head != HEAD_DEFAULT_TEXT:
+                prompt += f"\n\nHead position:\n{head}"
+            return prompt
         if self.description_mode():
             text = self.custom_txt.get("1.0", "end-1c").strip()
             guidance = SHEET_GUIDANCE
@@ -639,6 +821,125 @@ class PortraitMakerTab(ttk.Frame):
         self.tmpl_txt.replace("1.0", "end-1c", default)
         self.tmpl_txt.edit_separator()
         self._highlight_tokens()
+
+    def reset_expression_template(self) -> None:
+        if self.expr_template().strip() != VARIATION_TEMPLATE.strip() and not messagebox.askyesno(
+                TITLE, "Replace the expression template with the default one?", parent=self.root):
+            return
+        self.expr_tmpl_txt.edit_separator()
+        self.expr_tmpl_txt.replace("1.0", "end-1c", VARIATION_TEMPLATE)
+        self.expr_tmpl_txt.edit_separator()
+        self._highlight_tokens(self.expr_tmpl_txt)
+
+    def _on_expression_picked(self) -> None:
+        """Load a preset's cues when one is chosen; a typed name keeps cues written by hand."""
+        name = self.expr_var.get().strip()
+        if name in EXPRESSIONS:
+            self.cues_txt.replace("1.0", "end-1c", cues_text(name))
+        elif self.cues() in {cues_text(n) for n in EXPRESSIONS}:
+            self.cues_txt.replace("1.0", "end-1c", "")   # the old preset's cues do not suit a new name
+        self.status_var.set(f"Expression: {name or 'none'}. Edit the cues if needed, then Generate.")
+
+    # ------------------------------------------------------------ expression preview
+    def _head_values(self):
+        return (self.head_turn_var.get(), self.head_tilt_var.get(), self.head_pitch_var.get())
+
+    def _vector_pil(self, size: int = 510):
+        """The schematic vector face for the current expression + head choices."""
+        turn, tilt, pitch = self._head_values()
+        return nb3_vector.render(self.expr_var.get().strip(), turn, tilt, pitch, size=size)
+
+    @staticmethod
+    def _photo_of(pil_img, width: int, height: int):
+        disp = pil_img.resize((width, height), Image.LANCZOS)
+        bg = Image.new("RGBA", disp.size, (44, 46, 51, 255))
+        return ImageTk.PhotoImage(Image.alpha_composite(bg, disp).convert("RGB"))
+
+    def _refresh_expr_preview(self, _scheduled: bool = False) -> None:
+        """Redraw the inline vector preview (debounced while typing a custom expression)."""
+        if not _scheduled:
+            if self._mock_after is not None:
+                try:
+                    self.after_cancel(self._mock_after)
+                except Exception:
+                    pass
+            self._mock_after = self.after(150, lambda: self._refresh_expr_preview(True))
+            return
+        self._mock_after = None
+        try:
+            c = self.expr_preview
+            c.delete("all")
+            self._preview_photo = self._photo_of(self._vector_pil(), 150, 125)
+            c.create_image(c.winfo_width() // 2, 75, anchor="center", image=self._preview_photo)
+        except Exception:
+            log_error("Expression preview failed:\n" + traceback.format_exc())
+        self._refresh_preview_window()
+
+    def _expression_preview_window(self) -> None:
+        """Larger vector preview plus the cues/head text that will be sent."""
+        if self._expr_preview_top is not None:
+            try:
+                if self._expr_preview_top.winfo_exists():
+                    self._expr_preview_top.lift()
+                    self._refresh_expr_preview(True)
+                    return
+            except tk.TclError:
+                pass
+        top = tk.Toplevel(self)
+        self._expr_preview_top = top
+        top.transient(self.root)
+        top.title("Expression preview (vector schematic)")
+        top.configure(bg=PANEL)
+        top.geometry("760x600")
+        head_row = ttk.Frame(top, padding=(8, 8, 8, 0))
+        head_row.pack(fill="x")
+        ttk.Label(head_row, text="Vector schematic (expression + head)", style="Header.TLabel").pack(anchor="w")
+        mock_lbl = ttk.Label(head_row)
+        mock_lbl.pack(anchor="w", pady=(4, 0))
+        info = self._text(top, height=11, gen_key=False)
+        info.master.pack(fill="both", expand=True, padx=8, pady=(8, 4))
+        info.configure(state="disabled", takefocus=True)
+        bf = ttk.Frame(top, padding=(8, 0, 8, 8))
+        bf.pack(fill="x")
+        ttk.Button(bf, text="Generate with these settings", style="Accent.TButton",
+                   command=lambda: (top.destroy(), self.generate()), takefocus=False).pack(side="left")
+        ttk.Button(bf, text="Close", command=top.destroy, takefocus=False).pack(side="right")
+        self._pv_widgets = (mock_lbl, None, info)
+
+        def gone():
+            self._expr_preview_top = None
+            self._pv_widgets = None
+            top.destroy()
+
+        top.protocol("WM_DELETE_WINDOW", gone)
+        top.bind("<Escape>", lambda e: gone())
+        self._refresh_expr_preview(True)
+
+    def _refresh_preview_window(self) -> None:
+        if self._pv_widgets is None or self._expr_preview_top is None:
+            return
+        try:
+            if not self._expr_preview_top.winfo_exists():
+                return
+            mock_lbl, _orig_lbl, info = self._pv_widgets
+            turn, tilt, pitch = self._head_values()
+            expr = self.expr_var.get().strip()
+            self._pv_mock_photo = self._photo_of(self._vector_pil(), 330, 275)
+            mock_lbl.configure(image=self._pv_mock_photo)
+            head = head_text(turn, tilt, pitch)
+            note = ("Typed expression: no preset drawing exists, so this shows the head "
+                    "position on a neutral face; the cues below guide Generate." if expr not in EXPRESSIONS
+                    else "Minimal vector schematic of what will change (brows, lids, mouth, "
+                         "head direction). Generate draws the real pixel art on your portrait.")
+            text = (f"Expression: {expr or 'none'}\n"
+                    f"Head: {turn} \u00b7 {tilt} \u00b7 {pitch}\n\n{head}\n\n"
+                    f"Cues that will be sent:\n{self.cues()}\n\n{note}")
+            info.configure(state="normal")
+            info.replace("1.0", "end-1c", text)
+            info.edit_reset()
+            info.configure(state="disabled")
+        except Exception:
+            log_error("Expression preview window failed:\n" + traceback.format_exc())
 
     def preview_prompt(self) -> None:
         self._prompt_window("Final prompt", self.final_prompt())
@@ -877,7 +1178,12 @@ class PortraitMakerTab(ttk.Frame):
             self.status_var.set("Set a Gemini API key first (API key…).")
             self.key_dialog()
             return
-        custom = self.description_mode()
+        kind = self.prompt_kind()
+        custom = kind != "reference"
+        expression = self.expr_var.get().strip() if kind == "expression" else ""
+        if kind == "expression" and not expression:
+            messagebox.showinfo(TITLE, "Pick or type an expression first (Expression tab).", parent=self.root)
+            return
         ppath = self.portrait.path
         rpath = "" if custom else self.reference.path
         if not ppath:
@@ -907,10 +1213,16 @@ class PortraitMakerTab(ttk.Frame):
         upload = self.upload_var.get()
         meta = {"model": nb3_client.MODEL, "prompt": prompt, "portrait": ppath, "reference": rpath,
                 "custom_engine": self.custom_var.get(),
-                "prompt_mode": "description" if custom else "reference",
+                "prompt_mode": kind,
                 "upload_size": upload, "upload_dimensions": list(send_img.size), "padded": padded,
                 "size": size, "aspect": aspect or "match", "thinking": think or "default"}
-        if custom:
+        if kind == "expression":
+            _turn, _tilt, _pitch = self._head_values()
+            meta.update(expression=expression, cues=self.cues(), portrait_desc=self.pdesc_var.get(),
+                        changes=self.expr_changes_txt.get("1.0", "end-1c"),
+                        head_turn=_turn, head_tilt=_tilt, head_pitch=_pitch,
+                        head=head_text(_turn, _tilt, _pitch))
+        elif custom:
             meta.update(custom_prompt=self.custom_txt.get("1.0", "end-1c").strip(),
                         sheet_guidance=bool(self.guidance_var.get()))
         else:
@@ -931,7 +1243,8 @@ class PortraitMakerTab(ttk.Frame):
         self.gen += 1
         gen = self.gen
         self._set_busy(True)
-        self.status_var.set(f"Generating with {nb3_client.MODEL} ({size})… this usually takes 30-90 s.")
+        what = f"{expression} variation with" if kind == "expression" else "with"
+        self.status_var.set(f"Generating {what} {nb3_client.MODEL} ({size})… this usually takes 30-90 s.")
         self.worker.submit(job, lambda r: self._on_result(gen, r), lambda err: self._on_fail(gen, err))
 
     def _set_busy(self, on: bool) -> None:
@@ -1167,7 +1480,7 @@ class PortraitMakerTab(ttk.Frame):
 
     def collect_settings(self) -> dict:
         s = self.s
-        s["prompt_mode"] = "description" if self.description_mode() else "reference"
+        s["prompt_mode"] = self.prompt_kind()
         s["custom_prompt"] = self.custom_txt.get("1.0", "end-1c")
         s["sheet_guidance"] = bool(self.guidance_var.get())
         s["upload_size"] = self.upload_var.get()
@@ -1175,6 +1488,11 @@ class PortraitMakerTab(ttk.Frame):
         s["reference_desc"] = self.rdesc_var.get()
         s["changes"] = self.changes()
         s["template"] = self.template()
+        s["expression"] = self.expr_var.get()
+        s["expression_cues"] = self.cues()
+        s["expression_changes"] = self.expr_changes_txt.get("1.0", "end-1c")
+        s["expression_template"] = self.expr_template()
+        s["head_turn"], s["head_tilt"], s["head_pitch"] = self._head_values()
         s["aspect"] = self.aspect_var.get()
         s["size"] = self.size_var.get()
         s["thinking"] = self.think_var.get()

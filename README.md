@@ -28,13 +28,15 @@ Press **F1** or click **Help** in any tab for instructions and keyboard shortcut
 
 In **Portrait Maker**, choose **Description** for written instructions alone or **Reference** to include full-body art. Review **Preview final** before generating. Each **Generate** request is a paid call. The upload setting can enlarge a 128 × 128 sheet to 1024 × 1024 with nearest-neighbour sampling.
 
+The **Expression** tab sends only the portrait: pick one of 24 expression presets (or type your own), optionally move the head with the Turn/Tilt/Chin controls, and check the minimal vector schematic preview before generating. The **Stray pixels** modes in Sprite Cleaner remove single-cell specks an AI render leaves behind; *Reference* (the default) compares against the original portrait the render was made from, so real one-pixel detail is kept. **Pixel edit** paints, erases and fills cells directly on the Result view in palette colours, and **Hide pal 0** makes the background transparent there so stray pixels stand out while you clean them.
+
 For a costume edit that changed the hair or skin colours, send the original generation from **History** to Sprite Cleaner and choose **Use Original Palette**. Use **From PNG** to select a source sheet manually. Restoring colours cannot recover detail that disappeared from the drawing. Enable **Custom Engine** to keep a source palette above 16 colours.
 
 ## Local files and privacy
 
 Generated images and prompt history stay in `nb3_outputs/`. Preferences and drafts live in `fe_settings.json` and `nb3_settings.json`. The editor stores the Gemini key separately in the user profile. It also accepts `GEMINI_API_KEY` or `GOOGLE_API_KEY`.
 
-Git ignores local history, image exports, previews, settings, logs and virtual environments. Share a release ZIP from **Builds**. Back up your history and preferences before replacing an installation.
+Git ignores local history, image exports, previews, settings, logs and virtual environments. Share a release ZIP from **Builds**. Back up your history and preferences before replacing an installation. A GitHub Actions workflow (`.github/workflows/secret-scan.yml`) runs gitleaks on every push and pull request and fails the build if an API key or other secret is committed; `.gitignore` also keeps key files, `.env` files and settings out of the tree.
 
 ## Development
 

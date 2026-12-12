@@ -1,0 +1,12 @@
+title = "FEPortMaker gitleaks config"
+
+[extend]
+useDefault = true
+
+# tools/build_release.py contains detector patterns (not secrets) that guard
+# release packages against accidentally bundling a real Gemini key.
+[allowlist]
+regexes = [
+  '''AIza\[\\w-\]\{30,\}''',
+  '''BEGIN \[\w ]\*PRIVATE KEY''',
+]

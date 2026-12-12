@@ -761,6 +761,45 @@ def test_custom_roles_survive_gba_switch():
     assert np.array_equal(before, p.render())
 
 
+def test_reference_stray_protects_carried_detail_and_fixes_blobs():
+    pal = [(0, 0, 0), (255, 255, 255), (255, 0, 0), (0, 200, 0), (0, 0, 255), (255, 255, 0)]
+    pal_lab = P._lab(pal)
+    base = np.ones((112, 128), np.int32)
+    new, ref = base.copy(), base.copy()
+    new[10, 10] = 2; ref[10, 10] = 2                 # red detail the original also had
+    new[20, 20] = 3                                  # lone green speck, original is white
+    new[30, 30] = new[30, 31] = new[31, 30] = 0      # 3-cell black blob, original is white
+    new[50:60, 50:60] = 4; ref[50:60, 50:60] = 5     # a real edit region (blue over yellow)
+    ref_rgba = np.zeros((112, 128, 4), np.uint8)
+    for i, c in enumerate(pal):
+        ref_rgba[ref == i] = (*c, 255)
+    small_lab = pal_lab[new]
+    out_all, _r, _l = P.remove_stray(new, pal, P.STRAY_ALL, small_lab=small_lab)
+    assert out_all[10, 10] != 2                      # local rule deletes the carried detail (known cost)
+    out_ref, removed, left = P.remove_stray(new, pal, P.STRAY_ALL, reference=ref_rgba,
+                                            small_lab=small_lab, blobs=True)
+    assert out_ref[10, 10] == 2                      # reference protects it
+    assert out_ref[20, 20] == 1                      # speck reverted
+    assert (out_ref[30:32, 30:32] == 1).all()        # blob reverted (local rule misses it)
+    assert (out_ref[50:60, 50:60] == 4).all()        # intended edit untouched
+    assert removed >= 4 and not left.any()
+
+
+def test_pixel_edits_render_and_round_trip():
+    src = np.zeros((112, 128, 4), np.uint8)
+    src[..., :3] = (248, 240, 216)
+    src[..., 3] = 255
+    src[20:60, 20:60, :3] = (80, 120, 200)
+    p = P.PortraitProject(src, lib=_lib())
+    p.pixel_edits[(30, 30)] = (255, 0, 255)
+    p.pixel_edits[(31, 31)] = None
+    idx, pal = p.render_indices()
+    assert int(idx[31, 31]) == 0                     # erased to background index 0
+    assert tuple(pal[int(idx[30, 30])]) == min(pal, key=lambda c: sum((a - b) ** 2 for a, b in zip(c, (255, 0, 255))))
+    q = P.PortraitProject.from_dict(p.to_dict(), src, lib=_lib())
+    assert q.pixel_edits == p.pixel_edits
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
 
 if __name__ == "__main__":
