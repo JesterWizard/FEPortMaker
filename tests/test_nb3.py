@@ -320,15 +320,13 @@ def test_upload_scale_preserves_exact_pixels():
     assert T.prepare_portrait(large, True, "Original size")[0] is large
 
 
-def test_expression_presets_head_and_vector_preview():
+def test_expression_presets_head():
     import nb3_tab as T
     import nb3_expressions as X
-    import nb3_vector as V
     import numpy as np
 
     assert len(X.EXPRESSION_NAMES) >= 24
     for name in X.EXPRESSION_NAMES:
-        assert X.mock_spec(name) is not None, name
         assert "Brows" in X.cues_text(name) and "Mouth" in X.cues_text(name)
     assert X.head_text() == X.HEAD_DEFAULT_TEXT
     combo = X.head_text("Clearer turn to viewer's right", "Tilted, top toward viewer's left",
@@ -338,12 +336,58 @@ def test_expression_presets_head_and_vector_preview():
                               expression="Wink", cues="CUES", head=combo)
     assert "Wink" in prompt and "CUES" in prompt and "viewer's right" in prompt
     assert "{head}" not in prompt and "{expression}" not in prompt
-    # vector preview needs no portrait and changes with the head options
-    base = V.render("Wink", size=120)
-    turned = V.render("Wink", "Clearer turn to viewer's left", size=120)
-    assert base.size == (120, 120)
-    assert not np.array_equal(np.asarray(base), np.asarray(turned))
-    assert V.render("NoSuchPreset").size == (510, 510)
+
+
+def test_generation_estimate():
+    import nb3_tab as T
+
+    est = T.estimate_generations([], 0.0, "1K")
+    assert est["count"] == 0 and est["spent"] == 0 and est["remaining"] is None
+    assert T.format_generation_estimate(est) == "0 generations here · ~$0.00 est. spent"
+    est = T.estimate_generations(["1K", "2K", None], 0.0, "1K")   # unknown size priced as 1K
+    assert est["count"] == 3 and abs(est["spent"] - (0.0336 + 0.0504 + 0.0336)) < 1e-9
+    assert "3 generations here" in T.format_generation_estimate(est)
+    est = T.estimate_generations(["1K"], 1.0, "1K")
+    assert est["remaining"] == int((1.0 - 0.0336) // 0.0336) == 28
+    assert T.format_generation_estimate(est).startswith("≈28 generations left · $0.97 of $1.00 left")
+    est = T.estimate_generations(["4K"], 0.10, "4K")               # over budget
+    assert est["remaining"] == 0
+    assert T.format_generation_estimate(est).startswith("≈0 generations left · over budget by $0.01")
+    assert T.gen_price_usd("8K") == T.GEN_PRICE_USD["1K"]          # unknown sizes fall back to 1K
+
+
+def test_ios_themes():
+    import fe_ui as U
+
+    assert set(U.THEMES) == {"light", "dark"}
+    keys = {"BG", "PANEL", "FIELD", "HOVER", "BORDER", "FG", "MUTED", "ACCENT", "CANVAS_BG",
+            "CHECK_A", "CHECK_B", "CARD", "TRACK", "SEG_SEL", "GREEN", "RED", "WARN", "PRESSED", "DISABLED_FG"}
+    for mode, pal in U.THEMES.items():
+        assert keys <= set(pal), mode
+        for k in ("BG", "PANEL", "FIELD", "FG", "ACCENT"):
+            assert pal[k].startswith("#") and len(pal[k]) == 7, (mode, k)
+    assert U.THEMES["light"]["ACCENT"] == "#7c3aed" and U.THEMES["light"]["BG"] == "#e6e9ff"
+    assert U.THEMES["dark"]["ACCENT"] == "#8b5cf6" and U.THEMES["dark"]["BG"] == "#232946"
+    assert U.THEME in U.THEMES                      # active palette is one of the two
+    assert U.BG == U.THEMES[U.THEME]["BG"]
+    # live-theme recolour mapping: old palette hex -> new palette hex (case-insensitive)
+    mapping = U._palette_mapping(U.THEMES["light"], U.THEMES["dark"])
+    assert U._mapped(mapping, U.THEMES["light"]["PANEL"]) == U.THEMES["dark"]["PANEL"]
+    assert U._mapped(mapping, U.THEMES["light"]["FG"].upper()) == U.THEMES["dark"]["FG"]
+    assert U._mapped(mapping, "#123456") == "#123456"          # non-palette colours untouched
+    assert U._mapped(mapping, "") == ""
+    im = U.pill_image(120, 30, U.ACCENT)            # pill face for PillButton
+    assert im.size == (120, 30) and im.mode == "RGBA"
+    assert im.getpixel((60, 15))[3] == 255          # centre filled
+    assert im.getpixel((0, 0))[3] == 0              # corners transparent
+    ink = {"wand": (12, 21), "eraser": (16, 11), "play": (16, 6), "pause": (11, 16),
+           "folder": (16, 23), "save": (16, 16), "undo": (16, 8), "redo": (16, 8)}
+    for kind, pt in ink.items():                    # tab/button icons: sized, inked, clear corners
+        icon = U.tab_icon(kind, "#8b5cf6")
+        assert icon.size == (32, 32) and icon.mode == "RGBA", kind
+        assert icon.getpixel(pt)[3] > 200, (kind, pt, icon.getpixel(pt))
+        assert icon.getpixel((0, 0))[3] == 0, kind
+    assert U.tab_icon("play", "#8b5cf6").getpixel((16, 16))[3] < 10   # triangle knocked out
 
 
 def main() -> int:

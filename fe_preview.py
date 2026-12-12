@@ -27,6 +27,7 @@ from tkinter import filedialog, ttk
 import numpy as np
 
 from fe_help import show_guide
+from fe_ui import BG, CANVAS_BG, MUTED, PANEL, Disclosure, PillButton, Switch, WARN
 
 SHEET_W, SHEET_H = 128, 112
 FACE_W, FACE_H = 96, 80
@@ -287,11 +288,11 @@ class LiveFace(ttk.Frame):
         bar = ttk.Frame(self)
         bar.pack(fill="x")
         ttk.Label(bar, text="Live face", style="Header.TLabel").pack(side="left", padx=4)
-        self.pause = ttk.Button(bar, text="Pause", width=7, command=self.toggle, takefocus=False)
+        self.pause = PillButton(bar, text="Pause", width=7, command=self.toggle, takefocus=False)
         self.pause.pack(side="right")
         self.smile = tk.BooleanVar()
-        ttk.Checkbutton(bar, text="Smile", variable=self.smile, command=self.draw).pack(side="right", padx=6)
-        self.canvas = tk.Canvas(self, bg="#181a1e", highlightthickness=0)
+        Switch(bar, text="Smile", variable=self.smile, command=self.draw).pack(side="right", padx=6)
+        self.canvas = tk.Canvas(self, bg=CANVAS_BG, highlightthickness=0)
         self.canvas.pack(fill="both", expand=True)
         self.parts = self.source = self.shown = self.timer = None
         self.start = time.perf_counter()
@@ -347,7 +348,7 @@ class LiveFace(ttk.Frame):
         self.shown = key
         c.delete("all")
         if self.parts is None:
-            c.create_text(w // 2, h // 2, text="Open a portrait to see it blink and talk", fill="#b7bcc6")
+            c.create_text(w // 2, h // 2, text="Open a portrait to see it blink and talk", fill=MUTED)
             return
         frame = composite(self.parts, *self.tiles, *state)
         z = max(1, min(w // FACE_W, h // FACE_H))
@@ -452,9 +453,9 @@ class PreviewTab(ttk.Frame):
 
     # ------------------------------------------------------------ layout
     def _build(self) -> None:
-        panel_bg = self.theme.get("PANEL", "#24272c")
-        canvas_bg = self.theme.get("CANVAS_BG", "#1b1d21")
-        muted = self.theme.get("MUTED", "#9aa0a6")
+        panel_bg = self.theme.get("PANEL", PANEL)
+        canvas_bg = self.theme.get("CANVAS_BG", CANVAS_BG)
+        muted = self.theme.get("MUTED", MUTED)
         self.canvas_bg = canvas_bg
 
         scroll = tk.Canvas(self, bg=panel_bg, highlightthickness=0, width=340)
@@ -475,12 +476,12 @@ class PreviewTab(ttk.Frame):
         top = ttk.Frame(side)
         top.pack(fill="x", pady=(4, 2))
         ttk.Label(top, text="PORTRAIT", style="Header.TLabel").pack(side="left")
-        ttk.Button(top, text="Help", command=lambda: show_guide(self.root, "Preview")).pack(side="right")
+        PillButton(top, text="Help", command=lambda: show_guide(self.root, "Preview")).pack(side="right")
         ttk.Label(side, textvariable=self.source_var, wraplength=250).pack(side="top", anchor="w")
         row = ttk.Frame(side)
         row.pack(side="top", fill="x", pady=(4, 0))
-        ttk.Button(row, text="Use cleaner result", command=self.use_cleaner).pack(side="left")
-        ttk.Button(row, text="Open sheet…", command=self.open_dialog).pack(side="left", padx=(6, 0))
+        PillButton(row, text="Use cleaner result", command=self.use_cleaner).pack(side="left")
+        PillButton(row, text="Open sheet…", command=self.open_dialog).pack(side="left", padx=(6, 0))
 
         header("ANIMATION")
         for label, var, modes in (("Eyes", self.eyes_var, EYE_MODES), ("Mouth", self.mouth_var, MOUTH_MODES)):
@@ -493,13 +494,13 @@ class PreviewTab(ttk.Frame):
             setattr(self, f"_{label.lower()}_row", r)
         r = ttk.Frame(side)
         r.pack(side="top", fill="x", pady=(4, 2))
-        ttk.Checkbutton(r, text="Smiling", variable=self.smile_var).pack(side="left")
-        ttk.Checkbutton(r, text="Cycle all poses", variable=self.dynamic_var).pack(side="left", padx=(10, 0))
+        Switch(r, text="Smiling", variable=self.smile_var).pack(side="left")
+        Switch(r, text="Cycle all poses", variable=self.dynamic_var).pack(side="left", padx=(10, 0))
         r = ttk.Frame(side)
         r.pack(side="top", fill="x", pady=(4, 2))
-        self.play_btn = ttk.Button(r, text="Pause", width=7, command=self.toggle_play)
+        self.play_btn = PillButton(r, text="Pause", width=7, command=self.toggle_play)
         self.play_btn.pack(side="left")
-        ttk.Button(r, text="Restart", command=self.restart).pack(side="left", padx=(6, 0))
+        PillButton(r, text="Restart", command=self.restart).pack(side="left", padx=(6, 0))
         ttk.Label(r, text="Speed").pack(side="left", padx=(12, 4))
         sp = ttk.Combobox(r, textvariable=self.speed_var, values=SPEEDS,
                           width=6, state="readonly")
@@ -507,20 +508,20 @@ class PreviewTab(ttk.Frame):
         sp.bind("<<ComboboxSelected>>", lambda e: self._speed_changed())
         r = ttk.Frame(side)
         r.pack(fill="x", pady=(2, 0))
-        ttk.Button(r, text="‹ Previous", command=lambda: self.step(-1)).pack(side="left")
-        ttk.Button(r, text="Next ›", command=lambda: self.step(1)).pack(side="left", padx=4)
-        ttk.Checkbutton(r, text="Highlight changes", variable=self.highlight).pack(side="left")
+        PillButton(r, text="‹ Previous", command=lambda: self.step(-1)).pack(side="left")
+        PillButton(r, text="Next ›", command=lambda: self.step(1)).pack(side="left", padx=4)
+        Switch(r, text="Highlight changes", variable=self.highlight).pack(side="left")
         ttk.Label(side, text="Space plays or pauses   ·   ← / → step poses", foreground=muted).pack(
             anchor="w", pady=(2, 0))
         ttk.Label(side, textvariable=self.state_var, wraplength=300, foreground=muted).pack(anchor="w", pady=(4, 0))
-        self.compare_btn = ttk.Checkbutton(side, text="Compare before and after cleanup", variable=self.compare)
+        self.compare_btn = Switch(side, text="Compare before and after cleanup", variable=self.compare)
         self.compare_btn.pack(anchor="w", pady=(4, 0))
 
         header("SIZE")
         r = ttk.Frame(side)
         r.pack(side="top", fill="x")
         for z in sorted(ZOOMS):
-            ttk.Checkbutton(r, text=f"{z}×" + ("  (in-game)" if z == 1 else ""),
+            Switch(r, text=f"{z}×" + ("  (in-game)" if z == 1 else ""),
                             variable=self.zoom_vars[z]).pack(side="left", padx=(0, 10))
         r = ttk.Frame(side)
         r.pack(side="top", fill="x", pady=(4, 0))
@@ -528,10 +529,12 @@ class PreviewTab(ttk.Frame):
         ttk.Combobox(r, textvariable=self.backdrop_var, values=list(BACKDROPS), width=24,
                      state="readonly").pack(side="left", padx=(6, 0))
 
-        header("EYE & MOUTH BOXES  (8-px tiles)")
+        box_disc = Disclosure(side, "EYE & MOUTH BOXES (8-px tiles)")
+        box_disc.pack(side="top", fill="x", pady=(8, 0))
+        box_body = box_disc.body
         for label, vx, vy, mv, col in (("Eyes", self.ex, self.ey, self.eye_match, EYE_BOX),
                                        ("Mouth", self.mx, self.my, self.mouth_match, MOUTH_BOX)):
-            r = ttk.Frame(side)
+            r = ttk.Frame(box_body)
             r.pack(side="top", fill="x", pady=2)
             tk.Label(r, text="■", fg=col, bg=panel_bg).pack(side="left")
             ttk.Label(r, text=label, width=6).pack(side="left")
@@ -539,30 +542,32 @@ class PreviewTab(ttk.Frame):
                 ttk.Label(r, text=ax).pack(side="left", padx=(4, 2))
                 ttk.Spinbox(r, from_=0, to=hi, textvariable=v, width=3).pack(side="left")
             ttk.Label(r, textvariable=mv, foreground=muted).pack(side="left", padx=(8, 0))
-        r = ttk.Frame(side)
+        r = ttk.Frame(box_body)
         r.pack(side="top", fill="x", pady=(4, 0))
-        ttk.Button(r, text="Auto-detect", command=self.auto_detect).pack(side="left")
-        ttk.Checkbutton(r, text="Show boxes (drag to move)", variable=self.boxes_var).pack(side="left", padx=(10, 0))
-        ttk.Label(side, textvariable=self.warn_var, foreground="#ffd479", wraplength=260,
+        PillButton(r, text="Auto-detect", command=self.auto_detect).pack(side="left")
+        Switch(r, text="Show boxes (drag to move)", variable=self.boxes_var).pack(side="left", padx=(10, 0))
+        ttk.Label(box_body, textvariable=self.warn_var, foreground=WARN, wraplength=260,
                   justify="left").pack(side="top", anchor="w", pady=(6, 0))
 
-        header("FRAME CLEANUP")
+        fix_disc = Disclosure(side, "FRAME CLEANUP")
+        fix_disc.pack(side="top", fill="x", pady=(8, 0))
+        fix_body = fix_disc.body
         self._fix_widgets = []
         for kind, text in (("eyes", "Stabilize around eyes"),
                            ("mouth", "Stabilize around lips")):
-            cb = ttk.Checkbutton(side, text=text, variable=self.fix_vars[kind],
+            cb = Switch(fix_body, text=text, variable=self.fix_vars[kind],
                                  command=lambda k=kind: self._fix_toggled(k))
             cb.pack(side="top", anchor="w", pady=(2, 0))
-            ttk.Label(side, textvariable=self.fix_msg[kind], foreground=muted, wraplength=260,
+            ttk.Label(fix_body, textvariable=self.fix_msg[kind], foreground=muted, wraplength=260,
                       justify="left").pack(side="top", anchor="w", padx=(22, 0))
             self._fix_widgets.append(cb)
             if kind == "eyes":
-                cb = ttk.Checkbutton(side, text="Repair weak blinks",
+                cb = Switch(fix_body, text="Repair weak blinks",
                                      variable=self.fix_vars["blink"],
                                      command=lambda: self._fix_toggled("blink"))
                 cb.pack(side="top", anchor="w", padx=(22, 0))
                 self._fix_widgets.append(cb)
-        r = ttk.Frame(side)
+        r = ttk.Frame(fix_body)
         r.pack(side="top", fill="x", pady=(6, 0))
         ttk.Label(r, text="Paint").pack(side="left")
         for val, text in (("off", "Off"), ("eyes", "Eyes"), ("mouth", "Mouth")):
@@ -570,20 +575,20 @@ class PreviewTab(ttk.Frame):
                                  command=self._paint_mode_changed)
             rb.pack(side="left", padx=1)
             self._fix_widgets.append(rb)
-        b = ttk.Button(r, text="Clear", width=6, command=self.clear_paint)
+        b = PillButton(r, text="Clear", width=6, command=self.clear_paint)
         b.pack(side="left", padx=(6, 0))
         self._fix_widgets.append(b)
-        r = ttk.Frame(side)
+        r = ttk.Frame(fix_body)
         r.pack(fill="x", pady=(4, 0))
         self.scope_box = ttk.Combobox(r, textvariable=self.paint_scope, state="disabled", width=16)
         self.scope_box.pack(side="left")
         self.scope_box.bind("<<ComboboxSelected>>", self._scope_changed)
         for label, action in zip(("Undo", "Redo"), self.history_actions):
             if action is not None:
-                btn = ttk.Button(r, text=label, width=6, command=lambda fn=action: self._history(fn))
+                btn = PillButton(r, text=label, width=6, command=lambda fn=action: self._history(fn))
                 btn.pack(side="left", padx=(4, 0))
                 self._fix_widgets.append(btn)
-        ttk.Label(side, textvariable=self.fix_note, foreground=muted, wraplength=260,
+        ttk.Label(fix_body, textvariable=self.fix_note, foreground=muted, wraplength=260,
                   justify="left").pack(side="top", anchor="w", pady=(2, 0))
 
         header("MAP FACE")
@@ -598,7 +603,7 @@ class PreviewTab(ttk.Frame):
                     bind_scroll(child)
         bind_scroll(side)
 
-        self.view = tk.Frame(self, bg=self.theme.get("BG", "#1e1f22"))
+        self.view = tk.Frame(self, bg=self.theme.get("BG", BG))
         self.view.pack(side="left", fill="both", expand=True, padx=8, pady=8)
         self.view.bind("<Button-1>", lambda _: self.view.focus_set())
         self.pair = tk.Frame(self.view, bg=self.view["bg"])

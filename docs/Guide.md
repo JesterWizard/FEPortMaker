@@ -2,6 +2,8 @@
 
 Press **F1** in any tab to open its help. The guide stays open while you work. Choose **Shortcuts** for a quick reference, or press **Esc** to close it.
 
+The **Light / Dark** control at the top-right switches between light and dark iOS-style themes (pill buttons, iOS switches, violet accent on navy cards). Switching applies instantly — no restart, and your choice is remembered.
+
 ## Portrait Maker
 
 Skip this tab if you already have an image to clean. Each **Generate** request sends your prompt and selected images to Google's Nano Banana 3 and uses a paid Gemini API call.
@@ -9,6 +11,8 @@ Skip this tab if you already have an image to clean. Each **Generate** request s
 ### Set up AI editing
 
 Open **API key** and enter a key from a [Google AI Studio](https://aistudio.google.com/apikey) project with billing enabled. **Test** checks the connection. The key is stored in your Windows user profile under `%APPDATA%\FE Portrait Maker\gemini_api_key.txt`. The app also accepts the environment variables `GEMINI_API_KEY` and `GOOGLE_API_KEY`.
+
+The bottom-right of the status bar estimates spend from this app's History (authoritative per-size prices are on Google's pricing page; input/thinking tokens are extra). Click that estimate to set a dollar budget and see approximately how many generations remain at the selected output size. Google's API does not expose a key's remaining quota or balance, so generations made elsewhere — or deleted from History — are not counted.
 
 ### Choose an input size
 
@@ -28,7 +32,7 @@ Padding adds background rows along the bottom. At 1024 px, each source pixel bec
 - **Description** sends your written instructions and the portrait. The full-body reference stays available in its own tab. Turn off **Include GBA layout and animation instructions** to use your exact wording.
 - **Reference** sends the portrait and full-body art. Drop two files on the portrait panel to fill both inputs. The template uses `{portrait}`, `{reference}`, `{changes}` and `{palette}`. The last token follows the Custom Engine setting. Check any hard-coded colour limits in your own template.
 - **Preview final** shows the assembled text before you send it. **Reset** restores the template. Switching tabs keeps each draft.
-- **Expression** sends only the portrait. Choose one of 24 expression presets (or type your own); their pixel-scale cues cover brows, eyelids and lips in every frame. **Turn**, **Tilt** and **Chin** additionally move the head, consistently in all frames. The minimal vector preview shows the intended changes before you spend a generation.
+- **Expression** sends only the portrait. Choose one of 24 expression presets (or type your own); their pixel-scale cues cover brows, eyelids and lips in every frame. **Turn**, **Tilt** and **Chin** additionally move the head, consistently in all frames.
 
 For a costume change, describe which details must stay in place.
 
@@ -68,7 +72,7 @@ The GBA palette has 16 slots including the background at index 0. Imported palet
 
 A role groups shades of one material. A ramp is its ordered set of shades. A typical GBA setup reserves the background and outline, then assigns three hair shades, four skin shades, two eye shades, three Cloth A shades and two Cloth B shades. Unused slots can move between roles.
 
-1. Choose a role with Up, Down or 1–9. Click a representative pixel on either image. **Tolerance** controls how far the selection spreads through connected colours. Background clicks are ignored.
+1. Choose a role with Up, Down or 1–9. Click a representative pixel on either image. **Tolerance** (under **Advanced**) controls how far the selection spreads through connected colours. Background clicks are ignored.
 2. Each click adds a region to the selected role. Mark all the hair patches, then select Eyes when you're ready. **Ctrl+click** removes a region and **Ctrl+Z** undoes the last edit. **Auto-advance** is off by default. Turn it on for the guided workflow, where a plain click replaces the example region, keeps related shading and moves to the next unfinished role. **Shift+click** always adds without advancing.
 3. **Same colour in every frame** also selects matching pixels in the miniature, eyelids and mouths. Switch it off to select each copy separately.
 4. Use **−** and **+** to adjust the colour count up to six per role. **Add role** offers Cloth C, Accent/Metal and Shared light. Eyes can use zero slots when their colours are shared. If the automatic selection missed the iris, click it directly.
@@ -90,7 +94,7 @@ A role groups shades of one material. A ramp is its ordered set of shades. A typ
 | Ctrl+Z / Ctrl+Y | Undo / redo |
 | Ctrl+S | Save PNG |
 
-GBA exports use `_fe.png` and an indexed palette with 16 entries. Custom Engine uses `_custom.png` and keeps indexed colour through 256 entries, then switches to RGB. **Save palette** writes a HEX or GIMP palette. Palette import supports up to 16,384 distinct colours.
+GBA exports use `_fe.png` and an indexed palette with 16 entries. Custom Engine uses `_custom.png` and keeps indexed colour through 256 entries, then switches to RGB. **Save palette…** in the **Colours** menu writes a HEX or GIMP palette. Palette import supports up to 16,384 distinct colours.
 
 ## Preview
 
@@ -100,8 +104,8 @@ GBA exports use `_fe.png` and an indexed palette with 16 entries. Custom Engine 
 
 1. Turn on **Compare before and after cleanup**. Both sides use the same downscale, palette, pose and box positions. **Highlight changes** marks pixels that differ from the resting face. The highlight is only for display.
 2. Click the face and press **Space** to pause. Use **Left** and **Right** or **Previous** and **Next** to step between distinct poses. Check the suspect pose at 8× and again at 1×. Try a contrasting background to see edge errors.
-3. Turn off **Cycle all poses** and select a fixed eye or mouth pose. For a half-blink, choose **Half**, leave **Stabilize around eyes** on, and toggle **Repair weak blinks**. The status reports whether the original stroke was kept or a replacement was built.
-4. Check the eye and mouth boxes. The frames are 32 × 16 pixels and their positions use 8-pixel tiles. A low match percentage can indicate misalignment. Enable **Show boxes** and drag at 3× or 8×, or enter X/Y coordinates. **Auto-detect** resets placement.
+3. Turn off **Cycle all poses** and select a fixed eye or mouth pose. For a half-blink, choose **Half**, open **Frame Cleanup**, leave **Stabilize around eyes** on, and toggle **Repair weak blinks**. The status reports whether the original stroke was kept or a replacement was built.
+4. Open **Eye & Mouth Boxes** for the box positions. The frames are 32 × 16 pixels and their positions use 8-pixel tiles. A low match percentage can indicate misalignment. Enable **Show boxes** and drag at 3× or 8×, or enter X/Y coordinates. **Auto-detect** resets placement.
 
 ### Repair an individual frame
 

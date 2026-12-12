@@ -2,3 +2,5 @@ numpy>=1.23
 scipy>=1.9
 Pillow>=9.4
 tkinterdnd2>=0.4
+customtkinter>=6.0
+PySide6-Essentials>=6.8

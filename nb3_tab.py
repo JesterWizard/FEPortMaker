@@ -25,14 +25,14 @@ from tkinter import filedialog, messagebox, ttk
 import numpy as np
 from PIL import Image, ImageTk
 
-from fe_ui import ACCENT, BG, BORDER, CANVAS_BG, FG, FIELD, HOVER, MUTED, PANEL, Worker, ZoomView, log_error
+from fe_ui import (ACCENT, BG, BORDER, CANVAS_BG, FG, FIELD, HOVER, MUTED, PANEL, WARN, PillButton, Switch,
+                   Worker, ZoomView, log_error)
 import fe_dnd
 from fe_help import show_guide
 from fe_editing import bind_editor
 import nb3_client
 from nb3_expressions import (DEFAULT_EXPRESSION, EXPRESSION_NAMES, EXPRESSIONS, cues_text,
                              HEAD_TURNS, HEAD_TILTS, HEAD_PITCHES, HEAD_DEFAULT_TEXT, head_text)
-import nb3_vector
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 SETTINGS_PATH = os.path.join(ROOT_DIR, "nb3_settings.json")
@@ -152,8 +152,50 @@ DEFAULTS = {
     "save_dir": "",
     "portrait_path": "",
     "reference_path": "",
+    "gen_budget_usd": 0.0,          # 0 = no budget set; the bottom-right estimate then only shows spend
 }
 PROMPT_KINDS = ("reference", "description", "expression")
+
+# Published Standard image-output prices for MODEL (USD per image; image tokens only -
+# input/thinking tokens are extra, so every total derived from these is an estimate).
+# https://ai.google.dev/gemini-api/docs/pricing
+GEN_PRICE_USD = {"1K": 0.0336, "2K": 0.0504, "4K": 0.1134}
+
+
+def gen_price_usd(size) -> float:
+    return GEN_PRICE_USD.get(size, GEN_PRICE_USD["1K"])
+
+
+def estimate_generations(sizes, budget_usd, current_size) -> dict:
+    """Estimate spend / remaining generations from the sizes of past generations.
+
+    `sizes` is one entry per past generation (its output size, or None when unknown,
+    priced as 1K). Google's API exposes no remaining quota or balance for a key, so
+    this can only count generations made here (History) against an optional budget.
+    """
+    sizes = list(sizes)
+    spent = sum(gen_price_usd(s) for s in sizes)
+    budget = float(budget_usd or 0.0)
+    remaining_usd = budget - spent if budget > 0 else None
+    remaining = None
+    if remaining_usd is not None:
+        remaining = max(0, int(remaining_usd // gen_price_usd(current_size)))
+    return {"count": len(sizes), "spent": spent, "budget": budget,
+            "remaining_usd": remaining_usd, "remaining": remaining,
+            "price": gen_price_usd(current_size)}
+
+
+def format_generation_estimate(est: dict) -> str:
+    """One-line bottom-right status text for an estimate_generations() result."""
+    n = est["count"]
+    noun = "generation" if n == 1 else "generations"
+    if est["remaining"] is None:
+        return f"{n} {noun} here · ~${est['spent']:.2f} est. spent"
+    if est["remaining"] > 0:
+        return (f"≈{est['remaining']} generations left · ${est['remaining_usd']:.2f} of "
+                f"${est['budget']:.2f} left ({n} done here)")
+    over = est["spent"] - est["budget"]
+    return f"≈0 generations left · over budget by ${over:.2f} ({n} done here)"
 ASPECT_MATCH = "Match portrait"
 THINKING_CHOICES = ["default", "minimal", "medium", "high"]
 
@@ -202,6 +244,10 @@ def load_settings() -> dict:
         s["head_pitch"] = "As original"
     if s["upload_size"] not in UPLOAD_SIZES:
         s["upload_size"] = "Original size"
+    try:                                    # an int budget in JSON is fine too
+        s["gen_budget_usd"] = max(0.0, float(s.get("gen_budget_usd") or 0.0))
+    except (TypeError, ValueError):
+        s["gen_budget_usd"] = 0.0
     return s
 
 
@@ -277,9 +323,9 @@ class ImagePanel(ttk.Frame):
         self.buttons = ttk.Frame(hdr)
         self.buttons.pack(side="right")
         if on_clear:
-            ttk.Button(self.buttons, text="✕", width=3, command=on_clear, takefocus=False).pack(side="right")
+            PillButton(self.buttons, text="✕", width=3, command=on_clear, takefocus=False).pack(side="right")
         if on_open:
-            ttk.Button(self.buttons, text="Open…", command=on_open, takefocus=False).pack(side="right", padx=(0, 3))
+            PillButton(self.buttons, text="Open…", command=on_open, takefocus=False).pack(side="right", padx=(0, 3))
         self.canvas = tk.Canvas(self, bg=CANVAS_BG, highlightthickness=1, highlightbackground=BORDER,
                                 highlightcolor=BORDER)
         self.canvas.pack(side="top", fill="both", expand=True, pady=(2, 0))
@@ -323,7 +369,7 @@ class ImagePanel(ttk.Frame):
         else:
             disp = img.resize((max(1, int(w * z)), max(1, int(h * z))), Image.BOX)
         x0, y0 = (cw - disp.width) // 2, (ch - disp.height) // 2
-        bg = Image.new("RGBA", disp.size, (44, 46, 51, 255))
+        bg = Image.new("RGBA", disp.size, tuple(int(CANVAS_BG[i:i + 2], 16) for i in (1, 3, 5)) + (255,))
         self._photo = ImageTk.PhotoImage(Image.alpha_composite(bg, disp).convert("RGB"))
         c.create_image(x0, y0, anchor="nw", image=self._photo)
         self._geom = (x0, y0, disp.width, disp.height)
@@ -403,19 +449,19 @@ class PortraitMakerTab(ttk.Frame):
     def _build_styles(self) -> None:
         s = ttk.Style(self.root)
         s.configure("Muted.TLabel", background=PANEL, foreground=MUTED)
-        s.configure("Warn.TLabel", background=PANEL, foreground="#ffd479")
+        s.configure("Warn.TLabel", background=PANEL, foreground=WARN)
         s.configure("Key.TLabel", background=PANEL, foreground=FG)
         s.configure("Engine.TCheckbutton", font=("Segoe UI", 10, "bold"), padding=(8, 4),
                     background=FIELD, foreground="#ffffff")
-        s.map("Engine.TCheckbutton", background=[("selected", "#2f6fbf"), ("active", HOVER)],
+        s.map("Engine.TCheckbutton", background=[("selected", ACCENT), ("active", HOVER)],
               indicatorbackground=[("selected", "#ffffff"), ("!selected", PANEL)])
 
     def _build(self) -> None:
         # ---- toolbar ----
         tb = ttk.Frame(self, padding=(6, 5))
         tb.pack(side="top", fill="x")
-        ttk.Button(tb, text="Help", command=self.show_help).pack(side="right")
-        ttk.Button(tb, text="API key…", command=self.key_dialog, takefocus=False).pack(side="left")
+        PillButton(tb, text="Help", command=self.show_help).pack(side="right")
+        PillButton(tb, text="API key…", command=self.key_dialog, takefocus=False).pack(side="left")
         self.key_var = tk.StringVar()
         self.key_lbl = ttk.Label(tb, textvariable=self.key_var, style="Key.TLabel")
         self.key_lbl.pack(side="left", padx=(6, 0))
@@ -433,19 +479,23 @@ class PortraitMakerTab(ttk.Frame):
         ttk.Combobox(tb, textvariable=self.think_var, values=THINKING_CHOICES, state="readonly", width=8,
                      takefocus=False).pack(side="left", padx=(4, 10))
         ttk.Separator(tb, orient="vertical").pack(side="left", fill="y", padx=4)
-        self.gen_btn = ttk.Button(tb, text="Generate  (Ctrl+Enter)", style="Accent.TButton",
+        self.gen_btn = PillButton(tb, text="Generate  (Ctrl+Enter)", style="Accent.TButton",
                                   command=self.generate, takefocus=False)
         self.gen_btn.pack(side="left", padx=(6, 0))
         self.progress = ttk.Progressbar(tb, mode="indeterminate", length=110)
         self.elapsed_var = tk.StringVar()
         self.elapsed_lbl = ttk.Label(tb, textvariable=self.elapsed_var)
-        ttk.Label(tb, text="Paid per generation", style="Muted.TLabel").pack(side="right", padx=8)
 
         # ---- status bar ----
         sb = ttk.Frame(self, style="Bar.TFrame", padding=(6, 3))
         sb.pack(side="bottom", fill="x")
         self.status_var = tk.StringVar(value="Drop the GBA portrait sheet and a reference image, then Generate.")
         ttk.Label(sb, textvariable=self.status_var, style="Bar.TLabel").pack(side="left")
+        self.quota_var = tk.StringVar()
+        quota_lbl = ttk.Label(sb, textvariable=self.quota_var, style="Status.TLabel", cursor="hand2")
+        quota_lbl.pack(side="right")
+        quota_lbl.bind("<ButtonPress-1>", lambda e: self.budget_dialog())
+        self.size_var.trace_add("write", lambda *_: self.refresh_quota())
 
         # ---- body: 3 columns x 2 rows ----
         body = ttk.Frame(self, style="Bar.TFrame", padding=(6, 2))
@@ -472,9 +522,9 @@ class PortraitMakerTab(ttk.Frame):
                               state="readonly", width=14)
         upload.pack(side="left", padx=(5, 10))
         self.pad_var = tk.BooleanVar(value=bool(self.s["pad_short"]))
-        ttk.Checkbutton(options, text="Pad to square", variable=self.pad_var,
+        Switch(options, text="Pad to square", variable=self.pad_var,
                         takefocus=False).pack(side="left")
-        self.custom_cb = ttk.Checkbutton(controls, text="Custom Engine", style="Engine.TCheckbutton",
+        self.custom_cb = Switch(controls, text="Custom Engine", style="Engine.TCheckbutton",
                                          variable=self.custom_var, command=self.on_engine_change)
         self.custom_cb.grid(row=0, column=1, padx=(10, 0), sticky="w")
 
@@ -503,17 +553,17 @@ class PortraitMakerTab(ttk.Frame):
         self.result = ImagePanel(body, "RESULT", "The generated PNG appears here.")
         self.result.grid(row=1, column=0, sticky="nsew", padx=(0, 4), pady=(4, 0))
         rb = self.result.buttons
-        self.cmp_btn = ttk.Button(rb, text="Compare", takefocus=False)
+        self.cmp_btn = PillButton(rb, text="Compare", takefocus=False)
         self.cmp_btn.pack(side="left", padx=(0, 3))
         self.cmp_btn.bind("<ButtonPress-1>", lambda e: self._compare(True))
         self.cmp_btn.bind("<ButtonRelease-1>", lambda e: self._compare(False))
         self.overlay_var = tk.BooleanVar(value=bool(self.s["overlay"]))
-        ttk.Checkbutton(rb, text="Frame overlay", variable=self.overlay_var, takefocus=False,
+        Switch(rb, text="Frame overlay", variable=self.overlay_var, takefocus=False,
                         command=self._on_overlay).pack(side="left", padx=(0, 6))
         actions = ttk.Frame(self.result)
         actions.pack(before=self.result.canvas, side="bottom", fill="x", pady=(3, 0))
-        ttk.Button(actions, text="Save PNG…", command=self.save_result_dialog, takefocus=False).pack(side="left")
-        self.send_btn = ttk.Button(actions, text="Send to Sprite Cleaner ▶", style="Accent.TButton",
+        PillButton(actions, text="Save PNG…", command=self.save_result_dialog, takefocus=False).pack(side="left")
+        self.send_btn = PillButton(actions, text="Send to Sprite Cleaner ▶", style="Accent.TButton",
                                    command=self.send_result, takefocus=False)
         self.send_btn.pack(side="right")
         for p in (self.portrait, self.result):
@@ -525,8 +575,8 @@ class PortraitMakerTab(ttk.Frame):
         hh = ttk.Frame(hf)
         hh.pack(side="top", fill="x")
         ttk.Label(hh, text="HISTORY", style="Header.TLabel").pack(side="left", padx=2)
-        ttk.Button(hh, text="Open folder", command=self.open_out_dir, takefocus=False).pack(side="right")
-        ttk.Button(hh, text="Use as portrait", command=self.use_result_as_portrait,
+        PillButton(hh, text="Open folder", command=self.open_out_dir, takefocus=False).pack(side="right")
+        PillButton(hh, text="Use as portrait", command=self.use_result_as_portrait,
                    takefocus=False).pack(side="right", padx=(0, 3))
         hl = ttk.Frame(hf)
         hl.pack(side="top", fill="both", expand=True, pady=(2, 0))
@@ -572,9 +622,9 @@ class PortraitMakerTab(ttk.Frame):
         self.custom_txt.insert("1.0", self.s["custom_prompt"])
         self.custom_txt.master.pack(fill="both", expand=True)
         self.guidance_var = tk.BooleanVar(value=self.s["sheet_guidance"])
-        ttk.Checkbutton(custom, text="Include GBA layout and animation instructions",
+        Switch(custom, text="Include GBA layout and animation instructions",
                         variable=self.guidance_var).pack(anchor="w", pady=(8, 4))
-        ttk.Button(custom, text="Preview final…", command=self.preview_prompt).pack(anchor="e", pady=4)
+        PillButton(custom, text="Preview final…", command=self.preview_prompt).pack(anchor="e", pady=4)
         self._build_expression_tab(tabs)
         ttk.Label(pf, text="Portrait description  →  {portrait}").pack(side="top", anchor="w", pady=(6, 0))
         self.pdesc_var = tk.StringVar(value=self.s["portrait_desc"])
@@ -594,8 +644,8 @@ class PortraitMakerTab(ttk.Frame):
         th = ttk.Frame(pf)
         th.pack(side="top", fill="x", pady=(10, 0))
         ttk.Label(th, text="Prompt template (editable)").pack(side="left")
-        ttk.Button(th, text="Reset", command=self.reset_template, takefocus=False).pack(side="right")
-        ttk.Button(th, text="Preview final…", command=self.preview_prompt,
+        PillButton(th, text="Reset", command=self.reset_template, takefocus=False).pack(side="right")
+        PillButton(th, text="Preview final…", command=self.preview_prompt,
                    takefocus=False).pack(side="right", padx=(0, 3))
         # bottom-up: hint, then the template text fills the rest
         ttk.Label(pf, text="Gold tokens use the fields above. {palette} follows Custom Engine. "
@@ -610,7 +660,7 @@ class PortraitMakerTab(ttk.Frame):
                 break
         self.tmpl_txt.insert("1.0", template)
         self.tmpl_txt.master.pack(side="top", fill="both", expand=True, pady=(2, 0))
-        self.tmpl_txt.tag_configure("token", foreground="#ffd479", font=("Segoe UI", 10, "bold"))
+        self.tmpl_txt.tag_configure("token", foreground=WARN, font=("Segoe UI", 10, "bold"))
         self.tmpl_txt.bind("<<Modified>>", self._on_tmpl_modified)
         self.tmpl_txt.edit_modified(False)
         self.tmpl_txt.edit_reset()
@@ -656,23 +706,7 @@ class PortraitMakerTab(ttk.Frame):
             cb = ttk.Combobox(head_grid, textvariable=var, values=list(options),
                               state="readonly", width=30)
             cb.grid(row=row, column=1, sticky="ew", pady=1)
-            cb.bind("<<ComboboxSelected>>", lambda e: self._refresh_expr_preview())
         head_grid.columnconfigure(1, weight=1)
-        # minimal vector preview, updated live as the expression/head choices change
-        pv_row = ttk.Frame(ex)
-        pv_row.pack(fill="x", pady=(6, 0))
-        ttk.Label(pv_row, text="Vector preview").pack(side="left")
-        ttk.Button(pv_row, text="Preview…", command=self._expression_preview_window,
-                   takefocus=False).pack(side="right")
-        self.expr_preview = tk.Canvas(ex, height=150, bg=CANVAS_BG, highlightthickness=1,
-                                      highlightbackground=BORDER)
-        self.expr_preview.pack(fill="x", pady=(2, 0))
-        self._preview_photo = None
-        self._mock_after = None
-        self._expr_preview_top = None
-        self._pv_widgets = None
-        for var in (self.expr_var, self.head_turn_var, self.head_tilt_var, self.head_pitch_var):
-            var.trace_add("write", lambda *_: self._refresh_expr_preview())
         ttk.Label(ex, text="Expression cues, pixel scale (editable)  →  {cues}").pack(anchor="w", pady=(6, 0))
         self.cues_txt = self._text(ex, height=5)
         self.cues_txt.insert("1.0", self.s["expression_cues"])
@@ -684,8 +718,8 @@ class PortraitMakerTab(ttk.Frame):
         th = ttk.Frame(ex)
         th.pack(side="top", fill="x", pady=(8, 0))
         ttk.Label(th, text="Expression template (editable)").pack(side="left")
-        ttk.Button(th, text="Reset", command=self.reset_expression_template, takefocus=False).pack(side="right")
-        ttk.Button(th, text="Preview final…", command=self.preview_prompt,
+        PillButton(th, text="Reset", command=self.reset_expression_template, takefocus=False).pack(side="right")
+        PillButton(th, text="Preview final…", command=self.preview_prompt,
                    takefocus=False).pack(side="right", padx=(0, 3))
         self.expr_tmpl_txt = self._text(ex, height=8)
         # migrate the previous default template (no {head} token) to the new default
@@ -694,7 +728,7 @@ class PortraitMakerTab(ttk.Frame):
             tmpl = VARIATION_TEMPLATE
         self.expr_tmpl_txt.insert("1.0", tmpl)
         self.expr_tmpl_txt.master.pack(fill="both", expand=True, pady=(2, 0))
-        self.expr_tmpl_txt.tag_configure("token", foreground="#ffd479", font=("Segoe UI", 10, "bold"))
+        self.expr_tmpl_txt.tag_configure("token", foreground=WARN, font=("Segoe UI", 10, "bold"))
         self.expr_tmpl_txt.bind("<<Modified>>", self._on_expr_tmpl_modified)
         self.expr_tmpl_txt.edit_modified(False)
         self.cues_txt.edit_reset()
@@ -809,7 +843,7 @@ class PortraitMakerTab(ttk.Frame):
         custom = self.custom_var.get()
         if not custom:
             msg += " Choose Custom Engine to keep the full palette."
-        label.configure(text=msg, foreground=MUTED if custom else "#efb769")
+        label.configure(text=msg, foreground=MUTED if custom else WARN)
         label.pack(before=self.portrait.canvas, fill="x", pady=(2, 0))
 
     def reset_template(self) -> None:
@@ -840,106 +874,9 @@ class PortraitMakerTab(ttk.Frame):
             self.cues_txt.replace("1.0", "end-1c", "")   # the old preset's cues do not suit a new name
         self.status_var.set(f"Expression: {name or 'none'}. Edit the cues if needed, then Generate.")
 
-    # ------------------------------------------------------------ expression preview
+    # ------------------------------------------------------------ expression choices
     def _head_values(self):
         return (self.head_turn_var.get(), self.head_tilt_var.get(), self.head_pitch_var.get())
-
-    def _vector_pil(self, size: int = 510):
-        """The schematic vector face for the current expression + head choices."""
-        turn, tilt, pitch = self._head_values()
-        return nb3_vector.render(self.expr_var.get().strip(), turn, tilt, pitch, size=size)
-
-    @staticmethod
-    def _photo_of(pil_img, width: int, height: int):
-        disp = pil_img.resize((width, height), Image.LANCZOS)
-        bg = Image.new("RGBA", disp.size, (44, 46, 51, 255))
-        return ImageTk.PhotoImage(Image.alpha_composite(bg, disp).convert("RGB"))
-
-    def _refresh_expr_preview(self, _scheduled: bool = False) -> None:
-        """Redraw the inline vector preview (debounced while typing a custom expression)."""
-        if not _scheduled:
-            if self._mock_after is not None:
-                try:
-                    self.after_cancel(self._mock_after)
-                except Exception:
-                    pass
-            self._mock_after = self.after(150, lambda: self._refresh_expr_preview(True))
-            return
-        self._mock_after = None
-        try:
-            c = self.expr_preview
-            c.delete("all")
-            self._preview_photo = self._photo_of(self._vector_pil(), 150, 125)
-            c.create_image(c.winfo_width() // 2, 75, anchor="center", image=self._preview_photo)
-        except Exception:
-            log_error("Expression preview failed:\n" + traceback.format_exc())
-        self._refresh_preview_window()
-
-    def _expression_preview_window(self) -> None:
-        """Larger vector preview plus the cues/head text that will be sent."""
-        if self._expr_preview_top is not None:
-            try:
-                if self._expr_preview_top.winfo_exists():
-                    self._expr_preview_top.lift()
-                    self._refresh_expr_preview(True)
-                    return
-            except tk.TclError:
-                pass
-        top = tk.Toplevel(self)
-        self._expr_preview_top = top
-        top.transient(self.root)
-        top.title("Expression preview (vector schematic)")
-        top.configure(bg=PANEL)
-        top.geometry("760x600")
-        head_row = ttk.Frame(top, padding=(8, 8, 8, 0))
-        head_row.pack(fill="x")
-        ttk.Label(head_row, text="Vector schematic (expression + head)", style="Header.TLabel").pack(anchor="w")
-        mock_lbl = ttk.Label(head_row)
-        mock_lbl.pack(anchor="w", pady=(4, 0))
-        info = self._text(top, height=11, gen_key=False)
-        info.master.pack(fill="both", expand=True, padx=8, pady=(8, 4))
-        info.configure(state="disabled", takefocus=True)
-        bf = ttk.Frame(top, padding=(8, 0, 8, 8))
-        bf.pack(fill="x")
-        ttk.Button(bf, text="Generate with these settings", style="Accent.TButton",
-                   command=lambda: (top.destroy(), self.generate()), takefocus=False).pack(side="left")
-        ttk.Button(bf, text="Close", command=top.destroy, takefocus=False).pack(side="right")
-        self._pv_widgets = (mock_lbl, None, info)
-
-        def gone():
-            self._expr_preview_top = None
-            self._pv_widgets = None
-            top.destroy()
-
-        top.protocol("WM_DELETE_WINDOW", gone)
-        top.bind("<Escape>", lambda e: gone())
-        self._refresh_expr_preview(True)
-
-    def _refresh_preview_window(self) -> None:
-        if self._pv_widgets is None or self._expr_preview_top is None:
-            return
-        try:
-            if not self._expr_preview_top.winfo_exists():
-                return
-            mock_lbl, _orig_lbl, info = self._pv_widgets
-            turn, tilt, pitch = self._head_values()
-            expr = self.expr_var.get().strip()
-            self._pv_mock_photo = self._photo_of(self._vector_pil(), 330, 275)
-            mock_lbl.configure(image=self._pv_mock_photo)
-            head = head_text(turn, tilt, pitch)
-            note = ("Typed expression: no preset drawing exists, so this shows the head "
-                    "position on a neutral face; the cues below guide Generate." if expr not in EXPRESSIONS
-                    else "Minimal vector schematic of what will change (brows, lids, mouth, "
-                         "head direction). Generate draws the real pixel art on your portrait.")
-            text = (f"Expression: {expr or 'none'}\n"
-                    f"Head: {turn} \u00b7 {tilt} \u00b7 {pitch}\n\n{head}\n\n"
-                    f"Cues that will be sent:\n{self.cues()}\n\n{note}")
-            info.configure(state="normal")
-            info.replace("1.0", "end-1c", text)
-            info.edit_reset()
-            info.configure(state="disabled")
-        except Exception:
-            log_error("Expression preview window failed:\n" + traceback.format_exc())
 
     def preview_prompt(self) -> None:
         self._prompt_window("Final prompt", self.final_prompt())
@@ -971,8 +908,8 @@ class PortraitMakerTab(ttk.Frame):
             if self.keys_active():
                 self.focus_prompt()
 
-        ttk.Button(bf, text="Copy prompt", command=copy).pack(side="left")
-        ttk.Button(bf, text="Close", command=close).pack(side="right")
+        PillButton(bf, text="Copy prompt", command=copy).pack(side="left")
+        PillButton(bf, text="Close", command=close).pack(side="right")
         top.bind("<Escape>", lambda e: close())
         top.protocol("WM_DELETE_WINDOW", close)
         t.focus_set()
@@ -1069,6 +1006,83 @@ class PortraitMakerTab(ttk.Frame):
             self.result.title_var.set("RESULT")
         self.result.render()
 
+    # ------------------------------------------------------------ generation estimate
+    def _generation_sizes(self) -> list:
+        """Output size of every past generation in History (sidecar meta; None if unknown).
+
+        Alternate images from the same call (_altN) are not separate generations.
+        """
+        try:
+            files = [f for f in os.listdir(OUT_DIR)
+                     if f.lower().endswith(".png") and not re.search(r"_alt\d+\.png$", f, re.I)]
+        except OSError:
+            return []
+        return [read_meta(os.path.join(OUT_DIR, f)).get("size") for f in sorted(files)]
+
+    def generation_estimate(self) -> dict:
+        return estimate_generations(self._generation_sizes(),
+                                    self.s.get("gen_budget_usd", 0.0), self.size_var.get())
+
+    def refresh_quota(self) -> None:
+        if hasattr(self, "quota_var"):
+            self.quota_var.set(format_generation_estimate(self.generation_estimate()))
+
+    def budget_dialog(self) -> None:
+        est = self.generation_estimate()
+        top = tk.Toplevel(self)
+        top.title("Generation budget")
+        top.configure(bg=PANEL)
+        top.transient(self.root)
+        top.resizable(False, False)
+        fr = ttk.Frame(top, padding=12)
+        fr.pack(fill="both", expand=True)
+        prices = "   ".join(f"{s} ≈ ${GEN_PRICE_USD[s]:.3f}/gen" for s in nb3_client.IMAGE_SIZES)
+        detail = (f"{est['count']} generation(s) in this app's History · ~${est['spent']:.2f} est. spent\n"
+                  f"Image-output prices: {prices}\n"
+                  "Google's API gives no remaining quota or balance for a key, so this estimate "
+                  "only counts generations made here.\nPrices exclude input/thinking tokens.")
+        ttk.Label(fr, text=detail, style="Muted.TLabel", justify="left", wraplength=420).pack(anchor="w")
+        row = ttk.Frame(fr)
+        row.pack(anchor="w", pady=(10, 0))
+        ttk.Label(row, text="Budget (USD, 0 = none):").pack(side="left")
+        var = tk.StringVar(value=f"{est['budget']:.2f}" if est["budget"] else "")
+        ent = ttk.Entry(row, textvariable=var, width=10)
+        ent.pack(side="left", padx=(6, 0))
+        msg = tk.StringVar()
+        ttk.Label(fr, textvariable=msg, style="Warn.TLabel").pack(anchor="w", pady=(6, 0))
+
+        def save():
+            raw = var.get().strip().lstrip("$").replace(",", "")
+            try:
+                budget = float(raw) if raw else 0.0
+                if budget < 0:
+                    raise ValueError
+            except ValueError:
+                msg.set("Enter a dollar amount (or leave blank for no budget).")
+                return
+            self.s["gen_budget_usd"] = budget
+            self.save_settings()
+            self.refresh_quota()
+            top.destroy()
+
+        def clear():
+            var.set("")
+            save()
+
+        bf = ttk.Frame(fr)
+        bf.pack(fill="x", pady=(10, 0))
+        PillButton(bf, text="Clear budget", command=clear, takefocus=False).pack(side="left")
+        PillButton(bf, text="Cancel", command=top.destroy, takefocus=False).pack(side="right")
+        PillButton(bf, text="Save", style="Accent.TButton", command=save, takefocus=False).pack(side="right", padx=6)
+        top.bind("<Return>", lambda e: (save(), "break")[1])
+        top.bind("<Escape>", lambda e: top.destroy())
+        top.update_idletasks()
+        x = self.root.winfo_rootx() + (self.root.winfo_width() - top.winfo_width()) // 2
+        y = self.root.winfo_rooty() + (self.root.winfo_height() - top.winfo_height()) // 3
+        top.geometry(f"+{max(0, x)}+{max(0, y)}")
+        ent.focus_set()
+        top.grab_set()
+
     # ------------------------------------------------------------ key
     def refresh_key_status(self) -> None:
         key, src = nb3_client.load_api_key()
@@ -1091,7 +1105,7 @@ class PortraitMakerTab(ttk.Frame):
         ttk.Label(fr, text="Nano Banana 3 needs a Gemini API key from a Google AI Studio project with billing "
                            "enabled (paid tier). Each Generate is billed by Google.", wraplength=460,
                   justify="left").pack(anchor="w")
-        ttk.Button(fr, text="Open AI Studio → API keys", takefocus=False,
+        PillButton(fr, text="Open AI Studio → API keys", takefocus=False,
                    command=lambda: webbrowser.open(AI_STUDIO_KEYS)).pack(anchor="w", pady=(6, 8))
         cur, src = nb3_client.load_api_key()
         var = tk.StringVar(value=cur if src == "file" else "")
@@ -1101,7 +1115,7 @@ class PortraitMakerTab(ttk.Frame):
         bind_editor(ent, secret=True)
         ent.pack(side="left", fill="x", expand=True)
         show = tk.BooleanVar(value=False)
-        ttk.Checkbutton(row, text="Show", variable=show, takefocus=False,
+        Switch(row, text="Show", variable=show, takefocus=False,
                         command=lambda: ent.configure(show="" if show.get() else "•")).pack(side="left", padx=6)
         note = (f"Saved only on this PC:\n{nb3_client.key_path()}\n(not in the tool folder, so it is never "
                 "shared with the tool)")
@@ -1144,10 +1158,10 @@ class PortraitMakerTab(ttk.Frame):
             self.refresh_key_status()
             msg.set("Saved key removed.")
 
-        ttk.Button(bf, text="Test", command=test).pack(side="left")
-        ttk.Button(bf, text="Forget saved key", command=forget).pack(side="left", padx=6)
-        ttk.Button(bf, text="Cancel", command=top.destroy).pack(side="right")
-        ttk.Button(bf, text="Save", style="Accent.TButton", command=save).pack(side="right", padx=6)
+        PillButton(bf, text="Test", command=test).pack(side="left")
+        PillButton(bf, text="Forget saved key", command=forget).pack(side="left", padx=6)
+        PillButton(bf, text="Cancel", command=top.destroy).pack(side="right")
+        PillButton(bf, text="Save", style="Accent.TButton", command=save).pack(side="right", padx=6)
         top.bind("<Return>", lambda e: (save(), "break")[1])
         top.bind("<Control-Return>", lambda e: "break")
         top.bind("<Escape>", lambda e: top.destroy())
@@ -1321,6 +1335,7 @@ class PortraitMakerTab(ttk.Frame):
         except OSError:
             files = []
         files.sort(key=lambda p: os.path.getmtime(p), reverse=True)
+        self.refresh_quota()
         self._hist = files[:HISTORY_MAX]
         self._meta.clear()
         if self.result_path and not os.path.isfile(self.result_path):
@@ -1339,7 +1354,7 @@ class PortraitMakerTab(ttk.Frame):
         try:
             im = load_rgba(path)
             im.thumbnail((HIST_ROW - 8, HIST_ROW - 8), Image.BOX)
-            bg = Image.new("RGBA", im.size, (44, 46, 51, 255))
+            bg = Image.new("RGBA", im.size, tuple(int(CANVAS_BG[i:i + 2], 16) for i in (1, 3, 5)) + (255,))
             ph = ImageTk.PhotoImage(Image.alpha_composite(bg, im).convert("RGB"))
         except Exception:
             return None

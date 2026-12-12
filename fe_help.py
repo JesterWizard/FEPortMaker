@@ -3,11 +3,14 @@ import tkinter as tk
 from tkinter import ttk
 
 from fe_editing import bind_editor
-from fe_ui import ACCENT, BG, FG, PANEL
+from fe_ui import ACCENT, BG, FG, PANEL, PillButton
 
 
 TOPICS = {
     "Portrait Maker": [
+        ("Light / dark theme",
+         "The Light/Dark control at the top-right switches the iOS-style theme instantly "
+         "(no restart) and remembers your choice."),
         ("Connect to Gemini",
          "AI editing is optional. Use API key to enter a Google AI Studio key for a project with billing enabled. "
          "The key stays in your user profile. You can also set GEMINI_API_KEY or GOOGLE_API_KEY."),
@@ -20,8 +23,7 @@ TOPICS = {
          "Use Preview final to check the exact prompt. Enable Custom Engine to keep more than 16 colours."),
         ("Change the expression and head",
          "The Expression tab sends only the portrait. Pick one of 24 presets (or type your own) and set "
-         "Turn / Tilt / Chin to move the head; the vector preview shows the intended brow, lid, mouth and "
-         "head changes before you spend a generation. Preview… opens a larger schematic with the exact cues."),
+         "Turn / Tilt / Chin to move the head, consistently in every frame, before you spend a generation."),
         ("Generate and compare",
          "Each Generate request is a paid API call. Results are saved in History. Hold Compare to see the original, "
          "turn on Frame overlay to check alignment, or double-click an image to zoom."),
@@ -56,7 +58,7 @@ TOPICS = {
         ("Check and export",
          "Review the animation in Preview, then press Ctrl+S in Sprite Cleaner. GBA uses 16 colours including "
          "the background at index 0. Custom Engine allows extra colours and saves RGB above 256. "
-         "Save palette writes .hex or .gpl files."),
+         "Save palette… in the Colours menu writes .hex or .gpl files."),
     ],
     "Preview": [
         ("Check the pose",
@@ -119,12 +121,12 @@ class Guide(tk.Toplevel):
         footer = ttk.Frame(self, style="Bar.TFrame")
         footer.pack(side="bottom", fill="x", padx=18, pady=12)
         ttk.Label(footer, text="F1 for help   /   Esc to close", style="Status.TLabel").pack(side="left")
-        ttk.Button(footer, text="Close", command=self.destroy).pack(side="right")
+        PillButton(footer, text="Close", command=self.destroy).pack(side="right")
         content = ttk.Frame(self)
         content.pack(fill="both", expand=True, padx=18)
         self.text = tk.Text(content, font=("Segoe UI", 11), bg=PANEL, fg=FG, wrap="word",
                             relief="flat", highlightthickness=0, padx=22, pady=14, spacing2=3,
-                            selectbackground="#305995", selectforeground="white", cursor="arrow")
+                            selectbackground=ACCENT, selectforeground="white", cursor="arrow")
         scroll = ttk.Scrollbar(content, command=self.text.yview)
         self.text.configure(yscrollcommand=scroll.set)
         scroll.pack(side="right", fill="y")

@@ -374,6 +374,8 @@ STRAY_MODES: dict[str, tuple[float, bool, bool] | None] = {
     "Shades only": (STRAY_SHADE_MAX, True, False),
     "Off": None,
 }
+_REF_LAB_CACHE: dict = {}     # single-entry cache: reference array -> its OKLab values
+
 REF_SUPPORT_TOL = 0.10        # replacement backed by the new neighbourhood within this distance
 REF_CENTRE_TOL = 0.08         # new cell within this OKLab distance of the reference cell here = supported
 REF_NEAR_TOL = 0.045          # ...or this close to a neighbouring reference cell (drifted detail)
@@ -435,7 +437,14 @@ def _reference_maps(idx: np.ndarray, pal, small_lab: np.ndarray, reference: np.n
     Supported cells are real detail carried over from the original, never deformities.
     """
     ref = E._as_rgba(reference)
-    ref_lab = E._to_lab(ref[..., :3].reshape(-1, 3)).reshape(ref.shape[:2] + (3,)).astype(np.float64)
+    import hashlib
+    _key = (id(reference), ref.shape, hashlib.blake2b(ref.tobytes(), digest_size=16).digest())
+    _cached = _REF_LAB_CACHE.get("entry")
+    if _cached is not None and _cached[0] == _key:
+        ref_lab = _cached[1]
+    else:
+        ref_lab = E._to_lab(ref[..., :3].reshape(-1, 3)).reshape(ref.shape[:2] + (3,)).astype(np.float64)
+        _REF_LAB_CACHE["entry"] = (_key, ref_lab)
     pal_lab = _lab(list(pal))
     ref_idx = np.zeros(ref_lab.shape[:2], np.int32)
     opaque = ref[..., 3] >= E.ALPHA_CUTOFF
@@ -475,7 +484,7 @@ def _ref_blob_mask(idx: np.ndarray, ref_idx: np.ndarray, supported: np.ndarray, 
         if cid == 0:
             continue
         comp = lbl == cid
-        ring = (_neighbour_stack(comp.astype(np.int32)) == 1).any(-1) & ~comp
+        ring = ndimage.binary_dilation(comp, structure=np.ones((3, 3), bool)) & ~comp
         if ring.sum() >= 3 and agree[ring].mean() >= REF_BLOB_RING_AGREE:
             out |= comp
     return out
@@ -548,7 +557,14 @@ def remove_stray(idx: np.ndarray, pal, max_shade: float = STRAY_SHADE_MAX, prote
         out[fix] = pref[fix]
         removed += int(fix.sum())
     if use_ref:
-        left = suspect_cells(out, pal, small_lab, reference, protect)
+        # Same result as suspect_cells(out, ...) but reuses ref_idx/supported
+        # computed above (centre/near terms unchanged; only the equality term
+        # needs the updated indices).
+        supported_new = supported | (ref_idx == out)
+        left = stray_cells(out) & ~supported_new
+        if protect is not None:
+            left &= ~np.asarray(protect, bool)
+        left |= _ref_blob_mask(out, ref_idx, supported_new, protect)
     else:
         left = stray_cells(out)
     return out, removed, left
@@ -1529,9 +1545,33 @@ class PortraitProject:
                 pal.append(c)
         return pal[:self.role_limit]
 
+    def _render_cache_key(self, pal):
+        import hashlib
+        def _mk(m):
+            return None if m is None else hashlib.blake2b(np.ascontiguousarray(m).tobytes(), digest_size=16).digest()
+        roles_key = tuple((r.name, r.count, tuple(r.ramp or []), r.lock,
+                           tuple(r.custom) if r.custom else None, _mk(r.mask)) for r in self.roles)
+        recolor_key = tuple(sorted((k, _mk(v)) for k, v in self.recolor.items()))
+        return (tuple(pal), self.custom_engine, self.stray_mode,
+                tuple(sorted((str(k), repr(v)) for k, v in self.frame_fix.items())),
+                tuple(sorted((k, repr(v)) for k, v in self.pixel_edits.items())),
+                roles_key, recolor_key,
+                (tuple(self.original_palette.colors), tuple(self.original_palette.full_colors),
+                 tuple(self.original_palette.omitted)) if self.original_palette else None,
+                _mk(self.reference) if (self._reference_distinct and self.reference is not None) else None,
+                _mk(self.small))
+
     def render_indices(self) -> tuple[np.ndarray, list]:
         """(112,128) int palette indices + palette."""
         pal = self.palette()
+        _key = self._render_cache_key(pal)
+        _cache = getattr(self, "_render_cache", None)
+        if _cache is not None and _cache[0] == _key:
+            self.before_cleanup = _cache[2].copy()
+            self.stray_mask = None if _cache[3] is None else _cache[3].copy()
+            self.stray_info = dict(_cache[4])
+            self.frame_info = dict(_cache[5])
+            return _cache[1].copy(), list(pal)
         if self.original_palette:
             # Match the downscaled input directly. Role reduction can already
             # have collapsed two distinct shades into one by the render stage.
@@ -1597,6 +1637,9 @@ class PortraitProject:
                 if self.stray_mask is not None:
                     self.stray_mask[y, x] = False      # hand edits are intentional, never "stray"
             self.stray_info["left"] = int(self.stray_mask.sum()) if self.stray_mask is not None else 0
+        self._render_cache = (_key, out.copy(), np.array(self.before_cleanup, copy=True),
+                              None if self.stray_mask is None else self.stray_mask.copy(),
+                              dict(self.stray_info), dict(self.frame_info))
         return out, pal
 
     def _role_indices(self, pal):

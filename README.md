@@ -17,7 +17,7 @@ Press **F1** or click **Help** in any tab for instructions and keyboard shortcut
 1. Open **Sprite Cleaner** and drop in a portrait sheet or a square render of the full GBA layout. A square render is sampled on a 128 × 128 grid. The bottom 16 rows are discarded.
 2. Start with **Image Colors** to sample shades from the portrait. Choose Elibe (FE6/7) or Magvel (FE8) for the outline and optional game palettes. Select a role and click each region to add it. **Ctrl+click** removes a region. The role stays selected until you switch.
 3. Open **Preview** and enable **Compare before and after cleanup**. Pause and step through poses with the arrow keys. Use **Highlight changes** to spot flicker. If a drawn eyelid looks wrong, compare with **Repair weak blinks** switched off.
-4. Return to **Sprite Cleaner** and press **Ctrl+S**. **Save palette** also exports `.hex` or `.gpl`.
+4. Return to **Sprite Cleaner** and press **Ctrl+S**. **Save palette…** in the **Colours** menu also exports `.hex` or `.gpl`.
 
 | Output | Palette | PNG |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Press **F1** or click **Help** in any tab for instructions and keyboard shortcut
 
 In **Portrait Maker**, choose **Description** for written instructions alone or **Reference** to include full-body art. Review **Preview final** before generating. Each **Generate** request is a paid call. The upload setting can enlarge a 128 × 128 sheet to 1024 × 1024 with nearest-neighbour sampling.
 
-The **Expression** tab sends only the portrait: pick one of 24 expression presets (or type your own), optionally move the head with the Turn/Tilt/Chin controls, and check the minimal vector schematic preview before generating. The **Stray pixels** modes in Sprite Cleaner remove single-cell specks an AI render leaves behind; *Reference* (the default) compares against the original portrait the render was made from, so real one-pixel detail is kept. **Pixel edit** paints, erases and fills cells directly on the Result view in palette colours, and **Hide pal 0** makes the background transparent there so stray pixels stand out while you clean them.
+The **Expression** tab sends only the portrait: pick one of 24 expression presets (or type your own), optionally move the head with the Turn/Tilt/Chin controls. The **Stray pixels** modes in Sprite Cleaner remove single-cell specks an AI render leaves behind; *Reference* (the default) compares against the original portrait the render was made from, so real one-pixel detail is kept. **Pixel edit** paints, erases and fills cells directly on the Result view in palette colours, and **Hide pal 0** makes the background transparent there so stray pixels stand out while you clean them.
 
 For a costume edit that changed the hair or skin colours, send the original generation from **History** to Sprite Cleaner and choose **Use Original Palette**. Use **From PNG** to select a source sheet manually. Restoring colours cannot recover detail that disappeared from the drawing. Enable **Custom Engine** to keep a source palette above 16 colours.
 
@@ -45,7 +45,7 @@ From the repository root on Windows, run the following in PowerShell.
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe fe_app.py
+.\.venv\Scripts\python.exe fe_app_qt.py   (Tk fallback: fe_app.py)
 .\.venv\Scripts\python.exe tools/run_tests.py
 ```
 

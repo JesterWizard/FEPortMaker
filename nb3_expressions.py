@@ -174,48 +174,6 @@ EXPRESSIONS: dict[str, dict[str, str]] = {
 EXPRESSION_NAMES: list[str] = list(EXPRESSIONS)
 DEFAULT_EXPRESSION = "Angry"
 
-# Drawing specs for the Expression tab's minimal vector preview (see nb3_vector.py). These are
-# NOT sent to the model; they only drive the schematic shown before generating.
-#   brow / brow_inner: brow shift in downscaled pixels (+ down, - up); inner = extra at inner ends
-#   brow_asym:         extra shift for the viewer's-left brow (+ down, - up)
-#   lid:               how far the eye features drop (0 open, 1 half-lidded, 2 nearly closed)
-#   lid_asym:          extra lid drop for the viewer's-left eye (wink)
-#   mouth:             (shape, strength) drawn at the detected mouth
-#   extra:             tear / sweat / vein / blush / none
-MOCK_SPECS: dict[str, dict] = {
-    "Angry":       {"brow": 1, "brow_inner": 1, "lid": 1, "mouth": ("frown", 1), "extra": "vein"},
-    "Annoyed":     {"brow": 1, "brow_inner": 1, "lid": 1, "mouth": ("tight", 1), "extra": "none"},
-    "Calm":        {"brow": 0, "brow_inner": 0, "lid": 1, "mouth": ("smile", 1), "extra": "none"},
-    "Crying":      {"brow": 0, "brow_inner": -2, "lid": 1, "mouth": ("frown", 1), "extra": "tear"},
-    "Curious":     {"brow": 0, "brow_inner": 0, "brow_asym": -1, "lid": 0, "mouth": ("smile", 1), "extra": "none"},
-    "Determined":  {"brow": 1, "brow_inner": 1, "lid": 0, "mouth": ("flat", 1), "extra": "none"},
-    "Disgusted":   {"brow": 1, "brow_inner": 0, "brow_asym": 1, "lid": 1, "mouth": ("crooked", 1), "extra": "none"},
-    "Embarrassed": {"brow": -1, "brow_inner": 0, "lid": 1, "mouth": ("tight", 1), "extra": "blush"},
-    "Excited":     {"brow": -2, "brow_inner": 0, "lid": 0, "mouth": ("grin", 2), "extra": "none"},
-    "Happy":       {"brow": -1, "brow_inner": 0, "lid": 0, "mouth": ("smile", 2), "extra": "blush"},
-    "Laughing":    {"brow": -1, "brow_inner": 0, "lid": 2, "mouth": ("laugh", 2), "extra": "none"},
-    "Neutral":     {"brow": 0, "brow_inner": 0, "lid": 0, "mouth": ("flat", 1), "extra": "none"},
-    "Pained":      {"brow": 2, "brow_inner": 1, "lid": 2, "mouth": ("grimace", 1), "extra": "none"},
-    "Playful":     {"brow": 0, "brow_inner": 0, "brow_asym": -1, "lid": 0, "lid_asym": 1, "mouth": ("grin", 1), "extra": "none"},
-    "Proud":       {"brow": 0, "brow_inner": 1, "lid": 1, "mouth": ("smirk", 1), "extra": "none"},
-    "Sad":         {"brow": 0, "brow_inner": -2, "lid": 1, "mouth": ("frown", 1), "extra": "tear"},
-    "Scared":      {"brow": -2, "brow_inner": -1, "lid": 0, "mouth": ("open_o", 1), "extra": "sweat"},
-    "Serious":     {"brow": 1, "brow_inner": 1, "lid": 1, "mouth": ("flat", 1), "extra": "none"},
-    "Sleepy":      {"brow": 0, "brow_inner": 0, "lid": 2, "mouth": ("open_o", 1), "extra": "none"},
-    "Smug":        {"brow": 0, "brow_inner": 0, "brow_asym": -1, "lid": 1, "mouth": ("smirk", 1), "extra": "none"},
-    "Surprised":   {"brow": -2, "brow_inner": 0, "lid": 0, "mouth": ("open_o", 1), "extra": "none"},
-    "Tearful":     {"brow": -1, "brow_inner": -1, "lid": 1, "mouth": ("wobbly", 1), "extra": "tear"},
-    "Wink":        {"brow": 0, "brow_inner": 0, "brow_asym": -1, "lid": 0, "lid_asym": 2, "mouth": ("smile", 2), "extra": "none"},
-    "Worried":     {"brow": -1, "brow_inner": -1, "lid": 0, "mouth": ("wobbly", 1), "extra": "sweat"},
-}
-
-
-def mock_spec(name: str) -> dict | None:
-    """The vector-drawing spec for a preset expression (None for typed/custom expressions)."""
-    spec = MOCK_SPECS.get(name)
-    return dict(spec) if spec else None
-
-
 # --------------------------------------------------------------------------
 # head position options (Expression tab): what may move beyond brows/eyes/lips.
 # Wording is viewer's-left/right throughout, and every option says the new position
